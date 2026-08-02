@@ -1,0 +1,109 @@
+# llama-swap configuration for a Tesla T4 (16 GB, Turing)
+#
+# llama-swap starts the matching llama-server when a model name is requested,
+# tears down the previous one, and frees VRAM again after `ttl` seconds idle.
+# Clients see a single OpenAI-compatible endpoint with several models.
+#
+# The same model file can appear more than once with different flags — used
+# below for reasoning variants and different context sizes.
+#
+# Flags come from the measurements in this repository:
+#   -fa on              220 MB less VRAM, no speed cost
+#   -ctk/-ctv q8_0      ~1 GB saved at 64k, no measurable speed cost
+#   --n-gpu-layers 99   everything the card will take
+#   --n-cpu-moe N       expert weights of the first N layers into system RAM
+
+healthCheckTimeout: 300      # seconds a model may take to load
+logRequests: true
+
+macros:
+  common: >
+    --port 9999
+    --host 127.0.0.1
+    --n-gpu-layers 99
+    --parallel 1
+    --jinja
+    --metrics
+    -fa on -ctk q8_0 -ctv q8_0
+
+models:
+
+  # --- GPT-OSS 20B: fastest model measured, 56.4 tok/s ---
+  # MXFP4 is the native format here, not a post-hoc quantization. Do not
+  # re-quantize it: higher levels are upcasts, lower ones quantize twice.
+  # 128k context with no offloading at all, 13.1 of 15.4 GB.
+  # Reasons economically (~230 characters), so no "fast" variant is needed.
+  "gptoss-128k":
+    proxy: "http://127.0.0.1:9999"
+    ttl: 900
+    cmd: >
+      /app/llama-server
+      -m /models/gpt-oss-20b-MXFP4.gguf
+      --ctx-size 131072
+      ${common}
+
+  # --- Gemma-4-26B-A4B MoE: 26B total, 4B active, 51.2 tok/s ---
+  # 64k still fits with nothing offloaded (14869 of 15360 MB).
+  "gemma26b-64k":
+    proxy: "http://127.0.0.1:9999"
+    ttl: 900
+    cmd: >
+      /app/llama-server
+      -m /models/gemma-4-26B-A4B-it-IQ4_XS.gguf
+      --ctx-size 65536
+      ${common}
+
+  # 128k needs 4 offloaded expert layers, costs ~13% (44.5 instead of 51.2)
+  "gemma26b-128k":
+    proxy: "http://127.0.0.1:9999"
+    ttl: 900
+    cmd: >
+      /app/llama-server
+      -m /models/gemma-4-26B-A4B-it-IQ4_XS.gguf
+      --ctx-size 131072
+      --n-cpu-moe 4
+      ${common}
+
+  # Same model without the thinking phase, for conversational use
+  "gemma26b-fast":
+    proxy: "http://127.0.0.1:9999"
+    ttl: 900
+    cmd: >
+      /app/llama-server
+      -m /models/gemma-4-26B-A4B-it-IQ4_XS.gguf
+      --ctx-size 65536
+      --reasoning off
+      ${common}
+
+  # --- Ornith-1.0-35B MoE: 256 experts, 8 active, trained for agentic coding ---
+  # 17.5 GB never fits entirely; the number of offloaded layers is the lever.
+  "ornith35b-64k":
+    proxy: "http://127.0.0.1:9999"
+    ttl: 900
+    cmd: >
+      /app/llama-server
+      -m /models/ornith-1.0-35B-IQ4_XS.gguf
+      --ctx-size 65536
+      --n-cpu-moe 12
+      ${common}
+
+  "ornith35b-128k":
+    proxy: "http://127.0.0.1:9999"
+    ttl: 900
+    cmd: >
+      /app/llama-server
+      -m /models/ornith-1.0-35B-IQ4_XS.gguf
+      --ctx-size 131072
+      --n-cpu-moe 18
+      ${common}
+
+  "ornith35b-fast":
+    proxy: "http://127.0.0.1:9999"
+    ttl: 900
+    cmd: >
+      /app/llama-server
+      -m /models/ornith-1.0-35B-IQ4_XS.gguf
+      --ctx-size 65536
+      --n-cpu-moe 12
+      --reasoning off
+      ${common}
