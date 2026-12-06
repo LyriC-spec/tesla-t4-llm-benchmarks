@@ -1,0 +1,60 @@
+# LLMs auf der Tesla T4: gemessen, nicht geschätzt (Kurzfassung)
+
+Messwerte und funktionierende Konfigurationen für aktuelle offene Modelle mit
+`llama.cpp` auf einer **Tesla T4** (16 GB, Turing). Die ausführliche Fassung mit
+allen Tabellen ist englisch: [README.md](README.md).
+
+## Das Wichtigste vom Dezember 2026
+
+**ECC aus bringt ein Gigabyte.** Mit ECC meldet die T4 15.360 MiB, ohne ECC
+16.384 MiB, davon kann llama.cpp 15.929 MiB nutzen. Dazu kommen 4–6 % mehr Tempo.
+Abschalten mit `sudo nvidia-smi -e 0` und Neustart, danach mit `nvidia-smi -q -d ECC`
+prüfen. Erst dieses Gigabyte macht die meisten Einträge unten möglich.
+Einzelheiten und Abwägung: [docs/ecc-off.md](docs/ecc-off.md).
+
+**Sieben Modelle im Alltag**, alle bis kurz vor die Kontextgrenze mit einer
+Nadel-Probe getestet (je ein Lauf, alle richtig):
+
+| Eintrag | Modell | Kontext | VRAM-Spitze | Tempo |
+|---|---|---:|---:|---|
+| `gptoss` | gpt-oss 20B MXFP4 | 128K | 13,2 GB | ~55 Token/s kurz |
+| `gemma26b` | Gemma 4 26B-A4B QAT | 96K | 15,5 GB | ~60 kurz |
+| `gemma26b-mtp` | dasselbe mit MTP-Kopf | 64K | 15,6 GB | 65 Prosa, 87 Code |
+| `qwen38-t4-48k-mtp` | Qwen3.8 27B dicht, MTP + ngram-mod | 48K | 15,8 GB | 18 Text, 110 beim Abschreiben |
+| `lfm24b` | LFM2.5-24B-A2B | 64K | 15,2 GB | Einlesen 1.269 Token/s |
+| `ornith9b-q8` | Ornith 1.5 9B Q8_0 | 128K | 11,1 GB | |
+| `bonsai25` | Bonsai 2.5 27B ternär (Fork) | 160K | 14,2 GB | 152K einlesen dauert 20 min |
+
+**Spekulatives Decoding lohnt sich auf Turing.** Ein MTP-Kopf hebt das dichte
+Qwen3.8 27B von 10 auf 18 Token/s. `ngram-mod` macht Aufgaben, bei denen die
+Antwort die Eingabe wiederholt (Datei mit zwei Änderungen zurückgeben), rund
+fünfmal schneller. [docs/speculative-decoding.md](docs/speculative-decoding.md)
+
+**An der Speichergrenze zählt nicht der freie Speicher im Leerlauf.** Der
+Rechenpuffer für lange Prompts, die Stapelgröße (`-ub 256 -b 256`) und der
+Entwurfskontext beim MTP brauchen eigenen Platz. Nach jeder Änderung mit einem
+langen Prompt testen und `--fit off` setzen, sobald ein Eintrag eingemessen ist.
+[docs/memory-budget.md](docs/memory-budget.md)
+
+**Zwei T4 in einem Rechner:** Dichte Modelle mit 24–31B laufen auf einer Karte mit
+Auslagerung nur mit 4–6 Token/s, auf zwei Karten mit `-sm tensor` mit rund 20.
+[docs/dual-t4.md](docs/dual-t4.md)
+
+## Weiterhin gültig vom August 2026
+
+* MoE-Modelle schlagen dichte deutlich, weil nur wenige Parameter pro Token
+  aktiv sind.
+* `-fa on` und KV-Cache `q8_0` kosten auf der T4 nichts messbar und sparen Speicher.
+* Jede Expertenschicht, die auf der Karte bleibt, macht schneller
+  (`--n-cpu-moe` so klein wie möglich).
+* Vor jeder Messung zweimal mit einem Prompt in Zielgröße aufwärmen. Ohne das
+  entstanden bei uns zwei völlig falsche Schlüsse.
+* Token zählen, nicht nur Token/s: Für denselben deutschen Text brauchte ein
+  Modell 3.009 Token, ein anderes 1.806.
+
+Die Konfiguration für [llama-swap](https://github.com/mostlygeek/llama-swap) mit
+allen Einträgen liegt unter [examples/llama-swap-config.yaml](examples/llama-swap-config.yaml).
+
+Gemessen auf eigener Hardware (UGREEN NASync iDX6011 mit TrueNAS SCALE),
+ausgewertet mit Hilfe eines KI-Assistenten. Vor allem Tempo und Speicher, keine
+Qualitätsrangliste.

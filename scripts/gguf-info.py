@@ -41,9 +41,10 @@ def read_gguf_meta(path, wanted):
 WANTED = ("context_length", "embedding_length", "block_count", "expert_count",
           "attention.head_count", "rope.freq_base", "general.architecture",
           "general.size_label")
-print("  %-38s %14s %10s %8s" % ("Datei", "nativer Kontext", "Schichten", "Experten"))
+print("  %-38s %14s %10s %8s" % ("File", "native context", "Layers", "Experts"))
 print("  %-38s %14s %10s %8s" % ("-"*38, "-"*14, "-"*10, "-"*8))
-for p in sorted(glob.glob("/mnt/nvme-tank/ai/models/*.gguf")):
+MODELS = os.environ.get("MODELS", "./models")
+for p in sorted(glob.glob(os.path.join(MODELS, "*.gguf"))):
     m = read_gguf_meta(p, WANTED)
     ctx = next((v for k,v in m.items() if "context_length" in k), "?")
     lay = next((v for k,v in m.items() if "block_count" in k), "?")

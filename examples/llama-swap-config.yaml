@@ -1,17 +1,17 @@
-# llama-swap configuration for a Tesla T4 (16 GB, Turing)
+# llama-swap configuration for a Tesla T4 (16 GB, Turing) - December 2026
 #
 # llama-swap starts the matching llama-server when a model name is requested,
-# tears down the previous one, and frees VRAM again after `ttl` seconds idle.
+# stops the previous one, and frees VRAM again after `ttl` seconds idle.
 # Clients see a single OpenAI-compatible endpoint with several models.
 #
-# The same model file can appear more than once with different flags — used
-# below for reasoning variants and different context sizes.
+# Card state: ECC OFF (15,929 MiB usable, see docs/ecc-off.md). With ECC on,
+# most entries below do NOT fit; see docs/history.md for ECC-on settings.
 #
-# Flags come from the measurements in this repository:
-#   -fa on              220 MB less VRAM, no speed cost
-#   -ctk/-ctv q8_0      ~1 GB saved at 64k, no measurable speed cost
-#   --n-gpu-layers 99   everything the card will take
-#   --n-cpu-moe N       expert weights of the first N layers into system RAM
+# Image: ghcr.io/mostlygeek/llama-swap:cuda (bundles llama-server, measured with
+# llama.cpp b12977). Models are mounted at /models.
+#
+# Every entry was loaded at its full context and tested with a needle prompt
+# just below the limit. Peak VRAM is noted per entry.
 
 healthCheckTimeout: 300      # seconds a model may take to load
 logRequests: true
@@ -25,85 +25,157 @@ macros:
     --jinja
     --metrics
     -fa on -ctk q8_0 -ctv q8_0
+    --fit off
+    --cache-ram 2048
+    --ctx-checkpoints 8
+  # --parallel 1   one slot gets the whole context (-c 131072 -np 4 = 32K per slot)
+  # --jinja        required for tool calls
+  # --fit off      entries are tuned by hand; keep a new build from re-splitting
+  # --cache-ram    host RAM for the prompt cache (MiB)
 
 models:
 
-  # --- GPT-OSS 20B: fastest model measured, 56.4 tok/s ---
-  # MXFP4 is the native format here, not a post-hoc quantization. Do not
-  # re-quantize it: higher levels are upcasts, lower ones quantize twice.
-  # 128k context with no offloading at all, 13.1 of 15.4 GB.
-  # Reasons economically (~230 characters), so no "fast" variant is needed.
-  "gptoss-128k":
+  # --- gpt-oss 20B (MXFP4): fastest model, full 128K on the card ------------
+  # Peak 13,159 MiB at a 126K-token prompt. Prefill 585 tok/s at that size,
+  # ~1,250 tok/s at 10K; decode ~55 short, ~42 after 10K input.
+  # --reasoning-format deepseek: with the default parser 11 of 97 tool-call
+  # attempts failed with a format error, with deepseek 0 of 122. Clients in tool
+  # loops must send reasoning_content back, otherwise the server may return 500.
+  # MXFP4 is native for this model - do not re-quantize.
+  "gptoss":
     proxy: "http://127.0.0.1:9999"
     ttl: 900
     cmd: >
       /app/llama-server
       -m /models/gpt-oss-20b-MXFP4.gguf
       --ctx-size 131072
+      --reasoning-format deepseek
+      --temp 1.0 --top-k 0 --top-p 1.0 --min-p 0
       ${common}
 
-  # --- Gemma-4-26B-A4B MoE: 26B total, 4B active, 51.2 tok/s ---
-  # 64k still fits with nothing offloaded (14869 of 15360 MB).
-  "gemma26b-64k":
+  # --- Gemma 4 26B-A4B QAT (Unsloth UD-Q4_K_XL, 14.25 GB), 96K --------------
+  # Fully on the card only with ECC off. Peak 15,469 MiB at a 91K prompt.
+  # 128K also runs with -ub 256 -b 256, but with ~90 MiB headroom and thinking
+  # can eat the whole output budget at that length. 96K is the sane maximum.
+  # Sampling as recommended for Gemma 4.
+  "gemma26b":
     proxy: "http://127.0.0.1:9999"
     ttl: 900
     cmd: >
       /app/llama-server
-      -m /models/gemma-4-26B-A4B-it-IQ4_XS.gguf
+      -m /models/gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf
+      --ctx-size 98304
+      --temp 1.0 --top-k 64 --top-p 0.95 --min-p 0
+      ${common}
+
+  # --- Same Gemma with Unsloth's MTP head, 64K -------------------------------
+  # Head: mtp-gemma-4-26B-A4B-it.gguf from unsloth/gemma-4-26B-A4B-it-qat-GGUF.
+  # T4: code ~85, prose ~65, list ~88 tok/s; 45 tok/s after a 59K prompt.
+  # Peak 15,577 MiB. 96K does not fit: the MTP context needs its own compute
+  # buffer (~525 MiB). -ctkd/-ctvd keep the draft KV at q8_0 instead of f16.
+  "gemma26b-mtp":
+    proxy: "http://127.0.0.1:9999"
+    ttl: 900
+    cmd: >
+      /app/llama-server
+      -m /models/gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf
+      --spec-type draft-mtp
+      --spec-draft-model /models/mtp-gemma-4-26B-A4B-it.gguf
+      --spec-draft-ngl 99
+      -ctkd q8_0 -ctvd q8_0
+      --spec-draft-n-min 0 --spec-draft-n-max 3 --spec-draft-p-min 0
       --ctx-size 65536
+      --temp 1.0 --top-k 64 --top-p 0.95 --min-p 0
       ${common}
 
-  # 128k needs 4 offloaded expert layers, costs ~13% (44.5 instead of 51.2)
-  "gemma26b-128k":
+  # --- Same Gemma for strict JSON output (e.g. document classification) ------
+  # Thinking forced off and one JSON object enforced. With thinking on, answers
+  # were unreliable (1/8 valid at 2,048 tokens, two endless loops without a
+  # limit); this way 16/16 valid in 3-13 s. llama-swap's filters override what
+  # the client sends, useful for apps that hardcode their request parameters.
+  "gemma-json-64k":
+    proxy: "http://127.0.0.1:9999"
+    ttl: 900
+    filters:
+      setParams:
+        max_tokens: 2048
+        temperature: 0.3
+        chat_template_kwargs:
+          enable_thinking: false
+        response_format:
+          type: json_object
+    cmd: >
+      /app/llama-server
+      -m /models/gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf
+      --ctx-size 65536
+      --n-predict 2048
+      ${common}
+
+  # --- Qwen3.8 27B dense (UD-IQ4_XS, 14.25 GB) with MTP and ngram-mod, 48K --
+  # Plain: 10 tok/s. With MTP n-max 2: ~18 tok/s on normal text. ngram-mod adds
+  # nothing to normal text, but "write this file back with two edits" runs at
+  # 110 instead of 21 tok/s and tool-call edits at 35 instead of 20.5.
+  # Peak 15,847 MiB. Needs -ub 256 -b 256. MTP n-max 3 is 73 MiB short at 48K.
+  "qwen38-48k-mtp":
     proxy: "http://127.0.0.1:9999"
     ttl: 900
     cmd: >
       /app/llama-server
-      -m /models/gemma-4-26B-A4B-it-IQ4_XS.gguf
+      -m /models/Qwen3.8-27B-UD-IQ4_XS.gguf
+      --ctx-size 49152
+      --spec-type ngram-mod,draft-mtp
+      --spec-draft-n-max 2
+      --spec-ngram-mod-n-match 16 --spec-ngram-mod-n-min 16 --spec-ngram-mod-n-max 64
+      -ub 256 -b 256
+      ${common}
+
+  # --- LFM2.5-24B-A2B (Liquid, MoE, 2B active, UD-Q4_K_XL), 64K -------------
+  # Fastest prefill measured: 1,269 tok/s at a 60K prompt. Peak 15,221 MiB.
+  "lfm24b":
+    proxy: "http://127.0.0.1:9999"
+    ttl: 900
+    cmd: >
+      /app/llama-server
+      -m /models/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf
+      --ctx-size 65536
+      --reasoning-format deepseek
+      --temp 0.1 --top-k 50 --repeat-penalty 1.05
+      ${common}
+
+  # --- Ornith 1.5 9B dense (Q8_0, 9.8 GB), 128K ------------------------------
+  # Peak 11,117 MiB at a 125K prompt. Sampling: Ornith's recommendation for
+  # coding (the GGUF metadata says temp 1.0; the model card says 0.6).
+  "ornith9b-q8":
+    proxy: "http://127.0.0.1:9999"
+    ttl: 900
+    cmd: >
+      /app/llama-server
+      -m /models/Ornith-1.5-9B-Q8_0.gguf
       --ctx-size 131072
-      --n-cpu-moe 4
+      --reasoning-format deepseek
+      --temp 0.6 --top-k 20 --top-p 0.95 --min-p 0
       ${common}
 
-  # Same model without the thinking phase, for conversational use
-  "gemma26b-fast":
+  # --- Ternary Bonsai 2.5 27B (PrismML, PQ2_0 with MTP head, 7.5 GB), 160K ---
+  # Needs PrismML's llama.cpp fork (here: prism-b12232-f702476, linux-cuda-12.8),
+  # NOT upstream llama.cpp. The fork loads ggml backends from its working
+  # directory, so start it with env -C; otherwise it picks up the upstream
+  # libraries bundled in /app and fails with GGML_ASSERT.
+  # Peak 14,205 MiB at a 152K prompt; reading 152K tokens took 20 minutes
+  # (127 tok/s). 84-89 % of MTP drafts accepted.
+  # Watch the quoting of --chat-template-kwargs if you generate this file from
+  # a shell script: lost single quotes give a JSON parse error at start.
+  "bonsai25":
     proxy: "http://127.0.0.1:9999"
     ttl: 900
     cmd: >
-      /app/llama-server
-      -m /models/gemma-4-26B-A4B-it-IQ4_XS.gguf
-      --ctx-size 65536
-      --reasoning off
-      ${common}
-
-  # --- Ornith-1.0-35B MoE: 256 experts, 8 active, trained for agentic coding ---
-  # 17.5 GB never fits entirely; the number of offloaded layers is the lever.
-  "ornith35b-64k":
-    proxy: "http://127.0.0.1:9999"
-    ttl: 900
-    cmd: >
-      /app/llama-server
-      -m /models/ornith-1.0-35B-IQ4_XS.gguf
-      --ctx-size 65536
-      --n-cpu-moe 12
-      ${common}
-
-  "ornith35b-128k":
-    proxy: "http://127.0.0.1:9999"
-    ttl: 900
-    cmd: >
-      /app/llama-server
-      -m /models/ornith-1.0-35B-IQ4_XS.gguf
-      --ctx-size 131072
-      --n-cpu-moe 18
-      ${common}
-
-  "ornith35b-fast":
-    proxy: "http://127.0.0.1:9999"
-    ttl: 900
-    cmd: >
-      /app/llama-server
-      -m /models/ornith-1.0-35B-IQ4_XS.gguf
-      --ctx-size 65536
-      --n-cpu-moe 12
-      --reasoning off
+      env -C /models/llama-prism LD_LIBRARY_PATH=/models/llama-prism:/usr/local/cuda/lib64
+      /models/llama-prism/llama-server
+      -m /models/Ternary-Bonsai-2.5-27B-PQ2_0-mtp.gguf
+      --ctx-size 163840
+      --spec-type draft-mtp
+      --spec-draft-n-min 0 --spec-draft-n-max 3 --spec-draft-p-min 0
+      --reasoning-format deepseek
+      --chat-template-kwargs '{"reasoning_effort":"medium"}'
+      --temp 1.0 --top-k 20 --top-p 0.95 --min-p 0
       ${common}

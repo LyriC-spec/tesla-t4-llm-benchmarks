@@ -8,7 +8,7 @@
 
 HOST=${HOST:-127.0.0.1}
 PORT=${PORT:-8082}
-MODELS=${MODELS:-/mnt/nvme-tank/ai/models}
+MODELS=${MODELS:-$PWD/models}
 IMAGE=${IMAGE:-ghcr.io/ggml-org/llama.cpp:server-cuda}
 
 label="$1"; model="$2"; ctx="$3"; shift 3
