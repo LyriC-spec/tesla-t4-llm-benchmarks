@@ -1,0 +1,62 @@
+[
+ {
+  "id": "d1",
+  "frage": "Schreibe eine Funktion parse_dauer(s), die eine Dauer wie '1h 30m 15s', '45s', '2h' oder '1h5s' in Sekunden umrechnet (int). Erlaubt sind die Einheiten h, m, s in dieser Reihenfolge, jede höchstens einmal, Leerzeichen dazwischen optional. Bei ungültiger Eingabe (auch leer) wird ValueError ausgelöst. Gib nur den Python-Code in einem ```python-Block aus, ohne Beispielaufrufe und ohne Tests. Halte dich exakt an die vorgegebenen Namen.",
+  "tests": "assert parse_dauer('1h 30m 15s')==5415 and parse_dauer('45s')==45 and parse_dauer('2h')==7200 and parse_dauer('1h5s')==3605\nfor x in ['', 'abc', '5x', '1s 2h', '1h 1h']:\n    try:\n        parse_dauer(x); raise SystemExit('kein ValueError: '+x)\n    except ValueError: pass"
+ },
+ {
+  "id": "d2",
+  "frage": "Schreibe eine Klasse LRUCache mit Konstruktor LRUCache(kapazitaet) und den Methoden get(key), die den Wert oder -1 liefert, und put(key, value). Ist die Kapazität überschritten, wird der am längsten nicht benutzte Eintrag entfernt. get und put zählen als Benutzung. Gib nur den Python-Code in einem ```python-Block aus, ohne Beispielaufrufe und ohne Tests. Halte dich exakt an die vorgegebenen Namen.",
+  "tests": "c=LRUCache(2); c.put(1,1); c.put(2,2); assert c.get(1)==1; c.put(3,3); assert c.get(2)==-1; c.put(4,4); assert c.get(1)==-1 and c.get(3)==3 and c.get(4)==4\nc=LRUCache(1); c.put('a',1); c.put('a',2); assert c.get('a')==2; c.put('b',3); assert c.get('a')==-1"
+ },
+ {
+  "id": "d3",
+  "frage": "Schreibe eine Funktion topo_sort(abh), die ein dict bekommt, das jedem Knoten (str) die Liste seiner Abhängigkeiten zuordnet. Abhängigkeiten, die selbst kein Schlüssel sind, zählen auch als Knoten. Rückgabe ist eine Liste aller Knoten, in der jeder Knoten nach all seinen Abhängigkeiten steht. Bei einem Zyklus wird ValueError ausgelöst. Gib nur den Python-Code in einem ```python-Block aus, ohne Beispielaufrufe und ohne Tests. Halte dich exakt an die vorgegebenen Namen.",
+  "tests": "def ok(abh, r):\n    pos={k:i for i,k in enumerate(r)}\n    alle=set(abh)|{x for v in abh.values() for x in v}\n    assert set(r)==alle and len(r)==len(alle)\n    for k,v in abh.items():\n        for x in v: assert pos[x]<pos[k]\nok({'app':['lib','log'],'lib':['log'],'log':[]}, topo_sort({'app':['lib','log'],'lib':['log'],'log':[]}))\nok({'a':['b'],'c':['d']}, topo_sort({'a':['b'],'c':['d']}))\ntry:\n    topo_sort({'a':['b'],'b':['c'],'c':['a']}); raise SystemExit('kein ValueError')\nexcept ValueError: pass"
+ },
+ {
+  "id": "d4",
+  "frage": "Schreibe eine Funktion kuerzester_weg(graph, start, ziel). graph ist ein dict, das jedem Knoten ein dict {Nachbar: Gewicht} zuordnet (gerichtete Kanten, Gewichte >= 0). Rückgabe ist ein Tupel (distanz, pfad) mit dem kürzesten Pfad als Liste von Knoten von start bis ziel. Ist ziel nicht erreichbar, gib (None, []) zurück. Für start == ziel gilt (0, [start]). Gib nur den Python-Code in einem ```python-Block aus, ohne Beispielaufrufe und ohne Tests. Halte dich exakt an die vorgegebenen Namen.",
+  "tests": "g={'A':{'B':4,'C':1},'C':{'B':2,'D':7},'B':{'D':1},'D':{}}\nassert kuerzester_weg(g,'A','D')==(4,['A','C','B','D'])\nassert kuerzester_weg(g,'D','A')==(None,[])\nassert kuerzester_weg(g,'A','A')==(0,['A'])\nassert kuerzester_weg({'X':{'Y':3}},'X','Y')==(3,['X','Y'])"
+ },
+ {
+  "id": "d5",
+  "frage": "Schreibe eine Funktion csv_zeile(zeile), die eine CSV-Zeile mit Komma als Trenner in eine Liste von Feldern zerlegt, ohne das Modul csv zu benutzen. Felder können in doppelte Anführungszeichen eingeschlossen sein. Dann dürfen sie Kommas enthalten, und ein verdoppeltes Anführungszeichen steht für ein einzelnes. Gib nur den Python-Code in einem ```python-Block aus, ohne Beispielaufrufe und ohne Tests. Halte dich exakt an die vorgegebenen Namen.",
+  "tests": "assert csv_zeile('a,b,c')==['a','b','c']\nassert csv_zeile('1,\"Hallo, Welt\",3')==['1','Hallo, Welt','3']\nassert csv_zeile('\"er sagte \"\"ja\"\"\",x')==['er sagte \"ja\"','x']\nassert csv_zeile('a,,b,')==['a','','b','']\nassert csv_zeile('')==['']"
+ },
+ {
+  "id": "d6",
+  "frage": "Schreibe eine Funktion spirale(matrix), die die Elemente einer rechteckigen Matrix (Liste von Listen) im Uhrzeigersinn spiralförmig von außen nach innen ausliest, beginnend oben links, und als Liste zurückgibt. Gib nur den Python-Code in einem ```python-Block aus, ohne Beispielaufrufe und ohne Tests. Halte dich exakt an die vorgegebenen Namen.",
+  "tests": "assert spirale([[1,2,3],[4,5,6],[7,8,9]])==[1,2,3,6,9,8,7,4,5]\nassert spirale([[1,2,3,4],[5,6,7,8],[9,10,11,12]])==[1,2,3,4,8,12,11,10,9,5,6,7]\nassert spirale([])==[] and spirale([[1]])==[1] and spirale([[1],[2],[3]])==[1,2,3]"
+ },
+ {
+  "id": "d7",
+  "frage": "Schreibe eine Funktion klammern_ok(s), die True liefert, wenn die Klammern (), [] und {} in s korrekt geschachtelt und geschlossen sind. Alle anderen Zeichen werden ignoriert. Gib nur den Python-Code in einem ```python-Block aus, ohne Beispielaufrufe und ohne Tests. Halte dich exakt an die vorgegebenen Namen.",
+  "tests": "assert klammern_ok('a(b[c]{d}e)f') and klammern_ok('') and klammern_ok('x')\nassert not klammern_ok('(]') and not klammern_ok('([)]') and not klammern_ok('((') and not klammern_ok('}')"
+ },
+ {
+  "id": "d8",
+  "frage": "Schreibe zwei Funktionen rle_kodieren(s) und rle_dekodieren(s) für eine Lauflängenkodierung: 'aaabcc' wird zu '3a1b2c'. Läufe können länger als 9 sein ('a'*12 wird zu '12a'). Die Eingabe für rle_kodieren enthält keine Ziffern. Gib nur den Python-Code in einem ```python-Block aus, ohne Beispielaufrufe und ohne Tests. Halte dich exakt an die vorgegebenen Namen.",
+  "tests": "assert rle_kodieren('aaabcc')=='3a1b2c' and rle_kodieren('')=='' and rle_kodieren('a'*12+'b')=='12a1b'\nassert rle_dekodieren('3a1b2c')=='aaabcc' and rle_dekodieren('12a1b')=='a'*12+'b' and rle_dekodieren('')==''\nimport random\nfor _ in range(50):\n    t=''.join(random.choice('xyz ') * random.randint(1,15) for _ in range(5))\n    assert rle_dekodieren(rle_kodieren(t))==t"
+ },
+ {
+  "id": "d9",
+  "frage": "Schreibe eine Funktion pfad_holen(obj, pfad), die aus verschachtelten dicts und Listen einen Wert über einen Pfad wie 'a.b[2].c' oder 'liste[0][1]' holt. Gibt es einen Teil des Pfads nicht, liefert sie None. Gib nur den Python-Code in einem ```python-Block aus, ohne Beispielaufrufe und ohne Tests. Halte dich exakt an die vorgegebenen Namen.",
+  "tests": "o={'a':{'b':[0,1,{'c':'ziel'}]},'liste':[[5,6]],'x':None}\nassert pfad_holen(o,'a.b[2].c')=='ziel' and pfad_holen(o,'liste[0][1]')==6 and pfad_holen(o,'a.b[1]')==1\nassert pfad_holen(o,'a.b[7].c') is None and pfad_holen(o,'a.y') is None and pfad_holen(o,'x.y') is None and pfad_holen(o,'liste[0][1].z') is None"
+ },
+ {
+  "id": "d10",
+  "frage": "Schreibe eine Funktion semver_vergleich(a, b), die zwei Versionen der Form 'MAJOR.MINOR.PATCH' mit optionalem führendem 'v' und optionalem Vorabteil wie '-alpha' oder '-rc.1' vergleicht. Rückgabe -1, 0 oder 1. Eine Version mit Vorabteil ist kleiner als dieselbe ohne. Zwei Vorabteile werden als Zeichenketten verglichen. Gib nur den Python-Code in einem ```python-Block aus, ohne Beispielaufrufe und ohne Tests. Halte dich exakt an die vorgegebenen Namen.",
+  "tests": "assert semver_vergleich('1.2.10','1.2.9')==1 and semver_vergleich('v2.0.0','2.0.0')==0 and semver_vergleich('1.0.0-alpha','1.0.0')==-1\nassert semver_vergleich('1.0.0','1.0.0-rc.1')==1 and semver_vergleich('0.9.9','1.0.0')==-1 and semver_vergleich('1.0.0-alpha','1.0.0-beta')==-1"
+ },
+ {
+  "id": "d11",
+  "frage": "Schreibe eine Funktion umbrechen(text, breite), die einen Text an Wortgrenzen gierig in Zeilen von höchstens breite Zeichen umbricht und die Zeilen als Liste zurückgibt. Wörter werden durch beliebige Leerzeichen getrennt und in der Ausgabe durch genau ein Leerzeichen. Ein Wort, das länger als breite ist, steht allein in einer Zeile und wird nicht zerschnitten. Gib nur den Python-Code in einem ```python-Block aus, ohne Beispielaufrufe und ohne Tests. Halte dich exakt an die vorgegebenen Namen.",
+  "tests": "assert umbrechen('Der schnelle braune Fuchs springt', 10)==['Der','schnelle','braune','Fuchs','springt']\nassert umbrechen('a b c d e f', 3)==['a b','c d','e f']\nassert umbrechen('kurz Donaudampfschiff ok', 6)==['kurz','Donaudampfschiff','ok']\nassert umbrechen('', 5)==[] and umbrechen('  eins   zwei ', 20)==['eins zwei']"
+ },
+ {
+  "id": "d12",
+  "frage": "Schreibe eine Funktion arbeitstage(start, ende), die die Anzahl der Tage von Montag bis Freitag zwischen zwei datetime.date-Werten zählt, beide eingeschlossen. Ist ende vor start, ist das Ergebnis 0. Feiertage werden nicht berücksichtigt. Gib nur den Python-Code in einem ```python-Block aus, ohne Beispielaufrufe und ohne Tests. Halte dich exakt an die vorgegebenen Namen.",
+  "tests": "from datetime import date\nassert arbeitstage(date(2026,12,7),date(2026,12,13))==5 and arbeitstage(date(2026,12,12),date(2026,12,13))==0\nassert arbeitstage(date(2026,12,1),date(2026,12,31))==23 and arbeitstage(date(2026,12,9),date(2026,12,9))==1 and arbeitstage(date(2026,12,9),date(2026,12,1))==0\nassert arbeitstage(date(2026,1,1),date(2026,12,31))==261"
+ }
+]

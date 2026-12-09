@@ -1,0 +1,40 @@
+strata serve: decode expert cache hit rate: 70.8% (5393 hits / 7620 lookups); 60 more read by the GPU over PCIe or from another GPU (0.8% of all 7680 routed)
+strata serve: conversation cache: parked 68 tokens in 48.0 ms; parked=2 bytes=474030580 evictions=0 snapshot_bytes=237103640 reused_kv_bytes=0
+strata prefill: QSA layers: norm + rope in one pass on, attention gate in the attention epilogue off
+strata serve: PCIe share: the CPU pool takes 100 us per missed expert (13.8 GB/s of expert bytes), the link 6.0 GB/s -> pcie_frac 0.35 (was 0.30; --pcie-frac N fixes it, STRATA_PCIE_FRAC_DEFAULT=old keeps the start-up rule)
+strata serve: PCIe share: the CPU pool takes 98 us per missed expert (14.2 GB/s of expert bytes), the link 6.0 GB/s -> pcie_frac 0.30 (was 0.35; --pcie-frac N fixes it, STRATA_PCIE_FRAC_DEFAULT=old keeps the start-up rule)
+strata serve: adaptive tier: the swaps held the windows up by 11.8% (31.88 ms per token): trying the asynchronous tier for a while
+strata serve: adaptive tier: the asynchronous tier stays on (30.29 against 31.88 ms per token)
+strata serve: prompt 78 tokens = 0 reused + 78 read in 878 ms (88.9 tok/s), 400 generated in 12143 ms (32.9 tok/s), drafts accepted 29 of 52, 1 checkpoints
+strata serve: checkpoint pool: this request took 3 checkpoints ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 89.8% (180544 hits / 201055 lookups); 1985 more read by the GPU over PCIe or from another GPU (1.0% of all 203040 routed)
+strata serve: asynchronous adaptive tier: 128 rounds, 2067 experts swapped in, 30.1 ms per round (start to flip, between windows) (arena, copy-in only, batch 0, wait 1, pick inline 0.19 ms/round)
+strata serve: suffix drafts: 17 windows, 29 of 52 drafts accepted
+strata serve: conversation cache: the reply this request replaces is not parked (404 tokens past the turn checkpoint at 73)
+strata serve: prompt 78 tokens = 73 reused + 5 read in 144 ms (34.7 tok/s), 400 generated in 11391 ms (35.1 tok/s), drafts accepted 36 of 56, 1 checkpoints
+strata serve: decode expert cache hit rate: 91.7% (183745 hits / 200340 lookups); 1260 more read by the GPU over PCIe or from another GPU (0.6% of all 201600 routed)
+strata serve: asynchronous adaptive tier: 310 rounds, 4954 experts swapped in, 31.4 ms per round (start to flip, between windows) (arena, copy-in only, batch 0, wait 1, pick inline 0.19 ms/round)
+strata serve: suffix drafts: 16 windows, 36 of 56 drafts accepted
+strata serve: conversation cache: the reply this request replaces is not parked (404 tokens past the turn checkpoint at 73)
+strata serve: prompt 78 tokens = 73 reused + 5 read in 147 ms (34.0 tok/s), 400 generated in 11381 ms (35.1 tok/s), drafts accepted 42 of 62, 1 checkpoints
+strata serve: decode expert cache hit rate: 91.2% (182504 hits / 200153 lookups); 1447 more read by the GPU over PCIe or from another GPU (0.7% of all 201600 routed)
+strata serve: asynchronous adaptive tier: 489 rounds, 8042 experts swapped in, 31.7 ms per round (start to flip, between windows) (arena, copy-in only, batch 0, wait 1, pick inline 0.19 ms/round)
+strata serve: suffix drafts: 18 windows, 42 of 62 drafts accepted
+strata serve: conversation cache: parked 477 tokens in 63.6 ms; parked=3 bytes=716983508 evictions=0 snapshot_bytes=242952928 reused_kv_bytes=0
+strata serve: the lent prompt buffers are sized for the request's own short last chunk (tail 0 tokens, not the stream floor's 3071); STRATA_PREFILL_TAIL_LOAN=0 keeps the floor's
+strata: prompt experts on the fused int8 kernels (STRATA_PF_FUSED=1, #136)
+strata serve: prompt 3263 tokens = 0 reused + 3263 read in 5853 ms (557.5 tok/s), 400 generated in 10911 ms (36.7 tok/s), drafts accepted 96 of 140, 1 checkpoints
+strata serve: checkpoint pool: this request took 3 checkpoints ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 88.9% (186758 hits / 210142 lookups); 2978 more read by the GPU over PCIe or from another GPU (1.4% of all 213120 routed)
+strata serve: asynchronous adaptive tier: 641 rounds, 12878 experts swapped in, 32.7 ms per round (start to flip, between windows) (arena, copy-in only, batch 0, wait 1, pick inline 0.19 ms/round)
+strata serve: suffix drafts: 44 windows, 96 of 140 drafts accepted
+strata serve: conversation cache: the reply this request replaces is not parked (404 tokens past the turn checkpoint at 3258)
+strata serve: prompt 3263 tokens = 3258 reused + 5 read in 119 ms (42.1 tok/s), 400 generated in 10502 ms (38.1 tok/s), drafts accepted 121 of 179, 1 checkpoints
+strata serve: decode expert cache hit rate: 88.9% (192545 hits / 216645 lookups); 3195 more read by the GPU over PCIe or from another GPU (1.5% of all 219840 routed)
+strata serve: asynchronous adaptive tier: 781 rounds, 17575 experts swapped in, 33.8 ms per round (start to flip, between windows) (arena, copy-in only, batch 0, wait 1, pick inline 0.19 ms/round)
+strata serve: suffix drafts: 57 windows, 121 of 179 drafts accepted
+strata serve: conversation cache: the reply this request replaces is not parked (404 tokens past the turn checkpoint at 3258)
+strata serve: prompt 3263 tokens = 3258 reused + 5 read in 90 ms (55.3 tok/s), 400 generated in 11755 ms (34.0 tok/s), drafts accepted 68 of 143, 1 checkpoints
+strata serve: decode expert cache hit rate: 89.8% (202542 hits / 225478 lookups); 2522 more read by the GPU over PCIe or from another GPU (1.1% of all 228000 routed)
+strata serve: asynchronous adaptive tier: 947 rounds, 21886 experts swapped in, 34.3 ms per round (start to flip, between windows) (arena, copy-in only, batch 0, wait 1, pick inline 0.19 ms/round)
+strata serve: suffix drafts: 45 windows, 68 of 143 drafts accepted

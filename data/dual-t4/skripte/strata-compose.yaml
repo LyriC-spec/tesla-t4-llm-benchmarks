@@ -1,0 +1,33 @@
+# Strata auf den beiden T4 (nach tools/docker/compose/docker-compose.nvidia.yml, Strata-Repo)
+# Start:  cd /mnt/apps/strata && docker compose up -d   ;  Log: docker compose logs -f
+# Schluessel in .env (API_KEY). Modell/Familie/Karten unten oder per Umgebung.
+services:
+  strata:
+    image: ghcr.io/niko1221/strata:latest-cuda13
+    container_name: strata
+    restart: "no"
+    ports:
+      - "${STRATA_BIND:-127.0.0.1}:8080:8080"
+    environment:
+      FAMILY: ${FAMILY:-}
+      MODEL: ${MODEL:-Balanced}
+      PRESET: ${PRESET:-qwen4-balanced}
+      CONTEXT: ${CONTEXT:-32k}
+      VISION: "off"
+      TUNE: skip
+      GPUS: ${GPUS:-0,1}
+      STRATA_SET: ${STRATA_SET:-}
+      API_KEY: ${API_KEY}
+    volumes:
+      - /mnt/apps/strata/data:/data
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    ulimits:
+      memlock: { soft: -1, hard: -1 }
+    shm_size: 2gb
+    stop_grace_period: 2m

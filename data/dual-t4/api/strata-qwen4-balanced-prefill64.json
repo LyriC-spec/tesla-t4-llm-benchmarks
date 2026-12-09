@@ -1,0 +1,104 @@
+{
+ "name": "strata-qwen4-balanced-prefill64",
+ "model": "qwen4-35b-a3b-balanced",
+ "kurz": [
+  {
+   "prompt_tok": 48,
+   "gen_tok": 400,
+   "ttft_s": 0.6,
+   "gen_tps": 26.8,
+   "prefill_tps": 79.6,
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 48,
+    "prompt_ms": 598.2,
+    "prompt_per_token_ms": 12.463,
+    "prompt_per_second": 80.2,
+    "predicted_n": 400,
+    "predicted_ms": 14885.0,
+    "predicted_per_token_ms": 37.212,
+    "predicted_per_second": 26.9,
+    "draft_n": 0,
+    "draft_n_accepted": 0
+   }
+  },
+  {
+   "prompt_tok": 48,
+   "gen_tok": 400,
+   "ttft_s": 0.55,
+   "gen_tps": 31.5,
+   "prefill_tps": 87.1,
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 48,
+    "prompt_ms": 546.3,
+    "prompt_per_token_ms": 11.381,
+    "prompt_per_second": 87.9,
+    "predicted_n": 400,
+    "predicted_ms": 12676.9,
+    "predicted_per_token_ms": 31.692,
+    "predicted_per_second": 31.6,
+    "draft_n": 0,
+    "draft_n_accepted": 0
+   }
+  },
+  {
+   "prompt_tok": 48,
+   "gen_tok": 400,
+   "ttft_s": 0.51,
+   "gen_tps": 33.5,
+   "prefill_tps": 93.3,
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 48,
+    "prompt_ms": 509.7,
+    "prompt_per_token_ms": 10.619,
+    "prompt_per_second": 94.2,
+    "predicted_n": 400,
+    "predicted_ms": 11897.3,
+    "predicted_per_token_ms": 29.743,
+    "predicted_per_second": 33.6,
+    "draft_n": 0,
+    "draft_n_accepted": 0
+   }
+  }
+ ],
+ "lang": [
+  {
+   "prompt_tok": 0,
+   "gen_tok": 0,
+   "ttft_s": null,
+   "gen_tps": null,
+   "prefill_tps": null,
+   "timings": null
+  },
+  {
+   "prompt_tok": 0,
+   "gen_tok": 0,
+   "ttft_s": null,
+   "gen_tps": null,
+   "prefill_tps": null,
+   "timings": null
+  },
+  {
+   "prompt_tok": 0,
+   "gen_tok": 0,
+   "ttft_s": null,
+   "gen_tps": null,
+   "prefill_tps": null,
+   "timings": null
+  }
+ ],
+ "kurz_median": {
+  "gen_tps": 31.5,
+  "prefill_tps": 87.1,
+  "ttft_s": 0.55,
+  "prompt_tok": 48
+ },
+ "lang_median": {
+  "gen_tps": null,
+  "prefill_tps": null,
+  "ttft_s": null,
+  "prompt_tok": 0
+ }
+}

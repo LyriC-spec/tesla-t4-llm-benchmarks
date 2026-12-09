@@ -13,6 +13,47 @@ roughly to any 16 GB card.
 
 **Deutsche Kurzfassung:** [README.de.md](README.de.md)
 
+## Two T4 in one machine (December 2026)
+
+On a second machine with **two T4** (Xeon D-1541, 128 GB RAM, PCIe 3.0 x8 each, no
+NVLink) we measured eleven models on one card against two:
+
+* **Qwen4-35B-A3B in Q6 runs at 51–52 tok/s** with llama.cpp tensor split
+  (`-sm tensor`), reads 19.5K tokens in 17 s, scores on par with 80B MoE models
+  in our quality and coding tests, and was the only model that finished a
+  multi-hour agent task on its own. → [docs/dual-t4-qwen4.md](docs/dual-t4-qwen4.md)
+* **Tensor split beats layer split by ~40 %** for dense 24–31B models and turns
+  4–6 tok/s (one card plus offload) into ~20. Not every architecture supports it
+  yet: Nemotron, GLM-4.7-Flash and Inkling need layer split.
+  → [docs/dual-t4.md](docs/dual-t4.md)
+* **One card → the quant that fits; two cards → one step up.** Qwen3.8-27B IQ4_XS
+  does 14–18 tok/s at 48K on one card; on two it is 25–27, or Q6_K with 128K and
+  MTP at 21–24. → [docs/dual-t4-qwen38.md](docs/dual-t4-qwen38.md)
+* **Two T4 come close to an Arc Pro B70** for MoE models with 3B active
+  parameters (90–98 % at long context): both have about 600 GB/s of memory
+  bandwidth. Dense models reach 50–70 %.
+  → [docs/dual-t4-long-context.md](docs/dual-t4-long-context.md)
+* **Strata** runs the 80B Qwen3.8-Flash-Next family at 35–44 tok/s, but uses
+  multiple cards only as layer split, runs Qwen4 on one card only, and is
+  CPU-bound with Hy4-Flash (7 tok/s). → [docs/strata-on-t4.md](docs/strata-on-t4.md)
+
+| Model | 1 card (tok/s) | 2 cards (tok/s) | Best way on 2 cards |
+|---|---:|---:|---|
+| **Qwen4-35B-A3B** UD-Q6_K | 26.7 | **51–52** | tensor split |
+| Ornith-1.5-35B-A3B Q5_K_M | 43.7 | 85.6 | tensor split |
+| Nemotron-3.5-Lightning-30B-A3B | 24.0 | 70.0 (75 with MTP) | layer split |
+| GLM-4.7-Flash | 32.6 | 58.8 | layer split |
+| Qwen3.8-Flash-Next 80B Q2_0 | 35.1 | 43.9 | Strata |
+| Orca IQ3_XXS (Flash-Next fine-tune) | 25–27 | 37–44 | Strata |
+| Gemma-4-31B | 5.9 | 21.1 (28 with MTP) | tensor split |
+| Qwen3.8-27B | 14–18 (IQ4_XS) | 25–27 (IQ4_XS), 21–24 (Q6_K) | tensor split |
+| Mistral-Small-3.2-24B Q6_K | 5.4 | 19.7 | tensor split |
+| Inkling-2-Mini | **21.5** | 18.0 | one card |
+| Hy4-Flash SQ-128 (220B) | 4.3–4.8 | 6.6–7.1 | not usable |
+
+Mixed sources (`llama-bench` and server runs); each page says which number is
+which. Raw data and scripts: [data/dual-t4/](data/dual-t4/).
+
 ## What changed in the December 2026 update
 
 The first version (August 2026, llama.cpp `b10200`) is still below, unchanged.
@@ -29,8 +70,8 @@ Since then:
 * **Running close to the limit** needs more than "free VRAM at idle". The
   compute buffer, batch size and the draft model all need their own share.
   → [docs/memory-budget.md](docs/memory-budget.md)
-* **Two T4 in one box**: tensor split turns 4–6 tok/s (one card plus offload)
-  into ~20 tok/s for dense 24–31B models. → [docs/dual-t4.md](docs/dual-t4.md)
+* **Two T4 in one box**: eleven models on one card against two, see
+  [below](#two-t4-in-one-machine-december-2026). → [docs/dual-t4.md](docs/dual-t4.md)
 * A current [llama-swap configuration](examples/llama-swap-config.yaml) with all
   entries below.
 
@@ -247,7 +288,10 @@ Please weigh these before quoting any number here.
   changed between measurements.
 * **One German test prompt** for the August data. The tokenizer findings in
   particular are language-specific.
-* **One card per machine**, except [docs/dual-t4.md](docs/dual-t4.md). Turing has
+* **Quality tests are small**: 34 tasks, 12 coding and 8 agent tasks, one to
+  four runs each, German prompts. Good enough to spot large gaps, not to rank
+  close models.
+* **One card per machine**, except the [dual-T4 pages](docs/dual-t4.md). Turing has
   quirks (no BF16, no FP8) that newer architectures do not.
 
 **How this was produced.** Measurements were taken on our own hardware, scripted
@@ -262,9 +306,12 @@ and other languages.
 MIT — see [LICENSE](LICENSE). The measurement data is free to reuse; a link back
 is appreciated but not required.
 
-## Test system
+## Test systems
 
-UGREEN NASync iDX6011 running TrueNAS SCALE · Intel Core Ultra 5 125H · 64 GB
+Dual-T4 pages: ASRock Rack D1541D4U · Intel Xeon D-1541 (8 cores) · 128 GB
+DDR4-2400 · two Tesla T4 on PCIe 3.0 x8 each · TrueNAS · driver 580.173.
+
+Everything else: UGREEN NASync iDX6011 running TrueNAS SCALE · Intel Core Ultra 5 125H · 64 GB
 LPDDR5-7467 · Tesla T4 16 GB on PCIe 3.0 x8 · NVIDIA driver 580.173 · models on
 NVMe · served through llama-swap (`ghcr.io/mostlygeek/llama-swap:cuda`).
 

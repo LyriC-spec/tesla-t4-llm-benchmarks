@@ -1,0 +1,77 @@
+15:03:15 tp-mtp geladen nach 105 s; 14729 MiB 14729 MiB 
+1-bash pn 104 pps 0.7 n 700 tps 14.6 dn 672 da 474 fin length err None
+2-python pn 120 pps 164.9 n 700 tps 30.1 dn 622 da 491 fin length err None
+3-zfs pn 69 pps 120.6 n 363 tps 20.3 dn 495 da 197 fin stop err None
+4-zusammenfassung pn 1417 pps 404.1 n 254 tps 21.1 dn 327 da 144 fin stop err None
+5-mail pn 82 pps 138.2 n 121 tps 20.6 dn 156 da 68 fin stop err None
+6-lang pn 9501 pps 464.3 n 670 tps 26.7 dn 654 da 452 fin stop err None
+7-tief pn 85962 pps 328.2 n 409 tps 22.1 dn 423 da 267 fin stop err None
+T4-ENDE tp-mtp
+15:14:25 tp-ohne geladen nach 75 s; 13891 MiB 13891 MiB 
+1-bash pn 104 pps 0.7 n 700 tps 11.2 dn None da None fin length err None
+2-python pn 120 pps 225.9 n 700 tps 17.3 dn None da None fin length err None
+3-zfs pn 69 pps 153.2 n 442 tps 17.2 dn None da None fin stop err None
+4-zusammenfassung pn 1417 pps 442.3 n 228 tps 16.9 dn None da None fin stop err None
+5-mail pn 82 pps 170.8 n 103 tps 16.7 dn None da None fin stop err None
+6-lang pn 9501 pps 489.1 n 472 tps 16.4 dn None da None fin stop err None
+7-tief pn 85962 pps 345.9 n 510 tps 14.6 dn None da None fin stop err None
+T4-ENDE tp-ohne
+15:27:39 ink-q4-dspark geladen nach 150 s; 14645 MiB 12993 MiB 
+1-bash pn 94 pps 155.3 n 700 tps 19.2 dn 772 da 312 fin length err None
+2-python pn 112 pps 168.3 n 700 tps 23.4 dn 620 da 388 fin length err None
+3-zfs pn 59 pps 126.9 n 700 tps 17.7 dn 851 da 272 fin length err None
+4-zusammenfassung pn 1398 pps 344.2 n 700 tps 17.1 dn 754 da 321 fin length err None
+5-mail pn 77 pps 147.2 n 582 tps 17.5 dn 726 da 219 fin stop err None
+6-lang pn 9182 pps 348.1 n 700 tps 16.5 dn 689 da 354 fin length err None
+7-tief pn 83424 pps 232.6 n 700 tps 9.2 dn 627 da 385 fin length err None
+T4-ENDE ink-q4-dspark
+15:42:25 qwen-layer-mtp START-FEHLER: 1.23.536.548 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 512.00 MiB on device 1: cudaMalloc failed: out of memory 1.23.536.556 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA1 buffer of size 536870912 1.23.538.191 E llama_init_from_model: failed to initialize the context: failed to allocate buffer for kv cache 
+T4-ENDE qwen-layer-mtp
+ALLES-ENDE
+15:44:55 ornith-tp-256k geladen nach 145 s; 15161 MiB 15161 MiB 
+1-bash pn 104 pps 433.9 n 700 tps 84.4 dn None da None fin length err None
+2-python pn 120 pps 487.3 n 700 tps 84.0 dn None da None fin length err None
+3-zfs pn 69 pps 321.4 n 412 tps 83.8 dn None da None fin stop err None
+4-zusammenfassung pn 1417 pps 1425.3 n 260 tps 82.3 dn None da None fin stop err None
+5-mail pn 82 pps 357.0 n 186 tps 81.9 dn None da None fin stop err None
+6-lang pn 9501 pps 1755.8 n 547 tps 80.0 dn None da None fin stop err None
+7-tief pn 85962 pps 1157.0 n 452 tps 63.0 dn None da None fin stop err None
+8-256k pn 243455 pps 657.6 n 700 tps 44.6 dn None da None fin length err None
+T4-ENDE ornith-tp-256k
+ORNITH-FERTIG
+15:56:56 qwen-layer-mtp-ts geladen nach 95 s; 15849 MiB 15915 MiB 
+1-bash pn None pps 0 n None tps 0 dn None da None fin None err Remote end closed connection without response
+2-python pn None pps 0 n None tps 0 dn None da None fin None err [Errno 104] Connection reset by peer
+3-zfs pn None pps 0 n None tps 0 dn None da None fin None err [Errno 104] Connection reset by peer
+4-zusammenfassung pn None pps 0 n None tps 0 dn None da None fin None err [Errno 104] Connection reset by peer
+5-mail pn None pps 0 n None tps 0 dn None da None fin None err [Errno 104] Connection reset by peer
+6-lang pn None pps 0 n None tps 0 dn None da None fin None err [Errno 104] Connection reset by peer
+7-tief pn None pps 0 n None tps 0 dn None da None fin None err [Errno 104] Connection reset by peer
+T4-ENDE qwen-layer-mtp-ts
+ALLES-FERTIG
+16:03:01 gemma-tp-192k START-FEHLER: /app/ggml/src/ggml-backend-meta.cpp:1928: GGML_ASSERT(bufs.back() != nullptr) failed 2.06.619.758 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 2098.00 MiB on device 0: cudaMalloc failed: out of memory libggml-base.so.1(ggml_abort+0x15b)[0x7f3b906dbb8b] 
+T4-ENDE gemma-tp-192k
+16:04:48 gemma-tp-128k geladen nach 105 s; 15199 MiB 15199 MiB 
+1-bash pn 104 pps 266.0 n 645 tps 26.7 dn 657 da 425 fin stop err None
+2-python pn 124 pps 281.5 n 700 tps 35.2 dn 642 da 484 fin length err None
+3-zfs pn 68 pps 214.9 n 344 tps 26.0 dn 432 da 199 fin stop err None
+4-zusammenfassung pn 1428 pps 404.7 n 192 tps 27.8 dn 207 da 122 fin stop err None
+5-mail pn 84 pps 227.2 n 278 tps 27.7 dn 324 da 169 fin stop err None
+6-lang pn 9806 pps 434.7 n 589 tps 28.4 dn 576 da 396 fin stop err None
+7-tief pn 88211 pps 268.4 n 418 tps 21.1 dn 366 da 295 fin stop err None
+T4-ENDE gemma-tp-128k
+16:15:06 nemotron-layer-128k START-FEHLER: 0.51.435.199 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 91.09 MiB on device 1: cudaMalloc failed: out of memory 0.51.435.232 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA1 buffer of size 95518720 0.51.444.041 E llama_init_from_model: failed to initialize the context: failed to allocate buffer for rs cache 
+T4-ENDE nemotron-layer-128k
+16:15:18 nemotron-layer-128k-ts START-FEHLER: 0.08.201.739 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 512.00 MiB on device 0: cudaMalloc failed: out of memory 0.08.201.746 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 536870912 0.08.202.491 E llama_init_from_model: failed to initialize the context: failed to allocate buffer for kv cache 
+T4-ENDE nemotron-layer-128k-ts
+GN-FERTIG
+16:17:16 nemo-ts52 geladen nach 100 s; 15519 MiB 15733 MiB 
+1-bash pn 106 pps 332.5 n 677 tps 81.0 dn 714 da 439 fin stop err None
+2-python pn 122 pps 381.1 n 700 tps 87.4 dn 683 da 471 fin length err None
+3-zfs pn 72 pps 282.9 n 359 tps 61.6 dn 501 da 191 fin stop err None
+4-zusammenfassung pn 1427 pps 1064.1 n 196 tps 62.3 dn 267 da 106 fin stop err None
+5-mail pn 84 pps 310.9 n 105 tps 75.7 dn 117 da 66 fin stop err None
+6-lang pn 9459 pps 1643.7 n 700 tps 85.7 dn 673 da 474 fin length err None
+7-tief pn 86508 pps 1174.7 n 700 tps 72.5 dn 701 da 465 fin length err None
+T4-ENDE nemo-ts52
+NEMO-FERTIG

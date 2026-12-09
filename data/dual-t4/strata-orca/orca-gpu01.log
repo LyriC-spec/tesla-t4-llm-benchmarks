@@ -1,0 +1,9 @@
+19:08:46 strata-orca-iq3xxs-gpu01 start
+19:09:37 strata-orca-iq3xxs-gpu01 bereit; VRAM: 14729 MiB 14637 MiB 
+strata-orca-iq3xxs-gpu01     kurz  prompt    78 tok  TTFT   0.14 s  prefill   575.8 t/s  gen   37.3 t/s
+strata-orca-iq3xxs-gpu01     lang  prompt  3263 tok  TTFT   0.15 s  prefill 21447.6 t/s  gen   41.5 t/s
+strata-orca-iq3xxs-gpu01 prefill   4868 tok  TTFT    9.37 s    519.6 t/s
+strata-orca-iq3xxs-gpu01 prefill  19473 tok  TTFT   23.05 s    844.6 t/s
+strata-orca-iq3xxs-gpu01 prefill   4872 tok  TTFT    8.55 s    570.0 t/s
+strata-orca-iq3xxs-gpu01 prefill  19593 tok  TTFT   22.67 s    864.1 t/s
+19:12:02 strata-orca-iq3xxs-gpu01 fertig

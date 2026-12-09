@@ -1,0 +1,25 @@
+{
+ "name": "strata-hy4-sq128-gpu01",
+ "prefill": [
+  {
+   "prompt_tok": 5433,
+   "ttft_s": 50.07,
+   "prefill_tps": 108.5
+  },
+  {
+   "prompt_tok": 21711,
+   "ttft_s": 187.97,
+   "prefill_tps": 115.5
+  },
+  {
+   "prompt_tok": 5498,
+   "ttft_s": 49.31,
+   "prefill_tps": 111.5
+  },
+  {
+   "prompt_tok": 21677,
+   "ttft_s": 187.78,
+   "prefill_tps": 115.4
+  }
+ ]
+}

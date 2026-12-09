@@ -1,0 +1,25 @@
+{
+ "name": "q38-iq4xs-1karte-idx",
+ "prefill": [
+  {
+   "prompt_tok": 4866,
+   "ttft_s": 16.53,
+   "prefill_tps": 294.4
+  },
+  {
+   "prompt_tok": 19467,
+   "ttft_s": 73.12,
+   "prefill_tps": 266.2
+  },
+  {
+   "prompt_tok": 4898,
+   "ttft_s": 16.86,
+   "prefill_tps": 290.5
+  },
+  {
+   "prompt_tok": 19552,
+   "ttft_s": 73.52,
+   "prefill_tps": 266.0
+  }
+ ]
+}

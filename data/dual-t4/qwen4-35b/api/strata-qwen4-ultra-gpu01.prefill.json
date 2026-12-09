@@ -1,0 +1,25 @@
+{
+ "name": "strata-qwen4-ultra-gpu01",
+ "prefill": [
+  {
+   "prompt_tok": 4870,
+   "ttft_s": 26.92,
+   "prefill_tps": 180.9
+  },
+  {
+   "prompt_tok": 19539,
+   "ttft_s": 94.02,
+   "prefill_tps": 207.8
+  },
+  {
+   "prompt_tok": 4871,
+   "ttft_s": 24.36,
+   "prefill_tps": 199.9
+  },
+  {
+   "prompt_tok": 19473,
+   "ttft_s": 93.37,
+   "prefill_tps": 208.6
+  }
+ ]
+}

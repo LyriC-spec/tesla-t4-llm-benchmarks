@@ -1,0 +1,25 @@
+{
+ "name": "llama-qwen4-q6-tensor",
+ "prefill": [
+  {
+   "prompt_tok": 4832,
+   "ttft_s": 4.69,
+   "prefill_tps": 1030.9
+  },
+  {
+   "prompt_tok": 19544,
+   "ttft_s": 17.12,
+   "prefill_tps": 1141.5
+  },
+  {
+   "prompt_tok": 4807,
+   "ttft_s": 4.62,
+   "prefill_tps": 1041.4
+  },
+  {
+   "prompt_tok": 19506,
+   "ttft_s": 17.31,
+   "prefill_tps": 1126.6
+  }
+ ]
+}

@@ -1,0 +1,307 @@
+{
+ "name": "strata-quali-q2",
+ "gesamt": 30,
+ "von": 34,
+ "je_art": {
+  "rechnen": [
+   10,
+   10
+  ],
+  "logik": [
+   4,
+   4
+  ],
+  "wissen": [
+   6,
+   6
+  ],
+  "code": [
+   5,
+   8
+  ],
+  "kontext": [
+   3,
+   4
+  ],
+  "format": [
+   2,
+   2
+  ]
+ },
+ "gen_tok": 13889,
+ "sek": 294.2,
+ "zeilen": [
+  {
+   "id": "m1",
+   "ok": true,
+   "info": "222",
+   "gen_tok": 209,
+   "sek": 4.7,
+   "ende": "stop"
+  },
+  {
+   "id": "m2",
+   "ok": true,
+   "info": "381",
+   "gen_tok": 619,
+   "sek": 10.8,
+   "ende": "stop"
+  },
+  {
+   "id": "m3",
+   "ok": true,
+   "info": "15:40",
+   "gen_tok": 414,
+   "sek": 7.6,
+   "ende": "stop"
+  },
+  {
+   "id": "m4",
+   "ok": true,
+   "info": "31",
+   "gen_tok": 192,
+   "sek": 3.7,
+   "ende": "stop"
+  },
+  {
+   "id": "m5",
+   "ok": true,
+   "info": "120",
+   "gen_tok": 298,
+   "sek": 5.1,
+   "ende": "stop"
+  },
+  {
+   "id": "m6",
+   "ok": true,
+   "info": "394",
+   "gen_tok": 157,
+   "sek": 3.1,
+   "ende": "stop"
+  },
+  {
+   "id": "m7",
+   "ok": true,
+   "info": "1/9",
+   "gen_tok": 183,
+   "sek": 3.9,
+   "ende": "stop"
+  },
+  {
+   "id": "m8",
+   "ok": true,
+   "info": "5624.32",
+   "gen_tok": 163,
+   "sek": 3.5,
+   "ende": "stop"
+  },
+  {
+   "id": "m9",
+   "ok": true,
+   "info": "325",
+   "gen_tok": 259,
+   "sek": 4.8,
+   "ende": "stop"
+  },
+  {
+   "id": "m10",
+   "ok": true,
+   "info": "360",
+   "gen_tok": 149,
+   "sek": 2.9,
+   "ende": "stop"
+  },
+  {
+   "id": "l1",
+   "ok": true,
+   "info": "Anna",
+   "gen_tok": 169,
+   "sek": 3.9,
+   "ende": "stop"
+  },
+  {
+   "id": "l2",
+   "ok": true,
+   "info": "Ja",
+   "gen_tok": 71,
+   "sek": 2.4,
+   "ende": "stop"
+  },
+  {
+   "id": "l3",
+   "ok": true,
+   "info": "8",
+   "gen_tok": 801,
+   "sek": 15.2,
+   "ende": "stop"
+  },
+  {
+   "id": "l4",
+   "ok": true,
+   "info": "Samstag",
+   "gen_tok": 275,
+   "sek": 5.3,
+   "ende": "stop"
+  },
+  {
+   "id": "w1",
+   "ok": true,
+   "info": "Eisen",
+   "gen_tok": 101,
+   "sek": 2.5,
+   "ende": "stop"
+  },
+  {
+   "id": "w2",
+   "ok": true,
+   "info": "1989",
+   "gen_tok": 116,
+   "sek": 2.7,
+   "ende": "stop"
+  },
+  {
+   "id": "w3",
+   "ok": true,
+   "info": "Canberra",
+   "gen_tok": 94,
+   "sek": 2.5,
+   "ende": "stop"
+  },
+  {
+   "id": "w4",
+   "ok": true,
+   "info": "128",
+   "gen_tok": 108,
+   "sek": 2.6,
+   "ende": "stop"
+  },
+  {
+   "id": "w5",
+   "ok": true,
+   "info": "443",
+   "gen_tok": 120,
+   "sek": 2.8,
+   "ende": "stop"
+  },
+  {
+   "id": "w6",
+   "ok": true,
+   "info": "Goethe",
+   "gen_tok": 126,
+   "sek": 3.0,
+   "ende": "stop"
+  },
+  {
+   "id": "c1",
+   "ok": false,
+   "info": "[\"NameError: name 'ist_palindrom' is not defined. Did you mean: 'is_palindrom'?\"]",
+   "gen_tok": 182,
+   "sek": 4.5,
+   "ende": "stop"
+  },
+  {
+   "id": "c2",
+   "ok": true,
+   "info": "",
+   "gen_tok": 262,
+   "sek": 5.6,
+   "ende": "stop"
+  },
+  {
+   "id": "c3",
+   "ok": true,
+   "info": "",
+   "gen_tok": 349,
+   "sek": 7.3,
+   "ende": "stop"
+  },
+  {
+   "id": "c4",
+   "ok": true,
+   "info": "",
+   "gen_tok": 308,
+   "sek": 5.7,
+   "ende": "stop"
+  },
+  {
+   "id": "c5",
+   "ok": true,
+   "info": "",
+   "gen_tok": 525,
+   "sek": 10.7,
+   "ende": "stop"
+  },
+  {
+   "id": "c6",
+   "ok": false,
+   "info": "[\"NameError: name 'ist_primzahl' is not defined. Did you mean: 'is_primzahl'?\"]",
+   "gen_tok": 255,
+   "sek": 4.8,
+   "ende": "stop"
+  },
+  {
+   "id": "c7",
+   "ok": true,
+   "info": "",
+   "gen_tok": 288,
+   "sek": 5.6,
+   "ende": "stop"
+  },
+  {
+   "id": "c8",
+   "ok": false,
+   "info": "['AssertionError']",
+   "gen_tok": 484,
+   "sek": 10.3,
+   "ende": "stop"
+  },
+  {
+   "id": "k1",
+   "ok": true,
+   "info": "10.222.132.206",
+   "gen_tok": 108,
+   "sek": 15.2,
+   "ende": "stop"
+  },
+  {
+   "id": "k2",
+   "ok": true,
+   "info": "srv-189",
+   "gen_tok": 2100,
+   "sek": 40.2,
+   "ende": "stop"
+  },
+  {
+   "id": "k3",
+   "ok": true,
+   "info": "46",
+   "gen_tok": 1961,
+   "sek": 41.9,
+   "ende": "stop"
+  },
+  {
+   "id": "k4",
+   "ok": false,
+   "info": "48120",
+   "gen_tok": 2094,
+   "sek": 40.9,
+   "ende": "stop"
+  },
+  {
+   "id": "f1",
+   "ok": true,
+   "info": "{\"stadt\":\"München\",\"einwohner\":1500000,\"bundesland\":\"Bayern\"}",
+   "gen_tok": 170,
+   "sek": 3.9,
+   "ende": "stop"
+  },
+  {
+   "id": "f2",
+   "ok": true,
+   "info": "Himmel ist blau",
+   "gen_tok": 179,
+   "sek": 4.6,
+   "ende": "stop"
+  }
+ ]
+}

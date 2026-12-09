@@ -1,0 +1,37 @@
+19:58:22 strata-quali-orca start
+19:59:23 strata-quali-orca bereit; VRAM: 14727 MiB 14635 MiB 
+m1     10.2 s    380 tok  ANTWORT: 222
+m2     30.3 s   1347 tok  ANTWORT: 381
+m3     20.5 s    828 tok  ANTWORT: 15:40
+m4      6.8 s    271 tok  ANTWORT: 31
+m5     11.3 s    471 tok  ANTWORT: 120
+m6      6.5 s    260 tok  ANTWORT: 394
+m7      7.2 s    258 tok  ANTWORT: 1/9
+m8      6.2 s    240 tok  ANTWORT: 5624,32
+m9      8.4 s    341 tok  ANTWORT: 325
+m10     6.5 s    250 tok  ANTWORT: 360
+l1      6.6 s    244 tok  ANTWORT: Anna
+l2      4.9 s    166 tok  ANTWORT: Ja
+l3      9.8 s    368 tok  ANTWORT: 8
+l4     11.3 s    475 tok  ANTWORT: Samstag
+w1      3.2 s     97 tok  ANTWORT: Eisen
+w2      3.1 s    100 tok  ANTWORT: 1989
+w3      4.3 s    143 tok  ANTWORT: Canberra
+w4      4.0 s    145 tok  ANTWORT: 128 Bit
+w5      4.3 s    160 tok  ANTWORT: 443
+w6      3.7 s    118 tok  ANTWORT: Goethe
+c1      6.2 s    209 tok  ```
+c2     17.1 s    680 tok  ```
+c3     11.5 s    456 tok  ```
+c4     11.9 s    475 tok  ```
+c5     22.7 s    857 tok  ```
+c6     12.0 s    455 tok  ```
+c7     11.1 s    413 tok  ```
+c8     54.4 s   2210 tok  ```
+k1     21.8 s    294 tok  ANTWORT: 10.222.132.206
+k2     50.2 s   2076 tok  ANTWORT: srv-189
+k3     53.3 s   2085 tok  ANTWORT: 46
+k4     53.1 s   2094 tok  ANTWORT: 31128
+f1      7.6 s    253 tok  }
+f2      6.9 s    235 tok  Er ist blau
+20:07:57 strata-quali-orca fertig

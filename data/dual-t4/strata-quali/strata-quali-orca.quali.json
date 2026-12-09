@@ -1,0 +1,312 @@
+{
+ "name": "strata-quali-orca",
+ "model": "orca-iq3_xxs",
+ "antworten": [
+  {
+   "id": "m1",
+   "inhalt": "Der Händler kauft 120 Kisten zu je 7,50 €:\n\nKosten = 120 × 7,50 € = 900 €\n\nEr verkauft 85 % von 120 Kisten:\n\n120 × 0,85 = 102 Kisten\n\nErlös = 102 × 11 € = 1122 €\n\nGewinn = Erlös − Kosten = 1122 € − 900 € = 222 €\n\nANTWORT: 222",
+   "denken": "We need answer in German likely. Need solve arithmetic. User: \"Ein Händler kauft 120 Kisten zu je 7,50 € und verkauft 85 % davon zu je 11 €. Die übrigen Kisten werden weggeworfen. Wie hoch ist sein Gewinn in Euro? Antworte am Ende in einer eigenen Zeile mit: ANTWORT: <Ergebnis>\"\n\nNeed compute profit. Buys 120 crates at 7.50 each. Cost = 120*7.50 = 900. Sells 85% of them at 11 each. 85% of 120 = 102 crates. Revenue = 102*11 = 1122. Profit = revenue - cost = 222. Need final line ANTWORT: 222. Maybe include explanation. Ensure German. Final line exactly? \"ANTWORT: 222\". Could include Euro? They ask Ergebnis. Use 222. Need maybe comma? 222. Let's craft concise with calculation. Ensure final line own line.\n",
+   "ende": "stop",
+   "prompt_tok": 123,
+   "gen_tok": 380,
+   "sek": 10.2
+  },
+  {
+   "id": "m2",
+   "inhalt": "Es gibt:\n\n- \\( \\lfloor 999/3 \\rfloor = 333 \\) Zahlen unter 1000, die durch 3 teilbar sind,\n- \\( \\lfloor 999/7 \\rfloor = 142 \\) Zahlen unter 1000, die durch 7 teilbar sind,\n- \\( \\lfloor 999/21 \\rfloor = 47 \\) Zahlen, die durch 21 teilbar sind.\n\nDa die durch 21 teilbaren Zahlen doppelt gezählt werden und ausgeschlossen werden sollen, ergibt sich:\n\n\\[\n333 + 142 - 2 \\cdot 47 = 381\n\\]\n\nANTWORT: 381",
+   "denken": "We need answer in German likely. Need solve: Wie viele positive ganze Zahlen kleiner als 1000 sind durch 3 oder durch 7 teilbar, aber nicht durch 21? Need count positive integers <1000 divisible by 3 or 7 but not by 21. Need final line ANTWORT: <Ergebnis>.\n\nLet's compute. Positive integers less than 1000: 1..999. Count divisible by 3 or 7 but not 21. Let A multiples of 3, B multiples of 7. Need |(A ∪ B) \\ C| where C multiples of 21? Actually not divisible by 21. Since divisible by 3 or 7 but not 21. Count = count multiples of 3 <1000 + count multiples of 7 <1000 - 2*count multiples of 21? Let's derive: numbers divisible by 3 or 7 but not 21. Multiples of 3 or 7 that are not multiples of 21. Count = floor(999/3)+floor(999/7)-2*floor(999/21)? Wait union count = |A|+|B|-|A∩B| = floor(999/3)+floor(999/7)-floor(999/21). Then exclude those divisible by 21? But condition \"durch 3 oder durch 7 teilbar, aber nicht durch 21\" means numbers divisible by 3 or 7 but not divisible by 21. Since any number divisible by 21 is divisible by both 3 and 7. So count = |A∪B| - |A∩B| = (|A|+|B|-|A∩B|) - |A∩B| = |A|+|B|-2|A∩B|. Yes.\n\nCompute floors: floor(999/3)=333. floor(999/7)=142? 7*142=994, 7*143=1001. floor(999/21)=47? 21*47=987, 21*48=1008. So 333+142-2*47=475-94=381. Alternatively union count = 333+142-47=428; subtract 47 = 381. Need ensure positive integers less than 1000: 1 to 999 inclusive. Yes.\n\nCheck if \"kleiner als 1000\" excludes 1000. Yes. Multiples of 3 less than 1000: 3..999 count 333. Multiples of 7: 7..994 count 142. Multiples of 21: 21..987 count 47. Count = 333+142-2*47=381.\n\nNeed final answer only? User asks answer at end in own line with ANTWORT: <Ergebnis>. Could include explanation? likely okay. Need final in German. Ensure final line exactly? \"ANTWORT: 381\". Could include explanation before. Need final answer. Ensure no mistakes.\n\nDouble-check: Count numbers <1000 divisible by 3 or 7 but not 21. Let's test small pattern: In each block of 21, numbers divisible by 3 or 7 but not 21: multiples of 3 in 1..21: 3,6,9,12,15,18,21 (7 numbers); multiples of 7: 7,14,21 (3); union excluding 21: 3,6,9,12,15,18,7,14 = 8 per full block of 21? Actually 1..21 includes 21 excluded, so 8. For 1..987 (47 blocks) count 47*8=376. Remaining 988..999: multiples of 3: 990,993,996,999? 999 divisible by 3, not 21? 999/21=47.571 no. Multiples of 7: 994? 994/7=142, not 21? 994/21=47.333 no. Also 987 excluded. So remaining count 5? 990,993,996,999,994 = 5. 376+5=381. Good.\n\nNeed final with maybe explanation. Desired oververbosity 9, but simple problem. Could provide concise explanation. Final line must be ANTWORT: 381. Ensure no extra after? \"Antworte am Ende in einer eigenen Zeile mit: ANTWORT: <Ergebnis>\" means final line should be that. We can include explanation then final line. Ensure final line exactly.\n",
+   "ende": "stop",
+   "prompt_tok": 102,
+   "gen_tok": 1347,
+   "sek": 30.3
+  },
+  {
+   "id": "m3",
+   "inhalt": "Zug A ist um 14:40 Uhr bereits \\(30\\) Minuten = \\(0{,}5\\) Stunden unterwegs.\n\nGefahrene Strecke von Zug A bis 14:40 Uhr:\n\n\\[\n80 \\cdot 0{,}5 = 40 \\text{ km}\n\\]\n\nZug B ist \\(120 - 80 = 40\\) km/h schneller. Die Zeit, um die 40 km aufzuholen, ist:\n\n\\[\n\\frac{40}{40} = 1 \\text{ Stunde}\n\\]\n\nAlso holt B den Zug A um 15:40 Uhr ein.\n\nANTWORT: 15:40",
+   "denken": "We need answer in German likely. Need solve: Train A departs 14:10 at 80 km/h. Train B departs same station same direction 14:40 at 120 km/h. When does B catch A? Need time HH:MM.\n\nLet's compute. At 14:40, A has traveled 30 min = 0.5 h * 80 = 40 km ahead. Relative speed B - A = 40 km/h. Time to catch = distance / relative speed = 40/40 = 1 hour after 14:40 = 15:40. Alternatively from 14:10, A travels t hours, B travels t - 1/3 hours? Let t after 14:10. 80 t = 120 (t - 1/3) => 80t=120t-40 => 40t=40 => t=1 h after 14:10 = 15:10? Wait check: If B starts at 14:40, catch time after B start? Let's solve: Let t be time after 14:40. A distance from station = 80*(1/3 + t) because A started 30 min earlier. B distance = 120 t. Set 80(1/3 + t)=120t => 80/3 + 80t = 120t => 40t=80/3 => t=2/3 h = 40 min. So catch at 15:20? Wait earlier I said 15:40. Let's recalc: At 14:40, A has traveled 30 min * 80 km/h = 40 km. Relative speed 40 km/h. Time to close 40 km = 1 hour. So catch at 15:40. But equation gave t=2/3 h = 40 min? Let's check equation: A distance at time t after 14:40: A started 30 min earlier, so total time for A = 0.5 + t hours. Distance = 80(0.5 + t) = 40 + 80t. B distance = 120t. Set 40 + 80t = 120t => 40 = 40t => t=1. Yes 1 hour. I mistakenly used 1/3. So 15:40. Need final line ANTWORT: 15:40.\n\nNeed final answer maybe with brief explanation. Ensure final line exactly? User says answer at end in own line with: ANTWORT: <Ergebnis>. We can include explanation then final line. Need German. Final line: ANTWORT: 15:40. Ensure no extra after? Could have explanation then final line.\n",
+   "ende": "stop",
+   "prompt_tok": 144,
+   "gen_tok": 828,
+   "sek": 20.5
+  },
+  {
+   "id": "m4",
+   "inhalt": "Die Quersumme von \\(2^{20} = 1.048.576\\) ist \\(1+0+4+8+5+7+6 = 31\\).\n\nANTWORT: 31",
+   "denken": "We need answer in German likely. User asks: \"Wie groß ist die Quersumme von 2 hoch 20? Antworte am Ende in einer eigenen Zeile mit: ANTWORT: <Ergebnis>\" Means: What is the digit sum of 2^20? Answer final line with ANTWORT: <result>. Need compute 2^20 = 1,048,576. Digit sum = 1+0+4+8+5+7+6 = 31. Need final only? Could include explanation? They ask answer at end in own line. We can provide concise explanation and final line. Ensure final line exactly ANTWORT: 31. Need maybe German. Final: maybe \"Die Quersumme von 2^20 = 1.048.576 ist 1+0+4+8+5+7+6 = 31.\n\nANTWORT: 31\". Ensure final line.\n",
+   "ende": "stop",
+   "prompt_tok": 88,
+   "gen_tok": 271,
+   "sek": 6.8
+  },
+  {
+   "id": "m5",
+   "inhalt": "Die Seitenlängen \\(a\\) und \\(b\\) erfüllen:\n\n\\[\n2(a+b)=46 \\Rightarrow a+b=23\n\\]\n\n\\[\n\\sqrt{a^2+b^2}=17 \\Rightarrow a^2+b^2=289\n\\]\n\nDann gilt:\n\n\\[\n(a+b)^2=a^2+2ab+b^2\n\\]\n\n\\[\n23^2=289+2ab\n\\]\n\n\\[\n529=289+2ab \\Rightarrow 2ab=240 \\Rightarrow ab=120\n\\]\n\nDie Fläche ist also \\(120\\,\\text{cm}^2\\).\n\nANTWORT: 120",
+   "denken": "Wir müssen die Aufgabe auf Deutsch lösen. Nutzer fragt: Ein Rechteck hat Umfang 46 cm und Diagonale 17 cm. Wie groß ist seine Fläche in Quadratzentimetern? Am Ende eigene Zeile mit ANTWORT: <Ergebnis>.\n\nWir müssen rechnen. Sei Seiten a,b. Umfang 2(a+b)=46 => a+b=23. Diagonale sqrt(a^2+b^2)=17 => a^2+b^2=289. Fläche A=ab. Wir wissen (a+b)^2 = a^2+2ab+b^2 = 23^2=529. a^2+b^2=289. Also 2ab=529-289=240 => ab=120. Fläche 120 cm². Prüfen: Seiten? a+b=23, ab=120, Wurzeln t^2-23t+120=0, Diskriminante 529-480=49, Seiten 15 und 8, Diagonale 17, Umfang 46. Ja.\n\nAntwort sollte wahrscheinlich nur Ergebnis oder mit kurzer Erklärung? User sagt Antworte am Ende in eigener Zeile mit ANTWORT: <Ergebnis>. Wir können kurze Erklärung geben und letzte Zeile ANTWORT: 120. Sicher.\n",
+   "ende": "stop",
+   "prompt_tok": 106,
+   "gen_tok": 471,
+   "sek": 11.3
+  },
+  {
+   "id": "m6",
+   "inhalt": "17 · 23 + 144 / 12 − 3² = 391 + 12 − 9 = 394\n\nANTWORT: 394",
+   "denken": "We need answer in German likely. User asks: \"Berechne 17 · 23 + 144 / 12 − 3². Antworte am Ende in einer eigenen Zeile mit: ANTWORT: <Ergebnis>\" Need compute expression. Need final answer with ANTWORT: result.\n\nCompute: 17*23 = 391. 144/12 = 12. 3^2 = 9. Sum: 391 + 12 - 9 = 394. Check: 391+12=403, -9=394. Need final line ANTWORT: 394. Could include brief calculation. Ensure final line exactly? \"Antworte am Ende in einer eigenen Zeile mit: ANTWORT: <Ergebnis>\" So final line should be ANTWORT: 394. Could have explanation before. Need final.\n",
+   "ende": "stop",
+   "prompt_tok": 97,
+   "gen_tok": 260,
+   "sek": 6.5
+  },
+  {
+   "id": "m7",
+   "inhalt": "Bei zwei fairen sechsseitigen Würfeln gibt es insgesamt \\(6 \\cdot 6 = 36\\) mögliche Ergebnisse.\n\nDie günstigen Ergebnisse für die Augensumme 9 sind:\n\n\\[\n(3,6),\\ (4,5),\\ (5,4),\\ (6,3)\n\\]\n\nDas sind 4 günstige Ergebnisse.\n\nDie Wahrscheinlichkeit ist also:\n\n\\[\n\\frac{4}{36} = \\frac{1}{9}\n\\]\n\nANTWORT: 1/9",
+   "denken": "Wir müssen die Frage auf Deutsch beantworten. Aufgabe: Wahrscheinlichkeit, mit zwei fairen sechsseitigen Würfeln Augensumme 9 zu werfen. Vollständig gekürzter Bruch. Am Ende eigene Zeile mit ANTWORT: <Ergebnis>.\n\nBerechnung: Zwei faire Würfeln, 36 gleichwahrscheinliche Ergebnisse. Summe 9: (3,6),(4,5),(5,4),(6,3) = 4 Fälle. Wahrscheinlichkeit 4/36 = 1/9. Antwort: ANTWORT: 1/9. Vielleicht kurz erklären.\n",
+   "ende": "stop",
+   "prompt_tok": 111,
+   "gen_tok": 258,
+   "sek": 7.2
+  },
+  {
+   "id": "m8",
+   "inhalt": "Der Endbetrag nach 3 Jahren bei 4 % Zinseszins pro Jahr beträgt:\n\n\\[\n5000 \\cdot 1{,}04^3 = 5624{,}32 \\text{ €}\n\\]\n\nANTWORT: 5624,32",
+   "denken": "Wir müssen die Aufgabe lösen: 5000 € werden 3 Jahre lang zu 4 % pro Jahr mit Zinseszins angelegt. Endbetrag auf Cent genau. Formel: Endbetrag = 5000 * (1 + 0.04)^3. Berechnen: 1.04^3 = 1.124864? Prüfen: 1.04^2=1.0816, *1.04=1.124864. *5000 = 5624.32. Auf Cent genau: 5624,32 €. Antwort am Ende eigene Zeile mit ANTWORT: <Ergebnis>. Auf Deutsch antworten. Kurz erklären.\n",
+   "ende": "stop",
+   "prompt_tok": 110,
+   "gen_tok": 240,
+   "sek": 6.2
+  },
+  {
+   "id": "m9",
+   "inhalt": "Von 21:47 Uhr bis 03:12 Uhr am nächsten Tag sind es 325 Minuten.\n\nANTWORT: 325",
+   "denken": "We need answer in German likely. User asks: \"Wie viele Minuten liegen zwischen 21:47 Uhr und 03:12 Uhr am folgenden Tag? Antworte am Ende in einer eigenen Zeile mit: ANTWORT: <Ergebnis>\" Need compute minutes between 21:47 and 03:12 next day. Need final line exactly ANTWORT: <Ergebnis>. Need compute.\n\nFrom 21:47 to 24:00 (midnight) is 2 hours 13 minutes = 133 minutes. From 00:00 to 03:12 is 3 hours 12 minutes = 192 minutes. Total 325 minutes. Alternatively from 21:47 to 03:12 next day: 21:47 to 03:47 is 6 hours = 360 min, minus 35 min = 325. Yes.\n\nNeed final only? Could include explanation? User says answer at end in own line with ANTWORT: <Ergebnis>. We can provide concise explanation and final line. Ensure final line exactly? \"ANTWORT: 325\". Need maybe no units? <Ergebnis> likely number. Could include \"325\". Let's final with maybe one sentence and final line. Ensure German.\n",
+   "ende": "stop",
+   "prompt_tok": 96,
+   "gen_tok": 341,
+   "sek": 8.4
+  },
+  {
+   "id": "m10",
+   "inhalt": "Das kleinste gemeinsame Vielfache von 18, 24 und 40 ist 360.\n\nANTWORT: 360",
+   "denken": "Wir müssen die Frage auf Deutsch beantworten. Nutzer fragt: \"Was ist das kleinste gemeinsame Vielfache von 18, 24 und 40? Antworte am Ende in einer eigenen Zeile mit: ANTWORT: <Ergebnis>\"\n\nWir müssen LCM von 18, 24, 40 berechnen. Primfaktorzerlegung:\n18 = 2 * 3^2\n24 = 2^3 * 3\n40 = 2^3 * 5\nLCM nimmt max Potenzen: 2^3 * 3^2 * 5 = 8 * 9 * 5 = 360.\nAntwort sollte wahrscheinlich kurz sein, aber mit Erklärung? User will am Ende eigene Zeile mit ANTWORT: <Ergebnis>. Wir können eine kurze Erklärung geben und dann letzte Zeile. Sicherstellen, dass letzte Zeile genau \"ANTWORT: 360\" ist. Keine weitere Zeile danach.\n",
+   "ende": "stop",
+   "prompt_tok": 93,
+   "gen_tok": 250,
+   "sek": 6.5
+  },
+  {
+   "id": "l1",
+   "inhalt": "ANTWORT: Anna",
+   "denken": "We need answer in German? User asks: \"Anna ist älter als Ben. Ben ist älter als Carla. Dieter ist jünger als Carla. Eva ist älter als Anna. Wer ist die zweitälteste Person? Antworte nur mit dem Namen. Antworte am Ende in einer eigenen Zeile mit: ANTWORT: <Ergebnis>\"\n\nNeed solve ordering. Statements:\nAnna older than Ben: A > B.\nBen older than Carla: B > C.\nDieter younger than Carla: D < C (so C > D).\nEva older than Anna: E > A.\nOrder: Eva > Anna > Ben > Carla > Dieter. Oldest Eva, second oldest Anna. Need answer only name, final line ANTWORT: Anna. Ensure final only? \"Antworte nur mit dem Namen. Antworte am Ende in einer eigenen Zeile mit: ANTWORT: <Ergebnis>\" Means answer only with name? But also final line with ANTWORT: result. Could output just \"ANTWORT: Anna\". Need no extra. Final line with ANTWORT: Anna.\n",
+   "ende": "stop",
+   "prompt_tok": 116,
+   "gen_tok": 244,
+   "sek": 6.6
+  },
+  {
+   "id": "l2",
+   "inhalt": "ANTWORT: Ja",
+   "denken": "We need answer in German? User asks: \"Alle Bloops sind Razzies, und alle Razzies sind Lazzies. Sind damit alle Bloops sicher auch Lazzies? Antworte mit Ja oder Nein. Antworte am Ende in einer eigenen Zeile mit: ANTWORT: <Ergebnis>\"\n\nNeed answer with Ja or Nein. This is syllogism: All Bloops are Razzies, all Razzies are Lazzies, therefore all Bloops are Lazzies. Yes. Need final line ANTWORT: Ja. Could include explanation? User says answer with Ja or Nein. Probably just final line. Ensure final line exactly? \"ANTWORT: Ja\". Need maybe no extra? Could just output final line.\n",
+   "ende": "stop",
+   "prompt_tok": 108,
+   "gen_tok": 166,
+   "sek": 4.9
+  },
+  {
+   "id": "l3",
+   "inhalt": "Die Schnecke klettert tagsüber 3 m hoch und rutscht nachts 2 m zurück, also insgesamt 1 m pro Tag – aber am letzten Tag muss sie nicht mehr zurückrutschen.\n\nNach 7 Tagen ist sie bei 7 m. Am 8. Tag klettert sie von 7 m auf 10 m und erreicht damit den oberen Rand.\n\nANTWORT: 8",
+   "denken": "We need answer in German likely. User asks classic snail in well: 10 m deep, climbs 3 m day, slips 2 m night. Which day reaches top? Need answer final line with ANTWORT: <Ergebnis>. Need think carefully. Classic puzzle: net 1 m per day, but on day 8? Let's calculate. Starts at bottom (0). Day 1 climbs to 3, night slips to 1. Day 2 to 4, night 2. Day 3 to 5, night 3. Day 4 to 6, night 4. Day 5 to 7, night 5. Day 6 to 8, night 6. Day 7 to 9, night 7. Day 8 climbs from 7 to 10 reaches top during day, no slip. So day 8. Some variants say 8th day. Need final line exactly ANTWORT: 8. Could include explanation. Ensure final line. Need maybe German. Final: explanation and final line. Ensure no extra after final line? User says answer at end in own line with ANTWORT: <Ergebnis>. So final line should be ANTWORT: 8. Could include explanation before. Need ensure final line exactly. Let's craft concise.\n",
+   "ende": "stop",
+   "prompt_tok": 120,
+   "gen_tok": 368,
+   "sek": 9.8
+  },
+  {
+   "id": "l4",
+   "inhalt": "Vom 1. März 2027 bis zum 1. Mai 2027 sind es 61 Tage. Da 61 modulo 7 = 5 ist, liegt der 1. Mai 2027 fünf Wochentage nach Montag.\n\nANTWORT: Samstag",
+   "denken": "We need answer in German likely. User: \"Der 1. März 2027 ist ein Montag. Welcher Wochentag ist der 1. Mai 2027? Antworte am Ende in einer eigenen Zeile mit: ANTWORT: <Ergebnis>\" Need compute weekday. Need final line exactly? \"ANTWORT: <Ergebnis>\" likely German weekday. Need solve.\n\nWe need determine weekday of May 1, 2027 given March 1, 2027 Monday. Count days from March 1 to May 1. March has 31 days, April 30 days. From Mar 1 to May 1: March 1 to April 1 is 31 days? Let's compute: March 1 Monday. April 1? March has 31 days, so April 1 is 31 days later. 31 mod 7 = 3, Monday +3 = Thursday. May 1 is 30 days after April 1, 30 mod 7 = 2, Thursday +2 = Saturday. Alternatively days from Mar 1 to May 1: March 1 to May 1 exclusive? Difference: March 1 to April 1 = 31 days, April 1 to May 1 = 30 days, total 61 days. 61 mod 7 = 5 (56+5). Monday +5 = Saturday. Check: Monday +5 = Saturday (Tue1, Wed2, Thu3, Fri4, Sat5). Yes Saturday. In German: Samstag. Need final line: ANTWORT: Samstag. Could include explanation? User says answer at end in own line with ANTWORT: <Ergebnis>. We can provide explanation then final line. Ensure final line exactly? \"ANTWORT: Samstag\". Need maybe German weekday. Let's craft concise.\n",
+   "ende": "stop",
+   "prompt_tok": 104,
+   "gen_tok": 475,
+   "sek": 11.3
+  },
+  {
+   "id": "w1",
+   "inhalt": "Das chemische Element mit der Ordnungszahl 26 ist Eisen.\n\nANTWORT: Eisen",
+   "denken": "Wir müssen die Frage auf Deutsch beantworten. Nutzer fragt: Welches chemische Element hat die Ordnungszahl 26? Nenne den deutschen Namen. Am Ende eigene Zeile mit: ANTWORT: <Ergebnis>. Ordnungszahl 26 ist Eisen. Deutsch: Eisen. Endzeile: ANTWORT: Eisen. Kurz.\n",
+   "ende": "stop",
+   "prompt_tok": 92,
+   "gen_tok": 97,
+   "sek": 3.2
+  },
+  {
+   "id": "w2",
+   "inhalt": "Die Berliner Mauer fiel im Jahr 1989.\n\nANTWORT: 1989",
+   "denken": "We need answer in German likely. User asks: \"In welchem Jahr fiel die Berliner Mauer? Antworte am Ende in einer eigenen Zeile mit: ANTWORT: <Ergebnis>\" Need final answer with final line ANTWORT: <Ergebnis>. Need likely answer 1989. Need maybe concise. Ensure final has line.\n",
+   "ende": "stop",
+   "prompt_tok": 81,
+   "gen_tok": 100,
+   "sek": 3.1
+  },
+  {
+   "id": "w3",
+   "inhalt": "ANTWORT: Canberra",
+   "denken": "We need answer in German likely. User asks: \"Wie heißt die Hauptstadt von Australien? Antworte am Ende in einer eigenen Zeile mit: ANTWORT: <Ergebnis>\" Need final answer with final line ANTWORT: <Ergebnis>. Need likely answer Canberra. Need ensure final line exactly? \"ANTWORT: Canberra\" maybe. Need maybe no extra? They ask answer at end in own line. We can provide short explanation then final line. Need final in German. Ensure final line starts ANTWORT: <Ergebnis>. Could just final line only. Need final: ANTWORT: Canberra. Ensure no trailing weird.\n",
+   "ende": "stop",
+   "prompt_tok": 79,
+   "gen_tok": 143,
+   "sek": 4.3
+  },
+  {
+   "id": "w4",
+   "inhalt": "Eine IPv6-Adresse hat 128 Bit.\n\nANTWORT: 128 Bit",
+   "denken": "We need answer in German likely. User asks: \"Wie viele Bit hat eine IPv6-Adresse? Antworte am Ende in einer eigenen Zeile mit: ANTWORT: <Ergebnis>\" Need final answer with final line ANTWORT: <Ergebnis>. Need likely answer 128 bits. Need maybe explain briefly. Ensure final line exactly? \"ANTWORT: 128 Bit\" maybe. Need final only? Could include explanation then final line. Need ensure final line with ANTWORT: <Ergebnis>. Let's craft concise German.\n",
+   "ende": "stop",
+   "prompt_tok": 82,
+   "gen_tok": 145,
+   "sek": 4.0
+  },
+  {
+   "id": "w5",
+   "inhalt": "Der Standard-TCP-Port für HTTPS ist 443.\n\nANTWORT: 443",
+   "denken": "We need answer in German likely. User asks: \"Welcher TCP-Port ist der Standard für HTTPS? Antworte am Ende in einer eigenen Zeile mit: ANTWORT: <Ergebnis>\" Need final line exactly ANTWORT: <Ergebnis>. Need likely answer 443. Need maybe include explanation? They ask answer at end in own line. We can provide concise. Ensure final line starts ANTWORT: 443. Need maybe German. Final: maybe \"Der Standard-TCP-Port für HTTPS ist 443.\\nANTWORT: 443\". Ensure final line own line.\n",
+   "ende": "stop",
+   "prompt_tok": 83,
+   "gen_tok": 160,
+   "sek": 4.3
+  },
+  {
+   "id": "w6",
+   "inhalt": "ANTWORT: Goethe",
+   "denken": "We need answer in German likely. User asks: \"Wer schrieb das Drama „Faust“? Nenne den Nachnamen. Antworte am Ende in einer eigenen Zeile mit: ANTWORT: <Ergebnis>\" Need answer with surname. Need final line exactly? \"ANTWORT: <Ergebnis>\" likely ANTWORT: Goethe. Need maybe German. Need final only? Could include brief. Ensure final line starts ANTWORT: Goethe. Need maybe \"Goethe\". Let's craft concise.\n",
+   "ende": "stop",
+   "prompt_tok": 87,
+   "gen_tok": 118,
+   "sek": 3.7
+  },
+  {
+   "id": "c1",
+   "inhalt": "```python\ndef ist_palindrom(s: str) -> bool:\n    s = ''.join(c.lower() for c in s if c.isalnum())\n    return s == s[::-1]\n```",
+   "denken": "We need answer user's request in German? User: \"Schreibe eine Python-Funktion ist_palindrom(s), die True liefert, wenn s ein Palindrom ist. Groß-/Kleinschreibung und alle Zeichen außer Buchstaben und Ziffern werden ignoriert. Gib nur die Python-Funktion in einem ```python-Block aus, ohne Beispielaufrufe.\"\n\nNeed output only Python code block, no examples. Need implement function. Need likely ignore case and non-alphanumeric. Use str.isalnum? \"Buchstaben und Ziffern\" letters and digits. Could use c.isalnum() but Unicode letters/digits? likely okay. Lowercase. Return s_clean == s_clean[::-1]. Need only code block. Ensure no extra text.\n",
+   "ende": "stop",
+   "prompt_tok": 122,
+   "gen_tok": 209,
+   "sek": 6.2
+  },
+  {
+   "id": "c2",
+   "inhalt": "```python\ndef fib(n: int) -> int:\n    if n < 0:\n        raise ValueError(\"n must be non-negative\")\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\n```",
+   "denken": "Wir müssen die Anfrage des Nutzers erfüllen: \"Schreibe eine Python-Funktion fib(n), die die n-te Fibonacci-Zahl liefert, mit fib(0)=0 und fib(1)=1. Sie muss auch fib(90) sofort berechnen. Gib nur die Python-Funktion in einem ```python-Block aus, ohne Beispielaufrufe.\"\n\nWir müssen nur die Python-Funktion in einem Python-Block ausgeben, keine Beispielaufrufe. Die Funktion soll fib(90) sofort berechnen. \"sofort\" bedeutet wahrscheinlich schnell/instant, nicht rekursiv exponentiell. Wir können eine iterative Funktion mit Memoization oder LRU-Cache oder einfache iterative Schleife. Für fib(90) ist Python-Integer okay.fib(90) ist groß, aber Python kann das.fib(90) = 2880067194370816120? Ja.\n\nWir sollten nur Codeblock ausgeben. Keine Erklärung. Funktion: def fib(n): if n < 0: raise ValueError? Nicht gefordert. Kann einfach sein. Um \"sofort\" zu erfüllen, iterative O(n) ist für n=90 sofort. Oder functools.lru_cache. Aber wenn fib(90) wiederholt aufgerufen wird, ist O(n) auch sofort. Wir können auch iterative mit dict caching? Aber nur Funktion.\n\nMögliche Implementierung:\ndef fib(n):\n    if n < 0: raise ValueError(...)\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\n\nDas liefert fib(0)=0, fib(1)=1. Für n=90 sofort.\n\nOder mit @lru_cache(None) und rekursiv? Aber recursion depth für 90 okay, aber nicht ideal. Iterativ ist besser.\n\nWir müssen nur Python-Block ausgeben. Keine Beispielaufrufe.\n\nDenken wir an \"fib(90) sofort berechnen\" könnte bedeuten, dass die Funktion fib(90) schnell berechnet, nicht dass sie beim Import berechnet wird. Also okay.\n\nWir sollten keine Beispielaufrufe einfügen. Nur Codeblock.\n\nFinal: ```python\ndef fib(n: int) -> int:\n    if n < 0:\n        raise ValueError(\"n must be non-negative\")\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\n```\n\nOder ohne Type hints? Kann sein. Python-Funktion. Type hints okay.\n\nKeine Beispielaufrufe. Nur Codeblock.\n\nWir müssen sicherstellen, dass keine Beispielaufrufe im Codeblock sind. Nur Funktion.\n\nFinal nur Codeblock.\n",
+   "ende": "stop",
+   "prompt_tok": 119,
+   "gen_tok": 680,
+   "sek": 17.1
+  },
+  {
+   "id": "c3",
+   "inhalt": "```python\ndef zusammenfuehren(intervalle):\n    if not intervalle:\n        return []\n\n    sortiert = sorted(intervalle, key=lambda x: x[0])\n    zusammengefuehrt = [list(sortiert[0])]\n\n    for start, ende in sortiert[1:]:\n        if start <= zusammengefuehrt[-1][1]:\n            zusammengefuehrt[-1][1] = max(zusammengefuehrt[-1][1], ende)\n        else:\n            zusammengefuehrt.append([start, ende])\n\n    return zusammengefuehrt\n```",
+   "denken": "We need answer user's request in German? User asks: \"Schreibe eine Python-Funktion zusammenfuehren(intervalle), die eine Liste von Intervalle [a, b] bekommt, überlappende oder sich berührende Intervalle zusammenführt und die Ergebnisse als nach Anfang sortierte Liste von Listen [a, b] zurückgibt. Gib nur die Python-Funktion in einem ```python-Block aus, ohne Beispielaufrufe.\"\n\nNeed output only Python code block with function. Need implement merging intervals. Need likely handle empty list, sort by start, merge if next start <= current end (touching). Return list of lists. Need no examples. Need final only code block. Ensure function name zusammenfuehren. Could use sorted. Need maybe handle non-list? Simple.\n\nPotential code:\ndef zusammenfuehren(intervalle):\n    if not intervalle:\n        return []\n    sortiert = sorted(intervalle, key=lambda x: x[0])\n    merged = [list(sortiert[0])]\n    for start, end in sortiert[1:]:\n        if start <= merged[-1][1]:\n            merged[-1][1] = max(merged[-1][1], end)\n        else:\n            merged.append([start, end])\n    return merged\n\nNeed ensure if input tuples? returns lists. If empty returns []. If intervals maybe unsorted. Good.\n\nNeed final only python block. No extra text.\n",
+   "ende": "stop",
+   "prompt_tok": 134,
+   "gen_tok": 456,
+   "sek": 11.5
+  },
+  {
+   "id": "c4",
+   "inhalt": "```python\ndef roemisch(n):\n    if not 1 <= n <= 3999:\n        raise ValueError(\"n muss zwischen 1 und 3999 liegen\")\n\n    werte = [\n        (1000, \"M\"),\n        (900, \"CM\"),\n        (500, \"D\"),\n        (400, \"CD\"),\n        (100, \"C\"),\n        (90, \"XC\"),\n        (50, \"L\"),\n        (40, \"XL\"),\n        (10, \"X\"),\n        (9, \"IX\"),\n        (5, \"V\"),\n        (4, \"IV\"),\n        (1, \"I\"),\n    ]\n\n    ergebnis = \"\"\n    for wert, zeichen in werte:\n        while n >= wert:\n            ergebnis += zeichen\n            n -= wert\n\n    return ergebnis\n```",
+   "denken": "Wir müssen die Anfrage des Nutzers erfüllen: \"Schreibe eine Python-Funktion roemisch(n), die eine ganze Zahl von 1 bis 3999 in eine römische Zahl umwandelt. Gib nur die Python-Funktion in einem ```python-Block aus, ohne Beispielaufrufe.\"\n\nWir müssen nur die Python-Funktion in einem Python-Codeblock ausgeben, keine Beispielaufrufe. Sprache Deutsch. Funktion name roemisch(n). Umwandlung 1-3999. Wir können eine einfache Implementierung mit Wertetabelle machen. Muss nur Codeblock. Keine Erklärungen. Achte auf deutsche Schreibweise? Funktion roemisch. Code:\n\ndef roemisch(n):\n    werte = [(1000,'M'), ...]\n    if not 1 <= n <= 3999: raise ValueError(...)\n    ergebnis = ''\n    for wert, zeichen in werte:\n        while n >= wert:\n            ergebnis += zeichen\n            n -= wert\n    return ergebnis\n\nOder mit Listen. Nur Codeblock. Keine Beispielaufrufe. Final nur ```python ... ```.\n",
+   "ende": "stop",
+   "prompt_tok": 109,
+   "gen_tok": 475,
+   "sek": 11.9
+  },
+  {
+   "id": "c5",
+   "inhalt": "```python\ndef wortzaehlung(text):\n    import re\n    from collections import Counter\n    return dict(Counter(word.lower() for word in re.findall(r\"\\w+\", text)))\n```",
+   "denken": "Wir müssen die Nutzeranfrage beantworten: \"Schreibe eine Python-Funktion wortzaehlung(text), die ein dict zurückgibt: Schlüssel sind die Wörter in Kleinschreibung, Werte ihre Häufigkeit. Ein Wort ist eine Folge von Zeichen, auf die der reguläre Ausdruck \\w+ passt. Gib nur die Python-Funktion in einem ```python-Block aus, ohne Beispielaufrufe.\"\n\nWir müssen nur Code in einem Python-Block ausgeben. Funktion name wortzaehlung(text). Rückgabe dict. Schlüssel lowercase Wörter. Werte Häufigkeit. Wortdefinition: regex \\w+. Wir sollten wahrscheinlich re.findall(r'\\w+', text) verwenden und lower() anwenden. Aber Achtung: \\w+ ist Unicode? In Python re ist Unicode standardmäßig, aber für einfache Aufgabe okay. Wir können Counter aus collections verwenden oder manuell dict. Da nur Funktion, keine Beispielaufrufe. Wir können import innerhalb Funktion oder global? Nur Funktion. Wenn wir Counter verwenden, müssen wir importieren? Wenn nur Funktion, kann Counter import im Code enthalten? \"Gib nur die Python-Funktion in einem ```python-Block aus\" könnte bedeite nur Codeblock mit Funktion. Wenn wir `from collections import Counter` außerhalb einfügen, ist es nicht nur Funktion? Besser keine Imports, manuell dict. Aber regex-Modul `re` muss importiert werden. Wenn wir nur Funktion ausgeben und `re` nicht importieren, ist Funktion nicht lauffähig. Wir können `import re` innerhalb der Funktion einfügen, damit nur Funktion im Block ist. Oder wir können `re.findall` ohne Import? Nein. Also Funktion enthält `import re` und `import re` lokal. Oder wir können `re` global importieren, aber dann ist es nicht nur Funktion? Es ist okay, aber \"nur die Python-Funktion\" könnte bedeuten nur Funktionsdefinition. Also import innerhalb Funktion.\n\nImplementierung:\ndef wortzaehlung(text):\n    import re\n    counts = {}\n    for word in re.findall(r'\\w+', text):\n        word = word.lower()\n        counts[word] = counts.get(word, 0) + 1\n    return counts\n\nOder mit Counter:\ndef wortzaehlung(text):\n    import re\n    from collections import Counter\n    return dict(Counter(word.lower() for word in re.findall(r'\\w+', text)))\n\nDas ist kürzer. Aber wenn `text` None? Nicht gefordert.\n\nWir müssen nur Python-Block ausgeben. Keine Erklärung. Final nur Codeblock.\n\nDenken an \"Ein Wort ist eine Folge von Zeichen, auf die der reguläre Ausdruck \\w+ passt.\" Also genau re.findall(r'\\w+', text). Lowercase.\n\nKönnte Unicode-Casefold? Kleinschreibung lower().\n\nFinal:\n```python\ndef wortzaehlung(text):\n    import re\n    from collections import Counter\n    return dict(Counter(word.lower() for word in re.findall(r\"\\w+\", text)))\n```\n\nOder ohne Counter, um keine Imports außerhalb. Counter import innerhalb okay. Aber \"nur die Python-Funktion\" könnte auch bedeuten keine Imports außerhalb. Innerhalb ist Teil der Funktion.\n\nAlternative ohne Counter:\ndef wortzaehlung(text):\n    import re\n    counts = {}\n    for word in re.findall(r\"\\w+\", text):\n        word = word.lower()\n        counts[word] = counts.get(word, 0) + 1\n    return counts\n\nDas ist explizit. Counter ist okay. Aber wenn sie dict zurückgeben wollen, Counter ist dict-Subklasse, aber dict(Counter) gibt dict. Wenn Counter direkt zurückgegeben wird, ist es dict-Subklasse, aber vielleicht okay. Besser dict(Counter(...)).\n\nWir sollten nicht Beispielaufrufe. Nur Codeblock.\n\nKeine weiteren Details.\n",
+   "ende": "stop",
+   "prompt_tok": 128,
+   "gen_tok": 857,
+   "sek": 22.7
+  },
+  {
+   "id": "c6",
+   "inhalt": "```python\ndef ist_primzahl(n: int) -> bool:\n    if n < 2:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == 0:\n        return False\n\n    i = 3\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 2\n\n    return True\n```",
+   "denken": "Wir müssen die Anfrage des Nutzers erfüllen: \"Schreibe eine Python-Funktion ist_primzahl(n), die für ganze Zahlen True liefert, wenn n eine Primzahl ist, sonst False (auch für 0, 1 und negative Zahlen). Gib nur die Python-Funktion in einem ```python-Block aus, ohne Beispielaufrufe.\"\n\nWir müssen nur die Python-Funktion in einem python-Codeblock ausgeben, keine Beispielaufrufe. Sprache Deutsch. Funktion name ist_primzahl(n). Sie soll für ganze Zahlen True zurückgeben, wenn n eine Primzahl ist, sonst False, auch für 0, 1 und negative Zahlen. Also negative Zahlen und <=1 False. Implementierung: wenn n < 2: False. Wenn n == 2: True. Wenn n % 2 == 0: False. Dann Schleife bis sqrt(n) in Schritten 2. Oder effizient. Wir sollten nur Codeblock ausgeben. Keine Erklärungen.\n\nMögliche Implementierung:\ndef ist_primzahl(n: int) -> bool:\n    if n < 2:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == 0:\n        return False\n    i = 3\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 2\n    return True\n\nDas erfüllt. Für negative Zahlen False. Für 0,1 False. Für ganze Zahlen. Wir können Type hints optional. Nur Funktion. Kein Beispielaufruf. Codeblock.\n\nStelle sicher, dass keine Beispielaufrufe. Nur ```python ... ```.\n",
+   "ende": "stop",
+   "prompt_tok": 114,
+   "gen_tok": 455,
+   "sek": 12.0
+  },
+  {
+   "id": "c7",
+   "inhalt": "```python\ndef flach(liste):\n    ergebnis = []\n    for element in liste:\n        if isinstance(element, list):\n            ergebnis.extend(flach(element))\n        else:\n            ergebnis.append(element)\n    return ergebnis\n```",
+   "denken": "Wir müssen die Anfrage des Nutzers erfüllen: \"Schreibe eine Python-Funktion flach(liste), die eine beliebig tief verschachtelte Liste in eine flache Liste umwandelt und die Reihenfolge beibehält. Gib nur die Python-Funktion in einem ```python-Block aus, ohne Beispielaufrufe.\"\n\nWir müssen nur die Python-Funktion in einem Codeblock ausgeben, keine Beispielaufrufe. Sprache Deutsch. Funktion heißt flach(liste). Sie soll beliebig tief verschachtelte Liste in flache Liste umwandeln und Reihenfolge beibehalten. Wir müssen wahrscheinlich rekursiv oder iterativ. Wir sollten nur Codeblock liefern.\n\nÜberlegung: Implementierung: def flach(liste): result=[]; for element in liste: if isinstance(element, list): result.extend(flach(element)) else: result.append(element); return result. Aber \"beliebig tief verschachtelte Liste\" könnte auch andere iterables? Nur Liste. Wenn Elemente selbst Listen sind, rekursiv. Wenn keine Liste, anhängen. Das erhält Reihenfolge.\n\nKönnte auch Strings als Sequenzen behandeln? Wenn wir nur isinstance(element, list) prüfen, Strings bleiben Elemente, gut. Wenn Tupel? Anfrage sagt Liste. Also nur list.\n\nCode:\n```python\ndef flach(liste):\n    ergebnis = []\n    for element in liste:\n        if isinstance(element, list):\n            ergebnis.extend(flach(element))\n        else:\n            ergebnis.append(element)\n    return ergebnis\n```\n\nKeine Beispielaufrufe. Nur Codeblock. Final nur Codeblock.\n",
+   "ende": "stop",
+   "prompt_tok": 112,
+   "gen_tok": 413,
+   "sek": 11.1
+  },
+  {
+   "id": "c8",
+   "inhalt": "```python\ndef iban_pruefen(iban: str) -> bool:\n    iban = iban.replace(\" \", \"\").upper()\n\n    if len(iban) < 5 or not iban.isalnum():\n        return False\n\n    if any(not ('0' <= c <= '9' or 'A' <= c <= 'Z') for c in iban):\n        return False\n\n    nummer = ''.join(\n        str(ord(c) - 55) if 'A' <= c <= 'Z' else c\n        for c in iban[4:] + iban[:4]\n    )\n\n    return int(nummer) % 97 == 1\n```",
+   "denken": "Wir müssen die Anfrage des Nutzers erfüllen: Er möchte eine Python-Funktion iban_pruefen(iban), die die Prüfsumme einer IBAN nach dem Modulo-97-Verfahren prüft und True/False zurückgibt. Leerzeichen ignorieren. Ausgabe nur Python-Funktion in einem python-Block, ohne Beispielaufrufe.\n\nWir müssen wahrscheinlich Code liefern. Überlegungen zur Implementierung: IBAN-Prüfung nach ISO 13616: IBAN in Großbuchstaben umwandeln, Leerzeichen entfernen. Die ersten vier Zeichen sind Ländercode + Prüfziffer. Für Modulo 97: Die IBAN wird so umgestellt, dass die Prüfziffer ans Ende kommt? Genauer: Für IBAN-Validierung: Alle Buchstaben in Zahlen umwandeln (A=10, ..., Z=35), dann die ersten vier Zeichen (Ländercode + Prüfziffer) an das Ende verschieben, dann die resultierende Zahl modulo 97 berechnen; gültig wenn Rest == 1. Alternativ: Die Prüfziffer ist so definiert, dass die gesamte IBAN nach Umwandlung und Umstellung modulo 97 = 1 ergibt. Für die Funktion: iban_pruefen(iban) sollte True/False zurückgeben. Wir sollten auch prüfen, dass die IBAN mindestens 5 Zeichen hat? Nicht zwingend. Wir können robust sein: strip, upper, replace spaces. Wenn nicht alphanumerisch oder zu kurz, False. Aber der Nutzer will nur Funktion. Wir können eine einfache Implementierung liefern.\n\nWichtig: Modulo-97-Verfahren: Die Prüfsumme wird berechnet, indem die Prüfziffer (Zeichen 3-4) entfernt wird? Es gibt zwei Sichtweisen: Eine IBAN ist gültig, wenn die Prüfziffer korrekt ist. Wenn man die gesamte IBAN nimmt und die ersten vier Zeichen an das Ende stellt, dann modulo 97 == 1. Wenn man nur die Kontonummer etc. nimmt und Prüfziffer berechnet, ist die Prüfziffer = 98 - (rest mod 97). Aber die Funktion soll die Prüfsumme einer IBAN prüfen, also die gesamte IBAN validieren. Also: s = iban.replace(' ', '').upper(); if len(s) < 5 or not s.isalnum(): return False; rearranged = s[4:] + s[:4]; numeric = ''.join(str(ord(c)-55) if c.isalpha() else c for c in rearranged); return int(numeric) % 97 == 1.\n\nDas ist die Standardmethode. Wir sollten nicht zu viel erklären, nur Codeblock. Aber final answer kann nur Codeblock sein. Der Nutzer sagt: \"Gib nur die Python-Funktion in einem ```python-Block aus, ohne Beispielaufrufe.\" Also final nur Codeblock.\n\nWir müssen sicherstellen, dass die Funktion Leerzeichen ignoriert. Wir sollten auch andere Whitespace? Nur Leerzeichen. Wir können .replace(' ', '') machen. Wenn Tabs? nicht nötig. Wir können .strip() und replace.\n\nEdge cases: IBAN kann '+'? Nein. Wir können isdigit? Wir sollten Buchstaben in Zahlen umwandeln. Wenn Zeichen nicht alphanumerisch, False. Wenn zu kurz, False. Wenn nicht alphanumerisch, False.\n\nCode:\ndef iban_pruefen(iban: str) -> bool:\n    iban = iban.replace(\" \", \"\").upper()\n    if len(iban) < 5 or not iban.isalnum():\n        return False\n    nummer = \"\".join(str(ord(c) - 55) if c.isalpha() else c for c in iban[4:] + iban[:4])\n    return int(nummer) % 97 == 1\n\nAber wenn iban[4:] + iban[:4] enthält Buchstaben, ord(c)-55 funktioniert für A-Z. Wenn c.isalpha() aber nicht A-Z? isalpha kann Unicode Buchstaben akzeptieren; aber wir haben isalnum vorher, könnte Unicode-Ziffern? Besser: c.isalpha() und c in ascii_upper? In Python 3, str.isalpha() true für Unicode. Wir können c.isalpha() und c.isascii()? Oder einfach c.isalpha() und ord(c) zwischen 65 und 90. Aber für IBAN nur A-Z. Wir können c.isalpha() und c.isascii() verwenden. Oder c.isalpha() und c.isupper? Nach upper. Aber Unicode Buchstaben können isalpha true sein. Wir können c.isalpha() and c.isascii() verwenden. Oder c.isalpha() and 'A' <= c <= 'Z'.\n\nImplementierung:\ndef iban_pruefen(iban: str) -> bool:\n    iban = iban.replace(\" \", \"\").upper()\n    if len(iban) < 5 or not iban.isalnum():\n        return False\n    if any(not ('0' <= c <= '9' or 'A' <= c <= 'Z') for c in iban):\n        return False\n    nummer = ''.join(str(ord(c) - 55) if 'A' <= c <= 'Z' else c for c in iban[4:] + iban[:4])\n    return int(nummer) % 97 == 1\n\nAber wenn iban[4:] + iban[:4] enthält Ziffern und Buchstaben. Wenn die IBAN zu kurz, False. Wenn leer, False. Wenn iban mit Leerzeichen, replace. Wenn lowercase, upper.\n\nWir könnten auch die Prüfziffer extrahieren und prüfen, dass sie zweistellig ist? Nicht nötig.\n\nAlternative: Wenn die IBAN nur aus Ziffern besteht, funktioniert es. Wenn sie Buchstaben enthält, werden sie zu Zahlen. Wenn die resultierende Zahl sehr groß ist, Python kann große Zahlen.\n\nWir sollten keine Beispielaufrufe. Nur Codeblock.\n\nWir müssen final nur Codeblock. Keine Erklärung.\n\nPrüfen: DE89370400440532013000 -> iban[4:] + iban[:4] = 370400440532013000DE? Wait: original: DE89370400440532013000. s[4:] = 370400440532013000, s[:4] = DE89. rearranged = 370400440532013000DE89. Convert D=13, E=14 -> 370400440532013000131489? Actually D=13, E=14. modulo 97 = 1. Ja.\n\nWir könnten auch die Prüfziffer selbst prüfen: Wenn die IBAN gültig ist, ist die Prüfziffer die letzten zwei Ziffern der umgestellten Zahl? Nein.\n\nWir sollten die Funktion robust machen: Wenn iban None? Nicht nötig. Wenn iban mit '+'? isalnum false.\n\nCode:\ndef iban_pruefen(iban: str) -> bool:\n    iban = iban.replace(\" \", \"\").upper()\n    if len(iban) < 5 or not iban.isalnum():\n        return False\n    if any(not ('0' <= c <= '9' or 'A' <= c <= 'Z') for c in iban):\n        return False\n    nummer = ''.join(str(ord(c) - 55) if 'A' <= c <= 'Z' else c for c in iban[4:] + iban[:4])\n    return int(nummer) % 97 == 1\n\nAber wenn iban[4:] + iban[:4] enthält Buchstaben, ord(c)-55. Wenn c ein Buchstabe, okay. Wenn c ein Unicode-Buchstabe, unsere zweite Prüfung mit ASCII-Bereich verhindert.\n\nKann man isalnum() auf Unicode mit Unicode-Buchstaben true sein, aber wir prüfen ASCII-Bereich.\n\nWir könnten auch prüfen, dass die ersten vier Zeichen alphanumerisch sind und die restlichen? Nicht nötig.\n\nWir sollten keine Type hints? Kann sein. Der Nutzer will Funktion. Type hints okay.\n\nFinal:\n```python\ndef iban_pruefen(iban: str) -> bool:\n    iban = iban.replace(\" \", \"\").upper()\n    if len(iban) < 5 or not iban.isalnum():\n        return False\n    if any(not ('0' <= c <= '9' or 'A' <= c <= 'Z') for c in iban):\n        return False\n\n    nummer = ''.join(\n        str(ord(c) - 55) if 'A' <= c <= 'Z' else c\n        for c in iban[4:] + iban[:4]\n    )\n    return int(nummer) % 97 == 1\n```\n\nIst das korrekt? Wenn iban[4:] + iban[:4] enthält Buchstaben, werden sie zu Zahlen. Wenn die IBAN zu kurz, False. Wenn die IBAN nur Ziffern, okay. Wenn die IBAN mit Leerzeichen, replace. Wenn die IBAN mit '+'? False.\n\nKönnte man auch die Prüfziffer extrahieren und prüfen, dass sie zweistellig ist? Nicht nötig.\n\nWir müssen nur Codeblock. Keine Beispielaufrufe.\n\nDenken wir an die\n\nI have thought about this long enough; time to give my answer.\n",
+   "ende": "stop",
+   "prompt_tok": 122,
+   "gen_tok": 2210,
+   "sek": 54.4
+  },
+  {
+   "id": "k1",
+   "inhalt": "ANTWORT: 10.222.132.206",
+   "denken": "We need answer in German likely. User asks: \"Welche IP-Adresse hat der Server srv-138? Antworte am Ende in einer eigenen Zeile mit: ANTWORT: <Ergebnis>\" Need extract from list. Need analyze. Need final answer with line ANTWORT: <Ergebnis>. Need ensure correct IP for srv-138. Let's scan list: srv-138 hat die IP 10.222.132.206, 1456 GB RAM und steht in Köln. So answer: ANTWORT: 10.222.132.206. Need maybe include explanation? User says answer at end in own line with ANTWORT: <Ergebnis>. Could just final line. Need ensure no extra? Could include short sentence then final line. But likely just final line. Need final in German. Ensure exact IP. Let's verify: srv-138 line: \"Server srv-138 hat die IP 10.222.132.206, 1456 GB RAM und steht in Köln.\" Yes. Final: ANTWORT: 10.222.132.206.\n",
+   "ende": "stop",
+   "prompt_tok": 9147,
+   "gen_tok": 294,
+   "sek": 21.8
+  },
+  {
+   "id": "k2",
+   "inhalt": "ANTWORT: srv-189",
+   "denken": "We need answer in German likely. User asks: \"Welcher Server hat am meisten RAM? Nenne seinen Namen. Antworte am Ende in einer eigenen Zeile mit: ANTWORT: <Ergebnis>\" Need identify server with most RAM from list. Need compute max RAM. Need final answer with ANTWORT: <Ergebnis>. Need analyze carefully.\n\nList has 250 servers with RAM values. Need find maximum. Let's scan. Values: srv-001 1232, 002 1720, 003 152, 004 1560, 005 568, 006 1352, 007 1784, 008 664, 009 1128, 010 1672, 011 1792, 012 1856, 013 728, 014 808, 015 1520, 016 512, 017 56, 018 944, 019 1312, 020 1688, 021 640, 022 136, 023 968, 024 1032, 025 1328, 026 672, 027 1768, 028 1304, 029 1320, 030 320, 031 1504, 032 840, 033 1480, 034 1624, 035 1048, 036 2040, 037 1472, 038 1416, 039 648, 040 824, 041 432, 042 1728, 043 352, 044 168, 045 1432, 046 560, 047 288, 048 1944, 049 1392, 050 2008, 051 736, 052 1088, 053 16, 054 1000, 055 1920, 056 1512, 057 1824, 058 480, 059 392, 060 1216, 061 1896, 062 1064, 063 2024, 064 1552, 065 1984, 066 416, 067 616, 068 1760, 069 1336, 070 1640, 071 1376, 072 160, 073 1528, 074 992, 075 2032, 076 1136, 077 200, 078 1424, 079 256, 080 888, 081 224, 082 624, 083 976, 084 832, 085 920, 086 792, 087 368, 088 48, 089 72, 090 1816, 091 1176, 092 64, 093 120, 094 576, 095 424, 096 1696, 097 984, 098 680, 099 1872, 100 216, 101 744, 102 248, 103 128, 104 304, 105 1904, 106 232, 107 296, 108 32, 109 1488, 110 1184, 111 1592, 112 1224, 113 856, 114 504, 115 1976, 116 704, 117 1016, 118 240, 119 1584, 120 1024, 121 1144, 122 776, 123 408, 124 1192, 125 448, 126 952, 127 800, 128 1752, 129 584, 130 1056, 131 1288, 132 1744, 133 544, 134 1368, 135 784, 136 1936, 137 768, 138 1456, 139 1880, 140 928, 141 1344, 142 592, 143 1208, 144 400, 145 1568, 146 960, 147 1632, 148 1616, 149 1536, 150 712, 151 1296, 152 880, 153 1464, 154 488, 155 608, 156 528, 157 472, 158 904, 159 1104, 160 1800, 161 1952, 162 336, 163 1664, 164 1712, 165 1808, 166 1096, 167 896, 168 1448, 169 1248, 170 720, 171 696, 172 376, 173 1496, 174 464, 175 632, 176 496, 177 1912, 178 536, 179 816, 180 1704, 181 1120, 182 936, 183 552, 184 1960, 185 688, 186 1848, 187 440, 188 1408, 189 2048, 190 104, 191 80, 192 384, 193 1656, 194 2016, 195 1280, 196 328, 197 600, 198 1968, 199 1888, 200 1152, 201 96, 202 1776, 203 1400, 204 1648, 205 1736, 206 11\n\nI have thought about this long enough; time to give my answer.\n",
+   "ende": "stop",
+   "prompt_tok": 9146,
+   "gen_tok": 2076,
+   "sek": 50.2
+  },
+  {
+   "id": "k3",
+   "inhalt": "Es gibt **46** Server in Köln.\n\nANTWORT: 46",
+   "denken": "We need answer in German likely. User asks: \"Wie viele Server stehen in Köln? Antworte am Ende in einer eigenen Zeile mit: ANTWORT: <Ergebnis>\" Need count servers in Köln from list. Need compute accurately. Need final with explanation maybe and final line ANTWORT: <Ergebnis>. Need count.\n\nLet's parse list. Need count entries with location Köln. Let's enumerate all 250 servers and count Köln. Need be careful.\n\nI'll list each srv and location:\n1 Frankfurt\n2 Köln\n3 München\n4 Frankfurt\n5 Berlin\n6 Frankfurt\n7 Köln\n8 Berlin\n9 München\n10 Köln\n11 Frankfurt\n12 Berlin\n13 Hamburg\n14 Berlin\n15 Berlin\n16 München\n17 München\n18 Köln\n19 Berlin\n20 Hamburg\n21 Köln\n22 München\n23 München\n24 Frankfurt\n25 Frankfurt\n26 München\n27 München\n28 Frankfurt\n29 Köln\n30 Hamburg\n31 Köln\n32 München\n33 Hamburg\n34 Berlin\n35 Berlin\n36 Frankfurt\n37 Köln\n38 Köln\n39 Köln\n40 München\n41 Berlin\n42 München\n43 Berlin\n44 Hamburg\n45 Berlin\n46 Berlin\n47 Berlin\n48 Hamburg\n49 Köln\n50 Berlin\n51 Hamburg\n52 München\n53 Berlin\n54 München\n55 Berlin\n56 Berlin\n57 Hamburg\n58 Hamburg\n59 Hamburg\n60 Frankfurt\n61 Berlin\n62 Berlin\n63 Frankfurt\n64 Hamburg\n65 Frankfurt\n66 Frankfurt\n67 München\n68 Frankfurt\n69 Hamburg\n70 Frankfurt\n71 Hamburg\n72 Köln\n73 Köln\n74 München\n75 München\n76 Hamburg\n77 München\n78 Hamburg\n79 Köln\n80 Köln\n81 Hamburg\n82 Frankfurt\n83 Köln\n84 München\n85 Berlin\n86 Hamburg\n87 Köln\n88 München\n89 Frankfurt\n90 Berlin\n91 Frankfurt\n92 Köln\n93 Berlin\n94 München\n95 Berlin\n96 Köln\n97 Frankfurt\n98 Köln\n99 Berlin\n100 Berlin\n101 Berlin\n102 Köln\n103 Hamburg\n104 Frankfurt\n105 Berlin\n106 Köln\n107 Hamburg\n108 Hamburg\n109 Köln\n110 Hamburg\n111 Hamburg\n112 Köln\n113 Köln\n114 Berlin\n115 Frankfurt\n116 Frankfurt\n117 Berlin\n118 Frankfurt\n119 Köln\n120 Frankfurt\n121 München\n122 Berlin\n123 München\n124 München\n125 Hamburg\n126 München\n127 München\n128 Frankfurt\n129 München\n130 Hamburg\n131 Hamburg\n132 Frankfurt\n133 München\n134 München\n135 Hamburg\n136 München\n137 Berlin\n138 Köln\n139 Hamburg\n140 Köln\n141 Berlin\n142 Frankfurt\n143 München\n144 Berlin\n145 Hamburg\n146 Hamburg\n147 Frankfurt\n148 Hamburg\n149 Hamburg\n150 München\n151 Köln\n152 Hamburg\n153 Köln\n154 München\n155 Köln\n156 Hamburg\n157 Berlin\n158 München\n159 Frankfurt\n160 Köln\n161 Köln\n162 München\n163 Hamburg\n164 München\n165 Hamburg\n166 Berlin\n167 München\n168 Berlin\n169 Frankfurt\n170 München\n171 Frankfurt\n172 München\n173 Frankfurt\n174 München\n175 München\n176 München\n177 Frankfurt\n178 Hamburg\n179 München\n180 Köln\n181 Hamburg\n182 Köln\n183 Hamburg\n184 Frankfurt\n185 München\n186 Frankfurt\n187 München\n188 Berlin\n189 Berlin\n190 Frankfurt\n191 Berlin\n192 München\n193 Köln\n194 München\n195 Berlin\n196 Frankfurt\n197 Hamburg\n198 Berlin\n199 München\n200 Frankfurt\n201 Köln\n202 Hamburg\n203 Köln\n204 Hamburg\n205 Berlin\n206 Hamburg\n207 München\n208 Köln\n209 München\n210 Köln\n211 Köln\n212 Berlin\n213 Berlin\n214 Köln\n215 Berlin\n216 München\n217 München\n218 Frankfurt\n219 München\n220 Hamburg\n221 Hamburg\n222 München\n223 Berlin\n224 Köln\n225 Frankfurt\n226 Frankfurt\n227 Berlin\n228 Frankfurt\n229 Berlin\n230 Hamburg\n231 Hamburg\n232 München\n233 Hamburg\n234 Hamburg\n235 Hamburg\n236 München\n237 Frankfurt\n238 Frankfurt\n239 München\n240 Hamburg\n241 Köln\n242 München\n243 München\n244 München\n245 Frankfurt\n246 Hamburg\n247 Köln\n248 Hamburg\n249 Berlin\n250 Köln\n\nNeed count Köln. Let's count carefully. Could count by scanning list. Let's make list of Köln indices:\n2,7,10,18,21,29,31,37,38,39,49,72,73,79,80,83,87,92,96,98,102,106,109,112,113,119,138,140,151,153,155,160,161,180,182,193,201,203,208,210,211,214,224,241,247,250? Need verify all.\n\nLet's count these: 1:2, 2:7, 3:10, 4:18, 5:21, 6:29, 7:31, 8:37, 9:38, 10:39, 11:49, 12:72, 13:73, 14:79, 15:80, 16:83, 17:87, 18:92, 19:96, 20:98, 21:102, 22:106, 23:109, 24:112, 25:113, 26:119, 27:138, 28:140, 29:151, 30:153, 31:155, 32:160, 33:161, 34:180, 35:182, 36:193, 37:201, 38:203, 39:208, 40:210, 41:211, 42:214, 43:224, 44:241, 45:247, 46:250. So 46.\n\nNeed ensure no missing Köln. Let's re-scan original list carefully. I'll enumerate with locations from user:\n1 Frankfurt\n2 Köln\n3 München\n4 Frankfurt\n5 Berlin\n6 Frankfurt\n7 Köln\n8 Berlin\n9 München\n10 Köln\n11 Frankfurt\n12 Berlin\n13 Hamburg\n14 Berlin\n15 Berlin\n16 München\n17 München\n18 Köln\n19 Berlin\n20 Hamburg\n21 Köln\n22 München\n23 München\n24 Frankfurt\n25 Frankfurt\n26 München\n27 München\n28 Frankfurt\n29 Köln\n30 Hamburg\n31 Köln\n32 München\n33 Hamburg\n34 Berlin\n35 Berlin\n36 Frankfurt\n37 Köln\n38 Köln\n39 Köln\n40 München\n41 Berlin\n42 München\n43 Berlin\n44 Hamburg\n45 Berlin\n46 Berlin\n47 Berlin\n48 Hamburg\n49 Köln\n50 Berlin\n51 Hamburg\n52 München\n53 Berlin\n54 München\n55 Berlin\n56 Berlin\n57 Hamburg\n58 Hamburg\n59 Hamburg\n60 Frankfurt\n61\n\nI have thought about this long enough; time to give my answer.\n",
+   "ende": "stop",
+   "prompt_tok": 9140,
+   "gen_tok": 2085,
+   "sek": 53.3
+  },
+  {
+   "id": "k4",
+   "inhalt": "Die Server in Hamburg haben zusammen **31.128 GB RAM**.\n\nANTWORT: 31128",
+   "denken": "We need answer in German likely. User asks: \"Inventarliste: ... Wie viel RAM in GB haben alle Server in Hamburg zusammen? Antworte am Ende in einer eigenen Zeile mit: ANTWORT: <Ergebnis>\"\n\nNeed compute sum of RAM for servers in Hamburg from list. Need be careful. Let's parse all servers with location Hamburg and sum RAM.\n\nList:\nsrv-001 Frankfurt 1232\nsrv-002 Köln 1720\nsrv-003 München 152\nsrv-004 Frankfurt 1560\nsrv-005 Berlin 568\nsrv-006 Frankfurt 1352\nsrv-007 Köln 1784\nsrv-008 Berlin 664\nsrv-009 München 1128\nsrv-010 Köln 1672\nsrv-011 Frankfurt 1792\nsrv-012 Berlin 1856\nsrv-013 Hamburg 728\nsrv-014 Berlin 808\nsrv-015 Berlin 1520\nsrv-016 München 512\nsrv-017 München 56\nsrv-018 Köln 944\nsrv-019 Berlin 1312\nsrv-020 Hamburg 1688\nsrv-021 Köln 640\nsrv-022 München 136\nsrv-023 München 968\nsrv-024 Frankfurt 1032\nsrv-025 Frankfurt 1328\nsrv-026 München 672\nsrv-027 München 1768\nsrv-028 Frankfurt 1304\nsrv-029 Köln 1320\nsrv-030 Hamburg 320\nsrv-031 Köln 1504\nsrv-032 München 840\nsrv-033 Hamburg 1480\nsrv-034 Berlin 1624\nsrv-035 Berlin 1048\nsrv-036 Frankfurt 2040\nsrv-037 Köln 1472\nsrv-038 Köln 1416\nsrv-039 Köln 648\nsrv-040 München 824\nsrv-041 Berlin 432\nsrv-042 München 1728\nsrv-043 Berlin 352\nsrv-044 Hamburg 168\nsrv-045 Berlin 1432\nsrv-046 Berlin 560\nsrv-047 Berlin 288\nsrv-048 Hamburg 1944\nsrv-049 Köln 1392\nsrv-050 Berlin 2008\nsrv-051 Hamburg 736\nsrv-052 München 1088\nsrv-053 Berlin 16\nsrv-054 München 1000\nsrv-055 Berlin 1920\nsrv-056 Berlin 1512\nsrv-057 Hamburg 1824\nsrv-058 Hamburg 480\nsrv-059 Hamburg 392\nsrv-060 Frankfurt 1216\nsrv-061 Berlin 1896\nsrv-062 Berlin 1064\nsrv-063 Frankfurt 2024\nsrv-064 Hamburg 1552\nsrv-065 Frankfurt 1984\nsrv-066 Frankfurt 416\nsrv-067 München 616\nsrv-068 Frankfurt 1760\nsrv-069 Hamburg 1336\nsrv-070 Frankfurt 1640\nsrv-071 Hamburg 1376\nsrv-072 Köln 160\nsrv-073 Köln 1528\nsrv-074 München 992\nsrv-075 München 2032\nsrv-076 Hamburg 1136\nsrv-077 München 200\nsrv-078 Hamburg 1424\nsrv-079 Köln 256\nsrv-080 Köln 888\nsrv-081 Hamburg 224\nsrv-082 Frankfurt 624\nsrv-083 Köln 976\nsrv-084 München 832\nsrv-085 Berlin 920\nsrv-086 Hamburg 792\nsrv-087 Köln 368\nsrv-088 München 48\nsrv-089 Frankfurt 72\nsrv-090 Berlin 1816\nsrv-091 Frankfurt 1176\nsrv-092 Köln 64\nsrv-093 Berlin 120\nsrv-094 München 576\nsrv-095 Berlin 424\nsrv-096 Köln 1696\nsrv-097 Frankfurt 984\nsrv-098 Köln 680\nsrv-099 Berlin 1872\nsrv-100 Berlin 216\nsrv-101 Berlin 744\nsrv-102 Köln 248\nsrv-103 Hamburg 128\nsrv-104 Frankfurt 304\nsrv-105 Berlin 1904\nsrv-106 Köln 232\nsrv-107 Hamburg 296\nsrv-108 Hamburg 32\nsrv-109 Köln 1488\nsrv-110 Hamburg 1184\nsrv-111 Hamburg 1592\nsrv-112 Köln 1224\nsrv-113 Köln 856\nsrv-114 Berlin 504\nsrv-115 Frankfurt 1976\nsrv-116 Frankfurt 704\nsrv-117 Berlin 1016\nsrv-118 Frankfurt 240\nsrv-119 Köln 1584\nsrv-120 Frankfurt 1024\nsrv-121 München 1144\nsrv-122 Berlin 776\nsrv-123 München 408\nsrv-124 München 1192\nsrv-125 Hamburg 448\nsrv-126 München 952\nsrv-127 München 800\nsrv-128 Frankfurt 1752\nsrv-129 München 584\nsrv-130 Hamburg 1056\nsrv-131 Hamburg 1288\nsrv-132 Frankfurt 1744\nsrv-133 München 544\nsrv-134 München 1368\nsrv-135 Hamburg 784\nsrv-136 München 1936\nsrv-137 Berlin 768\nsrv-138 Köln 1456\nsrv-139 Hamburg 1880\nsrv-140 Köln 928\nsrv-141 Berlin 1344\nsrv-142 Frankfurt 592\nsrv-143 München 1208\nsrv-144 Berlin 400\nsrv-145 Hamburg 1568\nsrv-146 Hamburg 960\nsrv-147 Frankfurt 1632\nsrv-148 Hamburg 1616\nsrv-149 Hamburg 1536\nsrv-150 München 712\nsrv-151 Köln 1296\nsrv-152 Hamburg 880\nsrv-153 Köln 1464\nsrv-144? no.\nsrv-154 München 488\nsrv-155 Köln 608\nsrv-156 Hamburg 528\nsrv-157 Berlin 472\nsrv-158 München 904\nsrv-159 Frankfurt 1104\nsrv-160 Köln 1800\nsrv-161 Köln 1952\nsrv-162 München 336\nsrv-163 Hamburg 1664\nsrv-164 München 1712\nsrv-165 Hamburg 1808\nsrv-166 Berlin 1096\nsrv-167 München 896\nsrv-168 Berlin 1448\nsrv-169 Frankfurt 1248\nsrv-170 München 720\nsrv-171\n\nI have thought about this long enough; time to give my answer.\n",
+   "ende": "stop",
+   "prompt_tok": 9145,
+   "gen_tok": 2094,
+   "sek": 53.1
+  },
+  {
+   "id": "f1",
+   "inhalt": "{\n  \"stadt\": \"München\",\n  \"einwohner\": 1500000,\n  \"bundesland\": \"Bayern\"\n}",
+   "denken": "We need to answer user's request in German? User says: \"Gib ausschließlich ein gültiges JSON-Objekt aus, ohne weiteren Text, mit den Feldern \"stadt\" (String), \"einwohner\" (Ganzzahl, ungefähr) und \"bundesland\" (String) für die Stadt München.\"\n\nNeed output only valid JSON object, no extra text. Fields: stadt string, einwohner integer approximate, bundesland string for Munich. Need likely {\"stadt\":\"München\",\"einwohner\":1500000,\"bundesland\":\"Bayern\"}? Need approximate population. Munich city population around 1.5 million? As of 2024 maybe 1.57 million. Use 1500000 or 1500000? \"ungefähr\". Could use 1500000. Need valid JSON. No markdown. Ensure no extra text. Final only JSON.\n",
+   "ende": "stop",
+   "prompt_tok": 107,
+   "gen_tok": 253,
+   "sek": 7.6
+  },
+  {
+   "id": "f2",
+   "inhalt": "Er ist blau",
+   "denken": "The user asks in German: \"Which color is the sky in clear weather during the day?\" and requests exactly three words and nothing else. The answer in German would be \"Der Himmel ist blau\" (4 words) or \"Er ist blau\" (3 words). But the most natural three-word answer to \"Welche Farbe hat der Himmel...\" would be \"Er ist blau\" or \"Der Himmel ist blau\" (4 words). Wait, \"Der Himmel ist blau\" is 4 words. \"Er ist blau\" is 3 words. Another option: \"Blau ist der Himmel\" (3 words). But the most direct answer to \"Welche Farbe...\" is \"Er ist blau\" or \"Er ist blau.\" Actually, \"Er ist blau\" is 3 words. Alternatively, \"Der Himmel ist blau\" is 4 words. Let me count: \"Der(1) Himmel(2) ist(3) blau(4)\" - 4 words. \"Er(1) ist(2) blau(3)\" - 3 words. So \"Er ist blau\" is exactly three words.\n",
+   "ende": "stop",
+   "prompt_tok": 77,
+   "gen_tok": 235,
+   "sek": 6.9
+  }
+ ]
+}

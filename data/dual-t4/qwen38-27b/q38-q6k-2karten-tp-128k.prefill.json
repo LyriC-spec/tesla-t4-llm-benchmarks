@@ -1,0 +1,25 @@
+{
+ "name": "q38-q6k-2karten-tp-128k",
+ "prefill": [
+  {
+   "prompt_tok": 4865,
+   "ttft_s": 11.48,
+   "prefill_tps": 423.8
+  },
+  {
+   "prompt_tok": 19614,
+   "ttft_s": 46.23,
+   "prefill_tps": 424.3
+  },
+  {
+   "prompt_tok": 4901,
+   "ttft_s": 12.29,
+   "prefill_tps": 398.8
+  },
+  {
+   "prompt_tok": 19569,
+   "ttft_s": 46.23,
+   "prefill_tps": 423.3
+  }
+ ]
+}

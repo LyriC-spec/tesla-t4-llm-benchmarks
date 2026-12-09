@@ -1,0 +1,4 @@
+03:22:42 Inkling-2-Mini-UD-Q4_K_XL 2gpu-layer: -ngl 99 -sm layer -ts 1/2
+  ok
+03:26:41 Qwen3.8-27B-UD-Q5_K_M 1gpu-ngl44: -ngl 44 -sm none -dev CUDA0
+  ok

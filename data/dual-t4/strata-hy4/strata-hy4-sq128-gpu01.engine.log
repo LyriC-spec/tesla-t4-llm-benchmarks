@@ -1,0 +1,93 @@
+[strata] 2026-12-09 16:33:45 engine started: /opt/strata/components/shapes/hy4/engine/0.1.67-linux-x86_64-cuda-cuda13/strata-hy4 --serve --native /hy4/Hy4-Flash-SQ-128.strata --engram /hy4/Hy4-Flash-Engram-Q8.strata --max-context 32768 --session-reuse 1 --layer-split auto --vram-experts-gb 22.60 --ram-experts-gb 83.16 --gpus 1,0 --draft dfly2
+[gpu] Tesla T4 sm_75 free 15.4 / 15.6 GiB
+[plan] ctx 32768 (init 32768, kv=fp16) chunk 2048: buffers ~1.01 GB, KV+idx 0.68 GB (128K full 0.68 GB), dfly 0.28 GB, floor 0.65 GB, trunk 7.44 GB (embed in RAM) on 16.6/16.7 GB -> host mask 0; reserve 3.44 GiB
+[load] manifest 0.1 s: 1433 trunk tensors
+[load trunk] 10% 0.4 s 1.84 GB/s
+[load trunk] 20% 0.8 s 2.05 GB/s
+[load trunk] 30% 1.1 s 2.05 GB/s
+[load trunk] 40% 1.4 s 2.11 GB/s
+[load trunk] 50% 1.8 s 2.14 GB/s
+[load trunk] 60% 2.1 s 2.14 GB/s
+[load trunk] 70% 2.4 s 2.15 GB/s
+[load trunk] 80% 2.8 s 2.13 GB/s
+[load trunk] 90% 3.1 s 2.17 GB/s
+[load trunk] 100% 3.4 s 2.17 GB/s
+[load] embed_tokens (0.38 GB) in pinned mapped host RAM -> trunk VRAM 7.45 GB
+hy4: gpu 1 <-> gpu 0: GPUs sit behind a PCIe host bridge (PHB/SYS, no shared PCIe switch or NVLink); using portable host-pinned bounce (HY4_PEER_FORCE_P2P=1 overrides)
+[load] --layer-split active across 2 GPUs: GPU1=11 layers[0..10] GPU0=31 layers[11..41]
+[load] multi-GPU experts (2 GPUs): total 3448 in VRAM (20.93 GB: GPU1=895/5.43GB, GPU0=2553/15.50GB), 17544 in RAM (84.83 GB), 0 on SSD (0.00 GB), 10.6 s
+[load] done: trunk 7.45 GB in 3.5 s, experts 105.76 GB in 10.6 s
+[load] total 14.7 s
+[runner] multi-GPU expert-parallel active across 2 GPUs (p2p=0/1, bounce=1)
+[cpuexp] THP: AnonHugePages 1.52 GB -> 1.52 GB of 79.00 GB arena (collapse off: 0 MiB ok, 0 MiB failed, 0.0 s)
+[cpuexp] 17544 experts resident, 84.83 GB in 41.4 s (2.05 GB/s), 656 reads, mlock=no, isa=scalar, kernel=fast(avx2), act=hi(2xQ8_1)
+[cpuexp] 8 pool threads (pinned, physical cores first), spin 300 us, sched=1, pf=2 rows, l3_pf=on
+[hybrid] 17544 experts (84.83 GB) in host RAM computed by 8 CPU threads
+[engram] auto cache 664 MiB (RAM 126 GiB) -> 6000000 LRU rows
+[hybrid] prefill streaming on (arena pinned): 2 buffer(s) of 256 MiB, 328 groups for 41 layers (84.83 GB/pass, skipped 0 vcache experts, cpu_frac=0.00, largest 2.08 GB), active for T >= 128 (gather < 4096)
+[tune] HY4_TUNE=834
+[cublas-pf] side-stream double-buffered dequant + cuBLAS enabled (2 x 32 MiB scratch, M >= 32)
+[runner] CUDA Graph capture/replay enabled
+[runner] kv cache 0.54 GB (FP16, init 32768 / ctx 32768, chunk 2048), device free 0.9 GiB
+[spec] K=7 adaptive tree=1 early=0.04: 1 tokens in 0 iterations (0 spec + 0 plain), 0.00 tokens/iteration, total 0 ms
+[spec] verify steps 0: accepted drafts per step 0.000 (verified slots 0.00/step, tree_steps 0, branch_hits 0, prob_iters 0, chain_evals 0, early_exits 0), draft 0.0 ms/step, verify 0.0 ms/step, plain 0.0 ms/step (EMA 0.0), spec iteration 0.0 ms
+[spec] accepted histogram (0..8): 0 0 0 0 0 0 0 0 0
+[spec] backoff state: backoffs 0, probes 0, plain-mode iterations 0, plain after draft (K'=0) 0, P now 8 (last 8)
+[spec] verify ms by m: m2=0.0 m3=0.0 m4=0.0 m5=0.0 m6=0.0 m7=0.0 m8=0.0
+[hybrid] calibrated PCIe/CPU miss split (T=1, pinned): gpu=0.9 exp/ms vs cpu=5.9 exp/ms -> pcie_share=0.13
+[hybrid] calibrated PCIe/CPU miss split (T>=2, pinned): gpu=1.0 exp/ms vs cpu=3.9 exp/ms -> pcie_share=0.20
+[spec] K=7 adaptive tree=1 early=0.04: 17 tokens in 5 iterations (3 spec + 2 plain), 3.40 tokens/iteration, total 1705 ms
+[spec] verify steps 3: accepted drafts per step 3.333 (verified slots 4.33/step, tree_steps 1, branch_hits 0, prob_iters 3, chain_evals 21, early_exits 0), draft 25.8 ms/step, verify 404.1 ms/step, plain 205.5 ms/step (EMA 226.1), spec iteration 431.0 ms
+[spec] accepted histogram (0..8): 0 0 1 1 0 1 0 0 0
+[spec] backoff state: backoffs 0, probes 1, plain-mode iterations 2, plain after draft (K'=0) 0, P now 8 (last 8)
+[spec] verify ms by m: m2=0.0 m3=0.0 m4=346.8 m5=0.0 m6=0.0 m7=0.0 m8=518.7
+[spec] K=7 adaptive tree=1 early=0.04: 417 tokens in 296 iterations (117 spec + 179 plain), 1.41 tokens/iteration, total 64830 ms
+[spec] verify steps 117: accepted drafts per step 1.009 (verified slots 2.20/step, tree_steps 23, branch_hits 6, prob_iters 102, chain_evals 769, early_exits 38), draft 25.4 ms/step, verify 290.3 ms/step, plain 152.3 ms/step (EMA 148.8), spec iteration 336.1 ms
+[spec] accepted histogram (0..8): 48 40 18 6 1 4 0 0 0
+[spec] backoff state: backoffs 5, probes 5, plain-mode iterations 179, plain after draft (K'=0) 15, P now 64 (last 64)
+[spec] verify ms by m: m2=250.8 m3=322.5 m4=360.8 m5=424.7 m6=518.1 m7=544.2 m8=551.7
+[spec] K=7 adaptive tree=1 early=0.04: 817 tokens in 661 iterations (163 spec + 498 plain), 1.24 tokens/iteration, total 60737 ms
+[spec] verify steps 163: accepted drafts per step 0.939 (verified slots 1.96/step, tree_steps 29, branch_hits 7, prob_iters 123, chain_evals 1054, early_exits 58), draft 25.5 ms/step, verify 253.1 ms/step, plain 152.1 ms/step (EMA 153.0), spec iteration 317.6 ms
+[spec] accepted histogram (0..8): 76 50 21 9 2 4 1 0 0
+[spec] backoff state: backoffs 12, probes 13, plain-mode iterations 498, plain after draft (K'=0) 40, P now 64 (last 64)
+[spec] verify ms by m: m2=250.9 m3=323.6 m4=351.9 m5=425.3 m6=496.5 m7=516.7 m8=551.7
+[spec] K=7 adaptive tree=1 early=0.04: 1217 tokens in 1023 iterations (218 spec + 805 plain), 1.19 tokens/iteration, total 60729 ms
+[spec] verify steps 218: accepted drafts per step 0.872 (verified slots 1.76/step, tree_steps 33, branch_hits 9, prob_iters 151, chain_evals 1375, early_exits 91), draft 25.6 ms/step, verify 228.2 ms/step, plain 152.1 ms/step (EMA 151.4), spec iteration 302.9 ms
+[spec] accepted histogram (0..8): 109 62 27 12 3 4 1 0 0
+[spec] backoff state: backoffs 19, probes 19, plain-mode iterations 805, plain after draft (K'=0) 67, P now 64 (last 64)
+[spec] verify ms by m: m2=233.4 m3=312.0 m4=344.9 m5=423.2 m6=468.3 m7=513.6 m8=551.7
+[spec] K=7 adaptive tree=1 early=0.04: 1617 tokens in 1263 iterations (337 spec + 926 plain), 1.28 tokens/iteration, total 56425 ms
+[spec] verify steps 337: accepted drafts per step 1.036 (verified slots 1.85/step, tree_steps 45, branch_hits 16, prob_iters 240, chain_evals 2127, early_exits 142), draft 26.5 ms/step, verify 235.7 ms/step, plain 152.4 ms/step (EMA 155.3), spec iteration 308.5 ms
+[spec] accepted histogram (0..8): 154 101 41 21 7 6 4 3 0
+[spec] backoff state: backoffs 27, probes 27, plain-mode iterations 926, plain after draft (K'=0) 97, P now 64 (last 32)
+[spec] verify ms by m: m2=253.5 m3=298.1 m4=342.1 m5=426.0 m6=459.5 m7=527.1 m8=585.0
+[spec] K=7 adaptive tree=1 early=0.04: 2017 tokens in 1440 iterations (470 spec + 970 plain), 1.40 tokens/iteration, total 55492 ms
+[spec] verify steps 470: accepted drafts per step 1.215 (verified slots 2.07/step, tree_steps 68, branch_hits 27, prob_iters 372, chain_evals 2991, early_exits 183), draft 26.8 ms/step, verify 262.8 ms/step, plain 153.2 ms/step (EMA 151.3), spec iteration 323.2 ms
+[spec] accepted histogram (0..8): 186 152 63 32 12 9 8 8 0
+[spec] backoff state: backoffs 29, probes 30, plain-mode iterations 970, plain after draft (K'=0) 98, P now 32 (last 16)
+[spec] verify ms by m: m2=252.7 m3=310.5 m4=355.1 m5=431.2 m6=453.6 m7=523.5 m8=546.9
+[spec] K=7 adaptive tree=1 early=0.04: 2417 tokens in 1735 iterations (559 spec + 1176 plain), 1.39 tokens/iteration, total 60942 ms
+[spec] verify steps 559: accepted drafts per step 1.208 (verified slots 2.07/step, tree_steps 79, branch_hits 31, prob_iters 437, chain_evals 3566, early_exits 208), draft 27.0 ms/step, verify 260.6 ms/step, plain 154.0 ms/step (EMA 151.8), spec iteration 322.8 ms
+[spec] accepted histogram (0..8): 226 177 76 35 13 13 9 10 0
+[spec] backoff state: backoffs 39, probes 39, plain-mode iterations 1176, plain after draft (K'=0) 122, P now 64 (last 64)
+[spec] verify ms by m: m2=242.5 m3=316.7 m4=355.1 m5=428.4 m6=476.8 m7=509.3 m8=571.2
+[spec] K=7 adaptive tree=1 early=0.04: 2449 tokens in 1765 iterations (563 spec + 1202 plain), 1.39 tokens/iteration, total 6149 ms
+[spec] verify steps 563: accepted drafts per step 1.201 (verified slots 2.06/step, tree_steps 80, branch_hits 31, prob_iters 437, chain_evals 3586, early_exits 211), draft 27.0 ms/step, verify 260.2 ms/step, plain 154.8 ms/step (EMA 192.2), spec iteration 322.6 ms
+[spec] accepted histogram (0..8): 229 178 76 35 13 13 9 10 0
+[spec] backoff state: backoffs 39, probes 40, plain-mode iterations 1202, plain after draft (K'=0) 123, P now 64 (last 64)
+[spec] verify ms by m: m2=239.2 m3=316.7 m4=349.1 m5=428.4 m6=476.8 m7=509.3 m8=571.2
+[spec] K=7 adaptive tree=1 early=0.04: 2481 tokens in 1774 iterations (572 spec + 1202 plain), 1.40 tokens/iteration, total 3279 ms
+[spec] verify steps 572: accepted drafts per step 1.224 (verified slots 2.08/step, tree_steps 81, branch_hits 31, prob_iters 437, chain_evals 3641, early_exits 216), draft 27.1 ms/step, verify 261.4 ms/step, plain 154.8 ms/step (EMA 192.2), spec iteration 323.3 ms
+[spec] accepted histogram (0..8): 230 181 77 36 14 14 9 11 0
+[spec] backoff state: backoffs 39, probes 40, plain-mode iterations 1202, plain after draft (K'=0) 123, P now 8 (last 64)
+[spec] verify ms by m: m2=229.1 m3=304.7 m4=350.0 m5=428.4 m6=476.8 m7=489.2 m8=551.9
+[spec] K=7 adaptive tree=1 early=0.04: 2513 tokens in 1786 iterations (584 spec + 1202 plain), 1.41 tokens/iteration, total 4122 ms
+[spec] verify steps 584: accepted drafts per step 1.235 (verified slots 2.09/step, tree_steps 84, branch_hits 31, prob_iters 437, chain_evals 3714, early_exits 223), draft 27.1 ms/step, verify 262.5 ms/step, plain 154.8 ms/step (EMA 192.2), spec iteration 323.7 ms
+[spec] accepted histogram (0..8): 233 186 78 37 14 15 10 11 0
+[spec] backoff state: backoffs 39, probes 40, plain-mode iterations 1202, plain after draft (K'=0) 123, P now 8 (last 64)
+[spec] verify ms by m: m2=223.1 m3=298.4 m4=353.4 m5=418.4 m6=463.9 m7=492.7 m8=551.9
+[spec] K=7 adaptive tree=1 early=0.04: 2545 tokens in 1808 iterations (598 spec + 1210 plain), 1.41 tokens/iteration, total 5859 ms
+[spec] verify steps 598: accepted drafts per step 1.221 (verified slots 2.09/step, tree_steps 86, branch_hits 32, prob_iters 437, chain_evals 3784, early_exits 235), draft 27.1 ms/step, verify 262.7 ms/step, plain 155.1 ms/step (EMA 210.7), spec iteration 323.1 ms
+[spec] accepted histogram (0..8): 239 193 79 37 14 15 10 11 0
+[spec] backoff state: backoffs 40, probes 41, plain-mode iterations 1210, plain after draft (K'=0) 123, P now 8 (last 8)
+[spec] verify ms by m: m2=226.7 m3=290.3 m4=349.9 m5=422.4 m6=463.9 m7=492.7 m8=531.6

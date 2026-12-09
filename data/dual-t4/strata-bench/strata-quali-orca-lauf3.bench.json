@@ -1,0 +1,179 @@
+{
+ "name": "strata-quali-orca",
+ "lauf": 3,
+ "model": "orca-iq3_xxs",
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "min_p": 0.0
+ },
+ "code": [
+  {
+   "id": "d1",
+   "inhalt": "```python\nimport re\n\n_PATTERN = re.compile(r\"\\s*(?:(\\d+)\\s*h\\s*)?(?:(\\d+)\\s*m\\s*)?(?:(\\d+)\\s*s\\s*)?\\Z\")\n\n\ndef parse_dauer(s):\n    if not isinstance(s, str):\n        raise ValueError(\"Ungültige Eingabe\")\n\n    m = _PATTERN.match(s)\n    if m is None or all(g is None for g in m.groups()):\n        raise ValueError(\"Ungültige Dauerangabe\")\n\n    h, min_, sec = (int(g) if g else 0 for g in m.groups())\n    return h * 3600 + min_ * 60 + sec\n```",
+   "ende": "stop",
+   "gen_tok": 3249,
+   "sek": 85.5
+  },
+  {
+   "id": "d2",
+   "inhalt": "```python\nfrom collections import OrderedDict\n\n\nclass LRUCache:\n    def __init__(self, kapazitaet):\n        self.kapazitaet = max(0, kapazitaet)\n        self._cache = OrderedDict()\n\n    def get(self, key):\n        if key not in self._cache:\n            return -1\n        self._cache.move_to_end(key)\n        return self._cache[key]\n\n    def put(self, key, value):\n        if self.kapazitaet == 0:\n            return\n\n        if key in self._cache:\n            self._cache[key] = value\n            self._cache.move_to_end(key)\n        else:\n            self._cache[key] = value\n            if len(self._cache) > self.kapazitaet:\n                self._cache.popitem(last=False)\n```",
+   "ende": "stop",
+   "gen_tok": 1069,
+   "sek": 27.5
+  },
+  {
+   "id": "d3",
+   "inhalt": "```python\nfrom collections import deque\n\n\ndef topo_sort(abh):\n    nodes = set(abh.keys())\n    for deps in abh.values():\n        nodes.update(deps)\n\n    graph = {node: set() for node in nodes}\n    indegree = {node: 0 for node in nodes}\n\n    for node, deps in abh.items():\n        for dep in deps:\n            graph[dep].add(node)\n\n    for node in graph:\n        for neighbor in graph[node]:\n            indegree[neighbor] += 1\n\n    queue = deque(sorted(node for node in nodes if indegree[node] == 0))\n    result = []\n\n    while queue:\n        node = queue.popleft()\n        result.append(node)\n\n        for neighbor in sorted(graph[node]):\n            indegree[neighbor] -= 1\n            if indegree[neighbor] == 0:\n                queue.append(neighbor)\n\n    if len(result) != len(nodes):\n        raise ValueError(\"Zyklus im Graphen erkannt\")\n\n    return result\n```",
+   "ende": "stop",
+   "gen_tok": 3322,
+   "sek": 89.9
+  },
+  {
+   "id": "d4",
+   "inhalt": "```python\nimport heapq\n\n\ndef kuerzester_weg(graph, start, ziel):\n    if start == ziel:\n        return (0, [start])\n\n    if start not in graph:\n        return (None, [])\n\n    dist = {start: 0}\n    prev = {start: None}\n    visited = set()\n\n    counter = 0\n    heap = [(0, counter, start)]\n    counter += 1\n\n    while heap:\n        distance, _, node = heapq.heappop(heap)\n\n        if node in visited:\n            continue\n\n        if node == ziel:\n            path = []\n            cur = node\n            while cur is not None:\n                path.append(cur)\n                cur = prev[cur]\n            return (distance, path[::-1])\n\n        visited.add(node)\n\n        for neighbor, weight in graph.get(node, {}).items():\n            if neighbor in visited:\n                continue\n\n            new_distance = distance + weight\n\n            if neighbor not in dist or new_distance < dist[neighbor]:\n                dist[neighbor] = new_distance\n                prev[neighbor] = node\n                heapq.heappush(heap, (new_distance, counter, neighbor))\n                counter += 1\n\n    return (None, [])\n```",
+   "ende": "stop",
+   "gen_tok": 3366,
+   "sek": 90.1
+  },
+  {
+   "id": "d5",
+   "inhalt": "```python\ndef csv_zeile(zeile):\n    if zeile.endswith(\"\\r\\n\"):\n        zeile = zeile[:-2]\n    elif zeile.endswith(\"\\n\") or zeile.endswith(\"\\r\"):\n        zeile = zeile[:-1]\n\n    felder = []\n    i = 0\n    n = len(zeile)\n\n    while i < n:\n        if zeile[i] == '\"':\n            i += 1\n            feld = []\n            while i < n and zeile[i] != \",\":\n                if zeile[i] == '\"' and i + 1 < n and zeile[i + 1] == '\"':\n                    feld.append('\"')\n                    i += 2\n                elif zeile[i] == '\"':\n                    break\n                else:\n                    feld.append(zeile[i])\n                    i += 1\n\n            if i < n and zeile[i] == '\"':\n                i += 1\n\n            felder.append(\"\".join(feld))\n\n        else:\n            start = i\n            while i < n and zeile[i] != \",\":\n                i += 1\n            felder.append(zeile[start:i])\n\n        if i < n and zeile[i] == \",\":\n            i += 1\n\n    return felder\n```",
+   "ende": "stop",
+   "gen_tok": 3384,
+   "sek": 87.7
+  },
+  {
+   "id": "d6",
+   "inhalt": "```python\ndef spirale(matrix):\n    if not matrix or not matrix[0]:\n        return []\n\n    result = []\n    top, bottom = 0, len(matrix) - 1\n    left, right = 0, len(matrix[0]) - 1\n\n    while top <= bottom and left <= right:\n        for col in range(left, right + 1):\n            result.append(matrix[top][col])\n\n        if top < bottom:\n            for row in range(top + 1, bottom + 1):\n                result.append(matrix[row][right])\n\n        if top < bottom and left < right:\n            for col in range(right - 1, left - 1, -1):\n                result.append(matrix[bottom][col])\n\n        if top < bottom and left < right:\n            for row in range(bottom - 1, top, -1):\n                result.append(matrix[row][left])\n\n        top += 1\n        bottom -= 1\n        left += 1\n        right -= 1\n\n    return result\n```",
+   "ende": "stop",
+   "gen_tok": 3322,
+   "sek": 80.1
+  },
+  {
+   "id": "d7",
+   "inhalt": "```python\ndef klammern_ok(s):\n    stack = []\n    matching = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    opening = \"([{\"\n\n    for char in s:\n        if char in opening:\n            stack.append(char)\n        elif char in matching:\n            if not stack or stack[-1] != matching[char]:\n                return False\n            stack.pop()\n\n    return len(stack) == 0\n```",
+   "ende": "stop",
+   "gen_tok": 318,
+   "sek": 10.1
+  },
+  {
+   "id": "d8",
+   "inhalt": "```python\ndef rle_kodieren(s: str) -> str:\n    if not s:\n        return \"\"\n\n    ergebnis = []\n    vorher = s[0]\n    anzahl = 1\n\n    for aktuelles in s[1:]:\n        if aktuelles == vorher:\n            anzahl += 1\n        else:\n            ergebnis.append(f\"{anzahl}{vorher}\")\n            vorher = aktuelles\n            anzahl = 1\n\n    ergebnis.append(f\"{anzahl}{vorher}\")\n    return \"\".join(ergebnis)\n\n\ndef rle_dekodieren(s: str) -> str:\n    ergebnis = []\n    i = 0\n    n = len(s)\n\n    while i < n:\n        if s[i].isdigit():\n            j = i\n            while j < n and s[j].isdigit():\n                j += 1\n\n            if j < n:\n                ergebnis.append(s[j] * int(s[i:j]))\n            else:\n                ergebnis.append(s[i:j])\n\n            i = j + 1\n        else:\n            ergebnis.append(s[i])\n            i += 1\n\n    return \"\".join(ergebnis)\n```",
+   "ende": "stop",
+   "gen_tok": 3312,
+   "sek": 84.1
+  },
+  {
+   "id": "d9",
+   "inhalt": "```python\nimport re\n\n\ndef pfad_holen(obj, pfad):\n    \"\"\"\n    Holt einen Wert aus einer verschachtelten Struktur aus dicts und Listen.\n\n    Das Pfadformat kann Punktnotation oder Klammern enthalten, z. B. 'a.b[2].c'\n    oder 'liste[0][1]'. Wenn ein Teil des Pfads nicht existiert, wird None\n    zurueckgegeben.\n    \"\"\"\n    current = obj\n\n    for teil in pfad.split('.'):\n        if teil == '':\n            continue\n\n        match = re.fullmatch(r'([^[]*)((?:\\[-?\\d+\\])*)', teil)\n        if not match:\n            return None\n\n        name, klammern = match.groups()\n        indices = [int(ind) for ind in re.findall(r'\\[(-?\\d+)\\]', klammern)]\n\n        if name:\n            if isinstance(current, (list, tuple)) and name.lstrip('-').isdigit():\n                key = int(name)\n            else:\n                key = name\n\n            try:\n                current = current[key]\n            except Exception:\n                return None\n\n        for index in indices:\n            try:\n                current = current[index]\n            except Exception:\n                return None\n\n    return current\n```",
+   "ende": "stop",
+   "gen_tok": 3375,
+   "sek": 91.0
+  },
+  {
+   "id": "d10",
+   "inhalt": "```python\ndef semver_verzeichnis(a: str, b: str):\n    def parse(s: str):\n        s = s.strip()\n        if s.startswith(('v', 'V')):\n            s = s[1:]\n        if '-' in s:\n            core_part, pre_part = s.split('-', 1)\n        else:\n            core_part, pre_part = s, None\n\n        core_parts = core_part.split('.')\n        while len(core_parts) < 3:\n            core_parts.append('0')\n        core = tuple(int(x) for x in core_parts[:3])\n        return core, pre_part\n\n    core_a, pre_a = parse(a)\n    core_b, pre_b = parse(b)\n\n    if core_a != core_b:\n        return -1 if core_a < core_b else 1\n\n    if pre_a is None and pre_b is None:\n        return 0\n    if pre_a is None:\n        return 1\n    if pre_b is None:\n        return -1\n\n    if pre_a < pre_b:\n        return -1\n    if pre_a > pre_b:\n        return 1\n    return 0\n```",
+   "ende": "stop",
+   "gen_tok": 3353,
+   "sek": 75.8
+  },
+  {
+   "id": "d11",
+   "inhalt": "```python\ndef umbrechen(text, breite):\n    wörter = text.split()\n    zeilen = []\n    aktuell = []\n\n    for wort in wörter:\n        if not aktuell:\n            if len(wort) <= breite:\n                aktuell = [wort]\n            else:\n                zeilen.append(wort)\n            continue\n\n        kandidaten = aktuell + [wort]\n        if len(\" \".join(kandidaten)) <= breite:\n            aktuell = kandidaten\n        else:\n            zeilen.append(\" \".join(aktuell))\n            if len(wort) <= breite:\n                aktuell = [wort]\n            else:\n                zeilen.append(wort)\n                aktuell = []\n\n    if aktuell:\n        zeilen.append(\" \".join(aktuell))\n\n    return zeilen\n```",
+   "ende": "stop",
+   "gen_tok": 3271,
+   "sek": 87.0
+  },
+  {
+   "id": "d12",
+   "inhalt": "```python\ndef arbeitstage(start, ende):\n    if ende < start:\n        return 0\n\n    tage = ende.toordinal() - start.toordinal() + 1\n    wochen, rest = divmod(tage, 7)\n\n    anzahl = wochen * 5\n    start_tag = start.weekday()\n\n    for tag in range(rest):\n        if (start_tag + tag) % 7 < 5:\n            anzahl += 1\n\n    return anzahl\n```",
+   "ende": "stop",
+   "gen_tok": 2881,
+   "sek": 80.3
+  }
+ ],
+ "agent": [
+  {
+   "id": "A1",
+   "ok": true,
+   "runden": 5,
+   "aufrufe": 7,
+   "gen_tok": 535,
+   "sek": 19.0,
+   "antwort": "Fertig. Der Dienst, der auf Port 8080 lauschte, war **api** (`dienste/api.yaml`). Ich habe seinen Port von `8080` auf `9090` geändert; die übrigen Einträge (`name`, `worker`, `log`) sowie die anderen Dateien (web, cache) bleiben unverändert.\n\n**Dateiname:** `dienste/api.yaml`",
+   "fehler": null
+  },
+  {
+   "id": "A2",
+   "ok": true,
+   "runden": 3,
+   "aufrufe": 2,
+   "gen_tok": 344,
+   "sek": 13.8,
+   "antwort": "ANwort: 512,75 Euro",
+   "fehler": null
+  },
+  {
+   "id": "A3",
+   "ok": true,
+   "runden": 2,
+   "aufrufe": 4,
+   "gen_tok": 308,
+   "sek": 11.2,
+   "antwort": "Aktuell ist **München** am wärmsten – mit **9,0 °C**.\n\nZum Vergleich die Temperaturen der anderen Städte:\n- Bremen: 8,1 °C\n- Leipzig: 7,2 °C\n- Hamburg: 6,5 °C",
+   "fehler": null
+  },
+  {
+   "id": "A4",
+   "ok": true,
+   "runden": 3,
+   "aufrufe": 3,
+   "gen_tok": 1176,
+   "sek": 28.2,
+   "antwort": "Termin erfolgreich gebucht: **2026-12-08, 15:00–16:00 Uhr** für Anna und Bernd (60 Minuten, frühster gemeinsamer freier Slot im Zeitfenster 09:00–17:00 Uhr).",
+   "fehler": null
+  },
+  {
+   "id": "A5",
+   "ok": true,
+   "runden": 6,
+   "aufrufe": 5,
+   "gen_tok": 1150,
+   "sek": 35.1,
+   "antwort": "atz wurde nicht in einen Faktor umgerechnet.\n\nDamit ergeben sich die korrekten Ergebnisse:\n- `test_ohne_rabatt`: 2·3.5 + 1·10.0 = 17.0 ✓\n- `test_mit_rabatt`: 4·25.0 · 0.9 = 90.0 ✓\n- `test_leer`: 0 ✓\n- `test_rundung`: round(3·0.333, 2) = 1.0 ✓\n\nAlle Tests bestehen nun (4 bestanden, 0 fehlgeschlagen).",
+   "fehler": null
+  },
+  {
+   "id": "A6",
+   "ok": true,
+   "runden": 4,
+   "aufrufe": 3,
+   "gen_tok": 486,
+   "sek": 16.4,
+   "antwort": "Der aktuelle Wechselkurs liegt bei **1 USD = 0,9235 EUR**.\n\n250 USD × 0,9235 = **230,875 EUR** → gerundet auf Cent:\n\nANTWORT: 230.88",
+   "fehler": null
+  },
+  {
+   "id": "A7",
+   "ok": true,
+   "runden": 4,
+   "aufrufe": 3,
+   "gen_tok": 791,
+   "sek": 24.0,
+   "antwort": "Ich habe das **USB-C-Kabel 3 m** (Art.-Nr. K4) für 8,49 € in den Warenkorb gelegt. \n\nEs ist das günstigste Kabel, das in der gewünschten Menge (3 Stück) noch vorrätig ist. Das 2-m-Kabel (K6) wäre zwar günstiger (6,99 €), ist aber mit nur noch 2 Stück nicht in der Menge 3 lieferbar.",
+   "fehler": null
+  },
+  {
+   "id": "A8",
+   "ok": true,
+   "runden": 3,
+   "aufrufe": 3,
+   "gen_tok": 491,
+   "sek": 15.4,
+   "antwort": "ker\" im Titel mit dem Kommentar „erledigt\" geschlossen:\n\n- **Ticket 101**: „Drucker im 2. OG druckt nicht\" ✅\n- **Ticket 103**: „Neuer Drucker für den Empfang\" ✅\n\nNicht angefasst (bleiben offen):\n- Ticket 102: „VPN bricht ab\"\n- Ticket 104: „Treiber für Laptop 7 fehlt\"\n- Ticket 105: „Monitor flackert\"",
+   "fehler": null
+  }
+ ]
+}

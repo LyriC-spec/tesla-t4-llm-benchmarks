@@ -36,9 +36,24 @@ Entwurfskontext beim MTP brauchen eigenen Platz. Nach jeder Änderung mit einem
 langen Prompt testen und `--fit off` setzen, sobald ein Eintrag eingemessen ist.
 [docs/memory-budget.md](docs/memory-budget.md)
 
-**Zwei T4 in einem Rechner:** Dichte Modelle mit 24–31B laufen auf einer Karte mit
-Auslagerung nur mit 4–6 Token/s, auf zwei Karten mit `-sm tensor` mit rund 20.
-[docs/dual-t4.md](docs/dual-t4.md)
+**Zwei T4 in einem Rechner** (Xeon D-1541, 128 GB RAM), elf Modelle gemessen:
+
+* **Qwen4-35B-A3B in Q6 schafft 51–52 Token/s** mit llama.cpp im
+  Tensor-Parallel (`-sm tensor`). In unseren Qualitäts- und Coding-Tests liegt
+  es gleichauf mit 80B-MoE-Modellen, und als einziges Modell hat es eine
+  mehrstündige Agentenaufgabe allein fertiggestellt.
+  [docs/dual-t4-qwen4.md](docs/dual-t4-qwen4.md)
+* **Tensor-Parallel ist bei dichten Modellen rund 40 % schneller als Layer-Split**,
+  aus 4–6 Token/s auf einer Karte werden rund 20. Nemotron, GLM-4.7-Flash und
+  Inkling können noch kein Tensor-Parallel. [docs/dual-t4.md](docs/dual-t4.md)
+* **Eine Karte: die Stufe, die passt; zwei Karten: eine Stufe höher.** Qwen3.8-27B
+  IQ4_XS läuft auf einer Karte mit 14–18 Token/s bei 48K, auf zwei mit 25–27, oder
+  als Q6_K mit 128K und MTP mit 21–24. [docs/dual-t4-qwen38.md](docs/dual-t4-qwen38.md)
+* **Bei MoE-Modellen mit 3B aktiven Parametern** kommen zwei T4 auf 90–98 % einer
+  Arc Pro B70. [docs/dual-t4-long-context.md](docs/dual-t4-long-context.md)
+* **Strata** bringt die 80B-Familie Qwen3.8-Flash-Next auf 35–44 Token/s, nutzt
+  aber mehrere Karten nur im Layer-Split. Hy4-Flash ist auf dieser CPU mit 7 Token/s
+  zu langsam. [docs/strata-on-t4.md](docs/strata-on-t4.md)
 
 ## Weiterhin gültig vom August 2026
 

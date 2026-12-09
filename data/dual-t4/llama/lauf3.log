@@ -1,0 +1,141 @@
+10:15:43 GLM-4.7-Flash-UD-Q5_K_XL 2gpu-layer: -ngl 99 -sm layer
+  ok
+10:19:49 GLM-4.7-Flash-UD-Q5_K_XL 2gpu-tensor: -ngl 99 -sm tensor
+  FEHLER rc=1: llama_model_load: error loading model: LLAMA_SPLIT_MODE_TENSOR not implemented for architecture 'deepseek2'
+llama_model_load_from_file_impl: failed to load model
+10:19:51 GLM-4.7-Flash-UD-Q5_K_XL 1gpu: -ngl 99 -sm none -mg 0 -dev CUDA0
+  FEHLER rc=1: ggml_backend_cuda_buffer_type_alloc_buffer: allocating 20471.97 MiB on device 0: cudaMalloc failed: out of memory
+ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 21466419072
+10:19:54 GLM-4.7-Flash-UD-Q5_K_XL 1gpu-ncmoe4: -ngl 99 -ncmoe 4 -sm none -dev CUDA0
+  FEHLER rc=1: ggml_backend_cuda_buffer_type_alloc_buffer: allocating 19105.47 MiB on device 0: cudaMalloc failed: out of memory
+ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 20033539968
+10:19:58 GLM-4.7-Flash-UD-Q5_K_XL 1gpu-ncmoe8: -ngl 99 -ncmoe 8 -sm none -dev CUDA0
+  FEHLER rc=1: ggml_backend_cuda_buffer_type_alloc_buffer: allocating 17470.47 MiB on device 0: cudaMalloc failed: out of memory
+ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 18319118208
+10:20:01 GLM-4.7-Flash-UD-Q5_K_XL 1gpu-ncmoe12: -ngl 99 -ncmoe 12 -sm none -dev CUDA0
+  FEHLER rc=1: ggml_backend_cuda_buffer_type_alloc_buffer: allocating 319.01 MiB on device 0: cudaMalloc failed: out of memory
+ggml_gallocr_reserve_n_impl: failed to allocate CUDA0 buffer of size 334505984
+10:20:07 GLM-4.7-Flash-UD-Q5_K_XL 1gpu-ncmoe16: -ngl 99 -ncmoe 16 -sm none -dev CUDA0
+  ok
+10:24:09 Ornith-1.5-35B-Q5_K_M 2gpu-layer: -ngl 99 -sm layer
+  ok
+10:28:00 Ornith-1.5-35B-Q5_K_M 2gpu-tensor: -ngl 99 -sm tensor
+  ok
+10:31:29 Ornith-1.5-35B-Q5_K_M 1gpu: -ngl 99 -sm none -mg 0 -dev CUDA0
+  FEHLER rc=1: ggml_backend_cuda_buffer_type_alloc_buffer: allocating 23239.62 MiB on device 0: cudaMalloc failed: out of memory
+ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 24368507392
+10:31:33 Ornith-1.5-35B-Q5_K_M 1gpu-ncmoe4: -ngl 99 -ncmoe 4 -sm none -dev CUDA0
+  FEHLER rc=1: ggml_backend_cuda_buffer_type_alloc_buffer: allocating 20991.62 MiB on device 0: cudaMalloc failed: out of memory
+ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 22011308544
+10:31:36 Ornith-1.5-35B-Q5_K_M 1gpu-ncmoe8: -ngl 99 -ncmoe 8 -sm none -dev CUDA0
+  FEHLER rc=1: ggml_backend_cuda_buffer_type_alloc_buffer: allocating 18811.62 MiB on device 0: cudaMalloc failed: out of memory
+ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 19725412864
+10:31:40 Ornith-1.5-35B-Q5_K_M 1gpu-ncmoe12: -ngl 99 -ncmoe 12 -sm none -dev CUDA0
+  FEHLER rc=1: ggml_backend_cuda_buffer_type_alloc_buffer: allocating 16665.62 MiB on device 0: cudaMalloc failed: out of memory
+ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 17475168768
+10:31:44 Ornith-1.5-35B-Q5_K_M 1gpu-ncmoe16: -ngl 99 -ncmoe 16 -sm none -dev CUDA0
+  ok
+10:35:25 NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_XL 2gpu-layer: -ngl 99 -sm layer
+  ok
+10:39:00 NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_XL 2gpu-tensor: -ngl 99 -sm tensor
+  FEHLER rc=1: llama_model_load: error loading model: LLAMA_SPLIT_MODE_TENSOR not implemented for architecture 'nemotron_h_moe'
+llama_model_load_from_file_impl: failed to load model
+10:39:02 NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_XL 1gpu: -ngl 99 -sm none -mg 0 -dev CUDA0
+  FEHLER rc=1: ggml_backend_cuda_buffer_type_alloc_buffer: allocating 27478.28 MiB on device 0: cudaMalloc failed: out of memory
+ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 28813061376
+10:39:06 NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_XL 1gpu-ncmoe4: -ngl 99 -ncmoe 4 -sm none -dev CUDA0
+  FEHLER rc=1: ggml_backend_cuda_buffer_type_alloc_buffer: allocating 25080.34 MiB on device 0: cudaMalloc failed: out of memory
+ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 26298640256
+10:39:09 NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_XL 1gpu-ncmoe8: -ngl 99 -ncmoe 8 -sm none -dev CUDA0
+  FEHLER rc=1: ggml_backend_cuda_buffer_type_alloc_buffer: allocating 23976.52 MiB on device 0: cudaMalloc failed: out of memory
+ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 25141208320
+10:39:13 NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_XL 1gpu-ncmoe12: -ngl 99 -ncmoe 12 -sm none -dev CUDA0
+  FEHLER rc=1: ggml_backend_cuda_buffer_type_alloc_buffer: allocating 21768.90 MiB on device 0: cudaMalloc failed: out of memory
+ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 22826344448
+10:39:17 NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_XL 1gpu-ncmoe16: -ngl 99 -ncmoe 16 -sm none -dev CUDA0
+  FEHLER rc=1: ggml_backend_cuda_buffer_type_alloc_buffer: allocating 19561.27 MiB on device 0: cudaMalloc failed: out of memory
+ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 20511480576
+10:39:21 NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_XL 1gpu-ncmoe24: -ngl 99 -ncmoe 24 -sm none -dev CUDA0
+  FEHLER rc=1: ggml_backend_cuda_buffer_type_alloc_buffer: allocating 16249.83 MiB on device 0: cudaMalloc failed: out of memory
+ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 17039184768
+10:39:25 NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_XL 1gpu-ncmoe32: -ngl 99 -ncmoe 32 -sm none -dev CUDA0
+  ok
+10:43:13 gemma-4-31B-it-qat-UD-Q4_K_XL-unsloth 2gpu-layer: -ngl 99 -sm layer
+  ok
+10:47:04 gemma-4-31B-it-qat-UD-Q4_K_XL-unsloth 2gpu-tensor: -ngl 99 -sm tensor
+  ok
+10:50:22 gemma-4-31B-it-qat-UD-Q4_K_XL-unsloth 1gpu: -ngl 99 -sm none -mg 0 -dev CUDA0
+  FEHLER rc=1: ggml_backend_cuda_buffer_type_alloc_buffer: allocating 16471.78 MiB on device 0: cudaMalloc failed: out of memory
+ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 17271916800
+10:50:25 gemma-4-31B-it-qat-UD-Q4_K_XL-unsloth 1gpu-ncmoe4: -ngl 99 -ncmoe 4 -sm none -dev CUDA0
+  FEHLER rc=1: ggml_backend_cuda_buffer_type_alloc_buffer: allocating 16471.78 MiB on device 0: cudaMalloc failed: out of memory
+ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 17271916800
+10:50:29 gemma-4-31B-it-qat-UD-Q4_K_XL-unsloth 1gpu-ncmoe8: -ngl 99 -ncmoe 8 -sm none -dev CUDA0
+  FEHLER rc=1: ggml_backend_cuda_buffer_type_alloc_buffer: allocating 16471.78 MiB on device 0: cudaMalloc failed: out of memory
+ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 17271916800
+10:50:32 gemma-4-31B-it-qat-UD-Q4_K_XL-unsloth 1gpu-ncmoe12: -ngl 99 -ncmoe 12 -sm none -dev CUDA0
+  FEHLER rc=1: ggml_backend_cuda_buffer_type_alloc_buffer: allocating 16471.78 MiB on device 0: cudaMalloc failed: out of memory
+ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 17271916800
+10:50:36 gemma-4-31B-it-qat-UD-Q4_K_XL-unsloth 1gpu-ncmoe16: -ngl 99 -ncmoe 16 -sm none -dev CUDA0
+  FEHLER rc=1: ggml_backend_cuda_buffer_type_alloc_buffer: allocating 16471.78 MiB on device 0: cudaMalloc failed: out of memory
+ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 17271916800
+10:50:39 gemma-4-31B-it-qat-UD-Q4_K_XL-unsloth 1gpu-ncmoe24: -ngl 99 -ncmoe 24 -sm none -dev CUDA0
+  FEHLER rc=1: ggml_backend_cuda_buffer_type_alloc_buffer: allocating 16471.78 MiB on device 0: cudaMalloc failed: out of memory
+ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 17271916800
+10:50:42 gemma-4-31B-it-qat-UD-Q4_K_XL-unsloth 1gpu-ncmoe32: -ngl 99 -ncmoe 32 -sm none -dev CUDA0
+  FEHLER rc=1: ggml_backend_cuda_buffer_type_alloc_buffer: allocating 16471.78 MiB on device 0: cudaMalloc failed: out of memory
+ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 17271916800
+10:50:46 gemma-4-31B-it-qat-UD-Q4_K_XL-unsloth 1gpu-ncmoe48: -ngl 99 -ncmoe 48 -sm none -dev CUDA0
+  FEHLER rc=1: ggml_backend_cuda_buffer_type_alloc_buffer: allocating 16471.78 MiB on device 0: cudaMalloc failed: out of memory
+ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 17271916800
+10:50:50 gemma-4-31B-it-qat-UD-Q4_K_XL-unsloth 1gpu-ncmoe99: -ngl 99 -ncmoe 99 -sm none -dev CUDA0
+  FEHLER rc=1: ggml_backend_cuda_buffer_type_alloc_buffer: allocating 16471.78 MiB on device 0: cudaMalloc failed: out of memory
+ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 17271916800
+10:50:53 gemma-4-31B-it-qat-UD-Q4_K_XL-unsloth 1gpu-ngl48: -ngl 48 -sm none -dev CUDA0
+  ok
+10:55:21 Mistral-Small-3.2-24B-Instruct-2506-Q6_K-unsloth 2gpu-layer: -ngl 99 -sm layer
+  ok
+10:58:32 Mistral-Small-3.2-24B-Instruct-2506-Q6_K-unsloth 2gpu-tensor: -ngl 99 -sm tensor
+  ok
+11:01:06 Mistral-Small-3.2-24B-Instruct-2506-Q6_K-unsloth 1gpu: -ngl 99 -sm none -mg 0 -dev CUDA0
+  FEHLER rc=1: ggml_backend_cuda_buffer_type_alloc_buffer: allocating 17917.21 MiB on device 0: cudaMalloc failed: out of memory
+ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 18787553280
+11:01:09 Mistral-Small-3.2-24B-Instruct-2506-Q6_K-unsloth 1gpu-ncmoe4: -ngl 99 -ncmoe 4 -sm none -dev CUDA0
+  FEHLER rc=1: ggml_backend_cuda_buffer_type_alloc_buffer: allocating 17917.21 MiB on device 0: cudaMalloc failed: out of memory
+ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 18787553280
+11:01:12 Mistral-Small-3.2-24B-Instruct-2506-Q6_K-unsloth 1gpu-ncmoe8: -ngl 99 -ncmoe 8 -sm none -dev CUDA0
+  FEHLER rc=1: ggml_backend_cuda_buffer_type_alloc_buffer: allocating 17917.21 MiB on device 0: cudaMalloc failed: out of memory
+ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 18787553280
+11:01:16 Mistral-Small-3.2-24B-Instruct-2506-Q6_K-unsloth 1gpu-ncmoe12: -ngl 99 -ncmoe 12 -sm none -dev CUDA0
+  FEHLER rc=1: ggml_backend_cuda_buffer_type_alloc_buffer: allocating 17917.21 MiB on device 0: cudaMalloc failed: out of memory
+ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 18787553280
+11:01:19 Mistral-Small-3.2-24B-Instruct-2506-Q6_K-unsloth 1gpu-ncmoe16: -ngl 99 -ncmoe 16 -sm none -dev CUDA0
+  FEHLER rc=1: ggml_backend_cuda_buffer_type_alloc_buffer: allocating 17917.21 MiB on device 0: cudaMalloc failed: out of memory
+ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 18787553280
+11:01:22 Mistral-Small-3.2-24B-Instruct-2506-Q6_K-unsloth 1gpu-ncmoe24: -ngl 99 -ncmoe 24 -sm none -dev CUDA0
+  FEHLER rc=1: ggml_backend_cuda_buffer_type_alloc_buffer: allocating 17917.21 MiB on device 0: cudaMalloc failed: out of memory
+ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 18787553280
+11:01:26 Mistral-Small-3.2-24B-Instruct-2506-Q6_K-unsloth 1gpu-ncmoe32: -ngl 99 -ncmoe 32 -sm none -dev CUDA0
+  FEHLER rc=1: ggml_backend_cuda_buffer_type_alloc_buffer: allocating 17917.21 MiB on device 0: cudaMalloc failed: out of memory
+ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 18787553280
+11:01:29 Mistral-Small-3.2-24B-Instruct-2506-Q6_K-unsloth 1gpu-ncmoe48: -ngl 99 -ncmoe 48 -sm none -dev CUDA0
+  FEHLER rc=1: ggml_backend_cuda_buffer_type_alloc_buffer: allocating 17917.21 MiB on device 0: cudaMalloc failed: out of memory
+ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 18787553280
+11:01:33 Mistral-Small-3.2-24B-Instruct-2506-Q6_K-unsloth 1gpu-ncmoe99: -ngl 99 -ncmoe 99 -sm none -dev CUDA0
+  FEHLER rc=1: ggml_backend_cuda_buffer_type_alloc_buffer: allocating 17917.21 MiB on device 0: cudaMalloc failed: out of memory
+ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 18787553280
+11:01:36 Mistral-Small-3.2-24B-Instruct-2506-Q6_K-unsloth 1gpu-ngl48: -ngl 48 -sm none -dev CUDA0
+  FEHLER rc=1: ggml_backend_cuda_buffer_type_alloc_buffer: allocating 17917.21 MiB on device 0: cudaMalloc failed: out of memory
+ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 18787553280
+11:01:40 Mistral-Small-3.2-24B-Instruct-2506-Q6_K-unsloth 1gpu-ngl44: -ngl 44 -sm none -dev CUDA0
+  FEHLER rc=1: ggml_backend_cuda_buffer_type_alloc_buffer: allocating 17917.21 MiB on device 0: cudaMalloc failed: out of memory
+ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 18787553280
+11:01:43 Mistral-Small-3.2-24B-Instruct-2506-Q6_K-unsloth 1gpu-ngl40: -ngl 40 -sm none -dev CUDA0
+  FEHLER rc=1: ggml_backend_cuda_buffer_type_alloc_buffer: allocating 17482.40 MiB on device 0: cudaMalloc failed: out of memory
+ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 18331627520
+11:01:46 Mistral-Small-3.2-24B-Instruct-2506-Q6_K-unsloth 1gpu-ngl36: -ngl 36 -sm none -dev CUDA0
+  FEHLER rc=1: ggml_backend_cuda_buffer_type_alloc_buffer: allocating 325.66 MiB on device 0: cudaMalloc failed: out of memory
+ggml_gallocr_reserve_n_impl: failed to allocate CUDA0 buffer of size 341479424
+11:01:52 Mistral-Small-3.2-24B-Instruct-2506-Q6_K-unsloth 1gpu-ngl32: -ngl 32 -sm none -dev CUDA0
+  ok
+LLAMA-ENDE

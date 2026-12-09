@@ -1,0 +1,179 @@
+{
+ "name": "strata-quali-q2",
+ "lauf": 1,
+ "model": "qwen3.8-flash-next-q2_0",
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "min_p": 0.0
+ },
+ "code": [
+  {
+   "id": "d1",
+   "inhalt": "```python\ndef parse_dauer(s):\n    import re\n\n    if not isinstance(s, str):\n        raise ValueError\n\n    match = re.fullmatch(r'\\s*(?:(\\d+)h\\s*)?(?:(\\d+)m\\s*)?(?:(\\d+)s\\s*)?\\s*', s)\n\n    if match is None or not any(match.group()):\n        raise ValueError\n\n    hours = int(match.group(1) or 0)\n    minutes = int(match.group(2) or 0)\n    seconds = int(match.group(3) or 0)\n\n    return hours * 3600 + minutes * 60 + seconds\n```",
+   "ende": "stop",
+   "gen_tok": 3237,
+   "sek": 68.3
+  },
+  {
+   "id": "d2",
+   "inhalt": "```python\nfrom collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, kapazitaet):\n        self.kapazitaet = kapazitaet\n        self.cache = OrderedDict()\n\n    def get(self, key):\n        if key in self.cache:\n            self.cache.move_to_end(key)\n            return self.cache[key]\n        return -1\n\n    def put(self, key, value):\n        if key in self.cache:\n            self.cache.move_to_end(key)\n        self.cache[key] = value\n        if len(self.cache) > self.kapazitaet:\n            self.cache.popitem(last=False)\n```",
+   "ende": "stop",
+   "gen_tok": 555,
+   "sek": 9.4
+  },
+  {
+   "id": "d3",
+   "inhalt": "```python\ndef topo_sort(abh):\n    nodes = set(abh.keys())\n    for deps in abh.values():\n        nodes.update(deps)\n\n    indeg = {node: 0 for node in nodes}\n    adj = {node: [] for node in nodes}\n\n    for node, deps in abh.items():\n        for dep in deps:\n            adj[dep].append(node)\n            indeg[node] += 1\n\n    queue = [node for node in sorted(nodes) if indeg[node] == 0]\n    result = []\n\n    while queue:\n        node = queue.pop(0)\n        result.append(node)\n\n        for neighbor in adj[node]:\n            indeg[neighbor] -= 1\n            if indeg[neighbor] == 0:\n                queue.append(neighbor)\n\n    if len(result) != len(nodes):\n        raise ValueError(\"Zyklus erkannt\")\n\n    return result\n```",
+   "ende": "stop",
+   "gen_tok": 3298,
+   "sek": 72.7
+  },
+  {
+   "id": "d4",
+   "inhalt": "```python\nimport heapq\n\ndef kuerzester_weg(graph, start, ziel):\n    if start == ziel:\n        return (0, [start])\n\n    dist = {start: 0}\n    prev = {}\n    heap = [(0, start)]\n\n    while heap:\n        current_dist, current_node = heapq.heappop(heap)\n\n        if current_dist != dist.get(current_node):\n            continue\n\n        if current_node == ziel:\n            path = []\n            node = current_node\n            while node is not None:\n                path.append(node)\n                node = prev.get(node)\n            path.reverse()\n            return current_dist, path\n\n        for neighbor, weight in graph.get(current_node, {}).items():\n            new_dist = current_dist + weight\n\n            if neighbor not in dist or new_dist < dist[neighbor]:\n                dist[neighbor] = new_dist\n                prev[neighbor] = current_node\n                heapq.heappush(heap, (new_dist, neighbor))\n\n    return (None, [])\n```",
+   "ende": "stop",
+   "gen_tok": 952,
+   "sek": 18.6
+  },
+  {
+   "id": "d5",
+   "inhalt": "```python\ndef csv_zeile(zeile):\n    if zeile.endswith(\"\\r\\n\"):\n        zeile = zeile[:-2]\n    elif zeile.endswith(\"\\n\"):\n        zeile = zeile[:-1]\n\n    fields = []\n    i = 0\n    n = len(zeile)\n\n    while i < n:\n        if zeile[i] == '\"':\n            i += 1\n            field = []\n\n            while i < n:\n                if zeile[i] == '\"':\n                    if i + 1 < n and zeile[i + 1] == '\"':\n                        field.append('\"')\n                        i += 2\n                    else:\n                        i += 1\n                        break\n                else:\n                    field.append(zeile[i])\n                    i += 1\n\n            fields.append(\"\".join(field))\n        else:\n            field = []\n\n            while i < n and zeile[i] != \",\":\n                field.append(zeile[i])\n                i += 1\n\n            fields.append(\"\".join(field))\n\n        if i < n:\n            if zeile[i] == \",\":\n                i += 1\n            else:\n                fields[-1] += zeile[i:]\n                i = n\n\n    return fields\n```",
+   "ende": "stop",
+   "gen_tok": 3376,
+   "sek": 65.2
+  },
+  {
+   "id": "d6",
+   "inhalt": "```python\ndef spirale(matrix):\n    if not matrix or not matrix[0]:\n        return []\n\n    result = []\n    top = 0\n    bottom = len(matrix) - 1\n    left = 0\n    right = len(matrix[0]) - 1\n\n    while top <= bottom and left <= right:\n        for col in range(left, right + 1):\n            result.append(matrix[top][col])\n        top += 1\n\n        for row in range(top, bottom + 1):\n            result.append(matrix[row][right])\n        right -= 1\n\n        if top <= bottom:\n            for col in range(right, left - 1, -1):\n                result.append(matrix[bottom][col])\n            bottom -= 1\n\n        if left <= right:\n            for row in range(bottom, top - 1, -1):\n                result.append(matrix[row][left])\n            left += 1\n\n    return result\n```",
+   "ende": "stop",
+   "gen_tok": 874,
+   "sek": 14.9
+  },
+  {
+   "id": "d7",
+   "inhalt": "```python\ndef klammern_ok(s):\n    stack = []\n    opening = {\"(\": \")\", \"[\": \"]\", \"{\": \"}\"}\n    closing = {\")\", \"]\", \"}\"}\n\n    for ch in s:\n        if ch in opening:\n            stack.append(ch)\n        elif ch in closing:\n            if not stack or opening[stack.pop()] != ch:\n                return False\n\n    return not stack\n```",
+   "ende": "stop",
+   "gen_tok": 250,
+   "sek": 4.7
+  },
+  {
+   "id": "d8",
+   "inhalt": "```python\ndef rle_kodieren(s):\n    result = []\n    i = 0\n    n = len(s)\n\n    while i < n:\n        char = s[i]\n        j = i\n\n        while j < n and s[j] == char:\n            j += 1\n\n        result.append(str(j - i) + char)\n        i = j\n\n    return \"\".join(result)\n\n\ndef rle_dekodieren(s):\n    result = []\n    i = 0\n    n = len(s)\n\n    while i < n:\n        count = 0\n\n        while i < n and s[i].isdigit():\n            count = count * 10 + int(s[i])\n            i += 1\n\n        if i < n:\n            result.append(s[i] * count)\n            i += 1\n\n    return \"\".join(result)\n```",
+   "ende": "stop",
+   "gen_tok": 779,
+   "sek": 14.1
+  },
+  {
+   "id": "d9",
+   "inhalt": "```python\ndef pfad_holen(obj, pfad):\n    if pfad is None:\n        return None\n\n    if pfad == \"\":\n        return obj\n\n    import re\n\n    tokens = re.findall(r\"[^.\\[\\]]+|\\[-?\\d+\\]\", pfad)\n\n    if not tokens:\n        return None\n\n    for token in tokens:\n        if token.startswith(\"[\"):\n            try:\n                index = int(token[1:-1])\n            except ValueError:\n                return None\n\n            try:\n                obj = obj[index]\n            except (KeyError, IndexError, TypeError):\n                return None\n        else:\n            try:\n                obj = obj[token]\n            except (KeyError, IndexError, TypeError):\n                return None\n\n    return obj\n```",
+   "ende": "stop",
+   "gen_tok": 3264,
+   "sek": 66.7
+  },
+  {
+   "id": "d10",
+   "inhalt": "```python\ndef semver_vergleich(a, b):\n    def parse_version(s):\n        s = s.strip()\n        if s.startswith(\"v\"):\n            s = s[1:]\n\n        if \"-\" in s:\n            base, prerelease = s.split(\"-\", 1)\n        else:\n            base, prerelease = s, None\n\n        parts = base.split(\".\")\n        major = int(parts[0])\n        minor = int(parts[1])\n        patch = int(parts[2])\n\n        return (major, minor, patch, prerelease)\n\n    pa = parse_version(a)\n    pb = parse_version(b)\n\n    if pa[0] != pb[0]:\n        return -1 if pa[0] < pb[0] else 1\n\n    if pa[1] != pb[1]:\n        return -1 if pa[1] < pb[1] else 1\n\n    if pa[2] != pb[2]:\n        return -1 if pa[2] < pb[2] else 1\n\n    if pa[3] is None and pb[3] is None:\n        return 0\n\n    if pa[3] is None:\n        return 1\n\n    if pb[3] is None:\n        return -1\n\n    if pa[3] == pb[3]:\n        return 0\n\n    return -1 if pa[3] < pb[3] else 1\n```",
+   "ende": "stop",
+   "gen_tok": 1271,
+   "sek": 23.8
+  },
+  {
+   "id": "d11",
+   "inhalt": "```python\ndef umbrechen(text, breite):\n    worte = text.split()\n    zeilen = []\n    aktuelle_zeile = \"\"\n\n    for wort in worte:\n        if aktuelle_zeile == \"\":\n            aktuelle_zeile = wort\n        elif len(aktuelle_zeile) + 1 + len(wort) <= breite:\n            aktuelle_zeile += \" \" + wort\n        else:\n            zeilen.append(aktuelle_zeile)\n            aktuelle_zeile = wort\n\n    if aktuelle_zeile:\n        zeilen.append(aktuelle_zeile)\n\n    return zeilen\n```",
+   "ende": "stop",
+   "gen_tok": 542,
+   "sek": 11.8
+  },
+  {
+   "id": "d12",
+   "inhalt": "```python\ndef arbeitstage(start, ende):\n    if ende < start:\n        return 0\n\n    total_days = (ende - start).days + 1\n    full_weeks, remainder = divmod(total_days, 7)\n    weekdays = full_weeks * 5\n\n    start_weekday = start.weekday()\n    for i in range(remainder):\n        if (start_weekday + i) % 7 < 5:\n            weekdays += 1\n\n    return weekdays\n```",
+   "ende": "stop",
+   "gen_tok": 1697,
+   "sek": 33.2
+  }
+ ],
+ "agent": [
+  {
+   "id": "A1",
+   "ok": true,
+   "runden": 5,
+   "aufrufe": 7,
+   "gen_tok": 518,
+   "sek": 13.1,
+   "antwort": "**Ergebnis:**\n\n- Identified service: `api` (war auf Port 8080)\n- Änderung: `port: 8080` → `port: 9090`\n- Alles andere (`name`, `worker: 8`, `log: info`) unverändert; die anderen Dateien (`cache.yaml`, `web.yaml`, `README.txt`) wurden nicht angefasst.\n\n**Dateiname:** `dienste/api.yaml`",
+   "fehler": null
+  },
+  {
+   "id": "A2",
+   "ok": true,
+   "runden": 3,
+   "aufrufe": 2,
+   "gen_tok": 291,
+   "sek": 8.1,
+   "antwort": "Die bezahlten Bestellungen sind:\n\n- Bestellung 1: 129,90 €\n- Bestellung 3: 310,50 €\n- Bestellung 5: 72,35 €\n\nSumme: 129,90 + 310,50 + 72,35 = 512,75 €\n\nANTWORT: 512.75",
+   "fehler": null
+  },
+  {
+   "id": "A3",
+   "ok": true,
+   "runden": 2,
+   "aufrufe": 4,
+   "gen_tok": 254,
+   "sek": 5.9,
+   "antwort": "**München** ist am wärmsten mit **9,0 °C**.\n\nZum Vergleich:\n- München: 9,0 °C\n- Bremen: 8,1 °C\n- Leipzig: 7,2 °C\n- Hamburg: 6,5 °C",
+   "fehler": null
+  },
+  {
+   "id": "A4",
+   "ok": true,
+   "runden": 3,
+   "aufrufe": 3,
+   "gen_tok": 979,
+   "sek": 16.6,
+   "antwort": "Termin gebucht: **2026-12-08, 15:00–16:00** für Anna und Bernd.\n\nBegründung: Die gemeinsamen freien Lücken im Zeitraum 09:00–17:00 sind nur 11:15–12:00 (45 Minuten) und ab 15:00. Der frükste Slot mit 60 Minuten liegt daher bei 15:00–16:00.",
+   "fehler": null
+  },
+  {
+   "id": "A5",
+   "ok": true,
+   "runden": 5,
+   "aufrufe": 5,
+   "gen_tok": 799,
+   "sek": 18.6,
+   "antwort": "batt_prozent / 100)`, damit 10 % → Faktor 0,9.\n\n3. **(Indirekt) Rundung:** Die Rundung auf 2 Cent war zwar vorhanden, wurde durch die beiden Fehler aber nie korrekt angewendet; nach der Korrektur greift sie (z. B. 3 × 0,333 = 0,999 → 1,00).\n\nDer Testlauf bestätigt: **4 bestanden, 0 fehlgeschlagen**.",
+   "fehler": null
+  },
+  {
+   "id": "A6",
+   "ok": true,
+   "runden": 3,
+   "aufrufe": 2,
+   "gen_tok": 297,
+   "sek": 7.4,
+   "antwort": "250 USD × 0,9235 EUR/USD = 230,875 € → gerundet **230,88 €**\n\nANTWORT: 230,88 Euro",
+   "fehler": null
+  },
+  {
+   "id": "A7",
+   "ok": true,
+   "runden": 6,
+   "aufrufe": 5,
+   "gen_tok": 1098,
+   "sek": 23.2,
+   "antwort": "r |\n| **USB-C-Kabel 3 m** | **3 m** | **8,49 €** | **3 → lieferbar** ✔ |\n| USB-C-Kabel 2 m geflochten | 2 m | 8,99 € | 12 |\n\nDas günstigste Kabel, das in der gewünschten Menge (3 Stück) lieferbar ist, ist daher das 3-m-Kabel für 8,49 €. Der Warenkorb enthält jetzt: **USB-C-Kabel 3 m × 3** (25,47 €).",
+   "fehler": null
+  },
+  {
+   "id": "A8",
+   "ok": true,
+   "runden": 4,
+   "aufrufe": 4,
+   "gen_tok": 475,
+   "sek": 11.4,
+   "antwort": "tatus |\n|---|---|---|\n| 101 | Drucker im 2. OG druckt nicht | geschlossen („erledigt“) |\n| 103 | Neuer Drucker für den Empfang | geschlossen („erledigt“) |\n\nDie übrigen offenen Tickets (102 VPN bricht ab, 104 Treiber für Laptop 7 fehlt, 105 Monitor flackert) wurden nicht angefasst und bleiben offen.",
+   "fehler": null
+  }
+ ]
+}

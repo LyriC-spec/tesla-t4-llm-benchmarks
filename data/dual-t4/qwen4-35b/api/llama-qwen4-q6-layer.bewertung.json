@@ -1,0 +1,307 @@
+{
+ "name": "llama-qwen4-q6-layer",
+ "gesamt": 33,
+ "von": 34,
+ "je_art": {
+  "rechnen": [
+   10,
+   10
+  ],
+  "logik": [
+   4,
+   4
+  ],
+  "wissen": [
+   6,
+   6
+  ],
+  "code": [
+   8,
+   8
+  ],
+  "kontext": [
+   4,
+   4
+  ],
+  "format": [
+   1,
+   2
+  ]
+ },
+ "gen_tok": 14366,
+ "sek": 325.0,
+ "zeilen": [
+  {
+   "id": "m1",
+   "ok": true,
+   "info": "222 €",
+   "gen_tok": 222,
+   "sek": 5.4,
+   "ende": "stop"
+  },
+  {
+   "id": "m2",
+   "ok": true,
+   "info": "381",
+   "gen_tok": 806,
+   "sek": 17.4,
+   "ende": "stop"
+  },
+  {
+   "id": "m3",
+   "ok": true,
+   "info": "15:40",
+   "gen_tok": 343,
+   "sek": 7.6,
+   "ende": "stop"
+  },
+  {
+   "id": "m4",
+   "ok": true,
+   "info": "31",
+   "gen_tok": 231,
+   "sek": 5.2,
+   "ende": "stop"
+  },
+  {
+   "id": "m5",
+   "ok": true,
+   "info": "120",
+   "gen_tok": 421,
+   "sek": 9.3,
+   "ende": "stop"
+  },
+  {
+   "id": "m6",
+   "ok": true,
+   "info": "394",
+   "gen_tok": 208,
+   "sek": 4.5,
+   "ende": "stop"
+  },
+  {
+   "id": "m7",
+   "ok": true,
+   "info": "1/9",
+   "gen_tok": 195,
+   "sek": 4.6,
+   "ende": "stop"
+  },
+  {
+   "id": "m8",
+   "ok": true,
+   "info": "5624,32 €",
+   "gen_tok": 342,
+   "sek": 7.5,
+   "ende": "stop"
+  },
+  {
+   "id": "m9",
+   "ok": true,
+   "info": "325",
+   "gen_tok": 207,
+   "sek": 4.6,
+   "ende": "stop"
+  },
+  {
+   "id": "m10",
+   "ok": true,
+   "info": "360",
+   "gen_tok": 325,
+   "sek": 7.0,
+   "ende": "stop"
+  },
+  {
+   "id": "l1",
+   "ok": true,
+   "info": "Anna",
+   "gen_tok": 92,
+   "sek": 2.4,
+   "ende": "stop"
+  },
+  {
+   "id": "l2",
+   "ok": true,
+   "info": "Ja",
+   "gen_tok": 214,
+   "sek": 5.1,
+   "ende": "stop"
+  },
+  {
+   "id": "l3",
+   "ok": true,
+   "info": "Am 8. Tag",
+   "gen_tok": 599,
+   "sek": 13.3,
+   "ende": "stop"
+  },
+  {
+   "id": "l4",
+   "ok": true,
+   "info": "Samstag",
+   "gen_tok": 380,
+   "sek": 8.4,
+   "ende": "stop"
+  },
+  {
+   "id": "w1",
+   "ok": true,
+   "info": "Eisen",
+   "gen_tok": 112,
+   "sek": 2.9,
+   "ende": "stop"
+  },
+  {
+   "id": "w2",
+   "ok": true,
+   "info": "1989",
+   "gen_tok": 145,
+   "sek": 3.4,
+   "ende": "stop"
+  },
+  {
+   "id": "w3",
+   "ok": true,
+   "info": "Canberra",
+   "gen_tok": 109,
+   "sek": 2.6,
+   "ende": "stop"
+  },
+  {
+   "id": "w4",
+   "ok": true,
+   "info": "128 Bit",
+   "gen_tok": 219,
+   "sek": 4.9,
+   "ende": "stop"
+  },
+  {
+   "id": "w5",
+   "ok": true,
+   "info": "443",
+   "gen_tok": 170,
+   "sek": 4.0,
+   "ende": "stop"
+  },
+  {
+   "id": "w6",
+   "ok": true,
+   "info": "Goethe",
+   "gen_tok": 115,
+   "sek": 2.8,
+   "ende": "stop"
+  },
+  {
+   "id": "c1",
+   "ok": true,
+   "info": "",
+   "gen_tok": 333,
+   "sek": 7.8,
+   "ende": "stop"
+  },
+  {
+   "id": "c2",
+   "ok": true,
+   "info": "",
+   "gen_tok": 377,
+   "sek": 8.4,
+   "ende": "stop"
+  },
+  {
+   "id": "c3",
+   "ok": true,
+   "info": "",
+   "gen_tok": 495,
+   "sek": 11.0,
+   "ende": "stop"
+  },
+  {
+   "id": "c4",
+   "ok": true,
+   "info": "",
+   "gen_tok": 325,
+   "sek": 7.3,
+   "ende": "stop"
+  },
+  {
+   "id": "c5",
+   "ok": true,
+   "info": "",
+   "gen_tok": 410,
+   "sek": 9.2,
+   "ende": "stop"
+  },
+  {
+   "id": "c6",
+   "ok": true,
+   "info": "",
+   "gen_tok": 237,
+   "sek": 5.3,
+   "ende": "stop"
+  },
+  {
+   "id": "c7",
+   "ok": true,
+   "info": "",
+   "gen_tok": 516,
+   "sek": 11.3,
+   "ende": "stop"
+  },
+  {
+   "id": "c8",
+   "ok": true,
+   "info": "",
+   "gen_tok": 769,
+   "sek": 16.7,
+   "ende": "stop"
+  },
+  {
+   "id": "k1",
+   "ok": true,
+   "info": "10.222.132.206",
+   "gen_tok": 66,
+   "sek": 9.5,
+   "ende": "stop"
+  },
+  {
+   "id": "k2",
+   "ok": true,
+   "info": "srv-189",
+   "gen_tok": 314,
+   "sek": 7.7,
+   "ende": "stop"
+  },
+  {
+   "id": "k3",
+   "ok": true,
+   "info": "46",
+   "gen_tok": 2357,
+   "sek": 49.7,
+   "ende": "stop"
+  },
+  {
+   "id": "k4",
+   "ok": true,
+   "info": "51320",
+   "gen_tok": 2584,
+   "sek": 54.2,
+   "ende": "stop"
+  },
+  {
+   "id": "f1",
+   "ok": true,
+   "info": "{\"stadt\": \"München\", \"einwohner\": 1480000, \"bundesland\": \"Bayern\"}",
+   "gen_tok": 101,
+   "sek": 2.9,
+   "ende": "stop"
+  },
+  {
+   "id": "f2",
+   "ok": false,
+   "info": "Der Himmel ist blau.",
+   "gen_tok": 27,
+   "sek": 1.1,
+   "ende": "stop"
+  }
+ ]
+}

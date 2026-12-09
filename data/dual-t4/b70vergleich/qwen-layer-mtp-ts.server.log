@@ -1,0 +1,49 @@
+0.00.321.170 I srv  llama_server: initializing ...
+0.00.321.202 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.323.379 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.325.649 I srv    load_model: loading model '/models/Qwen3.8-27B-UD-Q5_K_M.gguf'
+0.24.452.662 I cmn          init: llama threadpool init, n_threads = 8
+1.33.526.263 I common_speculative_init_result: creating MTP draft context against the target model '/models/Qwen3.8-27B-UD-Q5_K_M.gguf'
+1.34.025.258 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 131072, kv_unified = 'false'
+1.34.866.657 W srv          init: --cache-idle-slots requires --cache-ram, disabling
+1.34.874.031 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+1.34.874.112 I srv  server_run_i: model loaded
+1.34.877.887 I srv  server_on_li: listening on http://0.0.0.0:8080
+1.35.894.214 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+1.35.894.309 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+4.11.071.984 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =     78, progress = 0.95, t = 155.06 s / 0.50 tokens per second
+4.39.507.807 I slot print_timing: id  0 | task 0 | prompt eval time =  155453.40 ms /    82 tokens ( 1895.77 ms per token,     0.53 tokens per second)
+4.39.507.812 I slot print_timing: id  0 | task 0 |        eval time =   28160.05 ms /    64 tokens (  446.98 ms per token,     2.24 tokens per second)
+4.39.507.813 I slot print_timing: id  0 | task 0 |       total time =  183613.46 ms /   146 tokens
+4.39.507.834 I slot print_timing: id  0 | task 0 |    graphs reused =         23
+4.39.507.835 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+4.39.507.840 I slot print_timing: id  0 | task 0 | draft acceptance = 0.50000 (   37 accepted /    74 generated), mean len =  2.48
+4.39.507.897 I slot      release: id  0 | task 0 | stop processing: n_tokens = 145, truncated = 0
+4.39.619.285 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 145, t_last = 50860897284
+4.39.619.428 I slot launch_slot_: id  0 | task 29 | processing task, is_child = 0
+/app/ggml/src/ggml-cuda/ggml-cuda.cu:117: CUDA error
+4.39.714.670 E CUDA error: out of memory
+4.39.714.677 E   current device: 1, in function launch_mul_mat_q at /app/ggml/src/ggml-cuda/template-instances/../mmq.cuh:1496
+4.39.714.679 E   cudaFuncSetAttribute((mul_mat_q<type, J, fallback, prec_src1, has_fusion>), cudaFuncAttributeMaxDynamicSharedMemorySize, nbytes_shared)
+libggml-base.so.1(+0x18526)[0x7f8d53371526]
+libggml-base.so.1(+0x189aa)[0x7f8d533719aa]
+libggml-base.so.1(ggml_abort+0x15b)[0x7f8d53371b8b]
+/app/libggml-cuda.so(_Z15ggml_cuda_errorPKcS0_S0_iS0_+0xb5)[0x7f8d3e87a805]
+/app/libggml-cuda.so(+0xbf9181)[0x7f8d3f119181]
+/app/libggml-cuda.so(_Z19ggml_cuda_mul_mat_qR25ggml_backend_cuda_contextPK11ggml_tensorS3_S3_PS1_PK29ggml_cuda_mm_fusion_args_host+0x11b8)[0x7f8d3e908bc8]
+/app/libggml-cuda.so(+0x36b691)[0x7f8d3e88b691]
+/app/libggml-cuda.so(+0x371a1d)[0x7f8d3e891a1d]
+libggml-base.so.1(ggml_backend_sched_graph_compute_async+0x79c)[0x7f8d5339356c]
+libllama.so.1(_ZN13llama_context13graph_computeEP11ggml_cgraphb+0x10d)[0x7f8d536e1a9d]
+libllama.so.1(_ZN13llama_context14process_ubatchERK12llama_ubatch14llm_graph_typeP22llama_memory_context_iR11ggml_status+0x11b)[0x7f8d536e522b]
+libllama.so.1(_ZN13llama_context6decodeERK15llama_batch_ext+0x93c)[0x7f8d536efc6c]
+libllama-server-impl.so(_ZNSt17_Function_handlerIFvvEZN19server_context_impl6decodeERiiEUlvE_E9_M_invokeERKSt9_Any_data+0x4c)[0x7f8d548a2e8c]
+libllama-server-impl.so(_ZN12server_queue14yield_to_queueEOSt8functionIFvvEE+0xa6)[0x7f8d54842cf6]
+libllama-server-impl.so(_ZN19server_context_impl6decodeERii+0x194)[0x7f8d548bd294]
+libllama-server-impl.so(_ZN19server_context_impl12update_slotsEv+0x576)[0x7f8d548bef26]
+libllama-server-impl.so(_ZN12server_queue10start_loopEl+0x125)[0x7f8d54843885]
+libllama-server-impl.so(+0x1259dc)[0x7f8d547d79dc]
+libllama-server-impl.so(_Z12llama_serveriPPc+0x1224)[0x7f8d547d9124]
+/lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca)[0x7f8d542151ca]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b)[0x7f8d5421528b]
+/app/llama-server(+0x1355)[0x55b2e52fc355]

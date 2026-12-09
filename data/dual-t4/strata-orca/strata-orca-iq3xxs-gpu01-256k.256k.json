@@ -1,0 +1,12 @@
+{
+ "name": "strata-orca-iq3xxs-gpu01-256k",
+ "prompt_tok": 259232,
+ "gen_tok": 89,
+ "ttft_s": 212.2,
+ "gesamt_s": 214.8,
+ "prefill_tps": 1221.9,
+ "gen_tps": 33.1,
+ "nadel": 299865,
+ "nadel_gefunden": true,
+ "antwort": "299865"
+}

@@ -1,0 +1,14 @@
+04:34:44 strata-flashnext-q2_0-gpu0 start: FAMILY=qwen MODEL=Q2_0 GPUS=0
+05:05:00 strata-flashnext-q2_0-gpu0 bereit; VRAM: 15205 MiB 0 MiB 
+Main: GPU 1 (--gpu 0) Tesla T4. Off: GPU 2 (--gpu 1) Tesla T4.
+strata-flashnext-q2_0-gpu0   kurz  prompt    78 tok  TTFT   0.19 s  prefill   414.7 t/s  gen   35.1 t/s
+strata-flashnext-q2_0-gpu0   lang  prompt  3263 tok  TTFT   0.16 s  prefill 19988.9 t/s  gen   36.7 t/s
+  Engine-Starts im Log: 1
+05:06:24 strata-flashnext-q2_0-gpu0 fertig
+05:06:24 strata-flashnext-q2_0-gpu01 start: FAMILY=qwen MODEL=Q2_0 GPUS=0,1
+05:36:41 strata-flashnext-q2_0-gpu01 bereit; VRAM: 15065 MiB 14971 MiB 
+Main: GPU 2 (--gpu 1) Tesla T4. Helper: GPU 1 (--gpu 0) Tesla T4.
+strata-flashnext-q2_0-gpu01  kurz  prompt    78 tok  TTFT   0.09 s  prefill   882.0 t/s  gen   41.9 t/s
+strata-flashnext-q2_0-gpu01  lang  prompt  3263 tok  TTFT   0.09 s  prefill 35340.5 t/s  gen   43.9 t/s
+  Engine-Starts im Log: 1
+05:37:52 strata-flashnext-q2_0-gpu01 fertig

@@ -1,0 +1,55 @@
+20:08:33 q38-iq4xs-1karte-idx start (Qwen3.8-27B-UD-IQ4_XS.gguf, GPU 0): --ctx-size 49152 --spec-type ngram-mod,draft-mtp --spec-draft-n-max 2 --spec-ngram-mod-n-match 16 --spec-ngram-mod-n-min 16 --spec-ngram-mod-n-max 64 -ub 256 -b 256 -ctk q8_0 -ctv q8_0
+20:10:10 q38-iq4xs-1karte-idx bereit; VRAM: 15519 MiB 0 MiB 
+q38-iq4xs-1karte-idx         kurz  prompt    78 tok  TTFT   0.28 s  prefill   275.9 t/s  gen   14.3 t/s
+q38-iq4xs-1karte-idx         lang  prompt  3263 tok  TTFT   0.24 s  prefill 13359.0 t/s  gen   17.9 t/s
+q38-iq4xs-1karte-idx     prefill   4866 tok  TTFT   16.53 s    294.4 t/s
+q38-iq4xs-1karte-idx     prefill  19467 tok  TTFT   73.12 s    266.2 t/s
+q38-iq4xs-1karte-idx     prefill   4898 tok  TTFT   16.86 s    290.5 t/s
+q38-iq4xs-1karte-idx     prefill  19552 tok  TTFT   73.52 s    266.0 t/s
+20:21:04 q38-iq4xs-1karte-idx fertig
+20:21:05 q38-iq4xs-2karten-tp-idx start (Qwen3.8-27B-UD-IQ4_XS.gguf, GPU 0,1): -sm tensor --ctx-size 49152 --spec-type ngram-mod,draft-mtp --spec-draft-n-max 2 --spec-ngram-mod-n-match 16 --spec-ngram-mod-n-min 16 --spec-ngram-mod-n-max 64 -ub 256 -b 256 -ctk q8_0 -ctv q8_0
+20:22:21 q38-iq4xs-2karten-tp-idx bereit; VRAM: 8099 MiB 8099 MiB 
+q38-iq4xs-2karten-tp-idx     kurz  prompt    78 tok  TTFT   0.43 s  prefill   182.0 t/s  gen   25.4 t/s
+q38-iq4xs-2karten-tp-idx     lang  prompt  3263 tok  TTFT   0.34 s  prefill  9721.1 t/s  gen   27.0 t/s
+q38-iq4xs-2karten-tp-idx prefill   4800 tok  TTFT   11.28 s    425.5 t/s
+q38-iq4xs-2karten-tp-idx prefill  19529 tok  TTFT   48.31 s    404.3 t/s
+q38-iq4xs-2karten-tp-idx prefill   4864 tok  TTFT   11.72 s    415.2 t/s
+q38-iq4xs-2karten-tp-idx prefill  19554 tok  TTFT   48.56 s    402.7 t/s
+20:31:12 q38-iq4xs-2karten-tp-idx fertig
+20:31:12 q38-iq4xs-2karten-tp-128k start (Qwen3.8-27B-UD-IQ4_XS.gguf, GPU 0,1): -sm tensor --ctx-size 131072 --spec-type draft-mtp --spec-draft-n-max 3 -b 4096 -ub 1024 -ctk f16 -ctv f16
+20:32:28 q38-iq4xs-2karten-tp-128k bereit; VRAM: 12131 MiB 12131 MiB 
+q38-iq4xs-2karten-tp-128k    kurz  prompt    78 tok  TTFT   0.47 s  prefill   166.3 t/s  gen   24.5 t/s
+q38-iq4xs-2karten-tp-128k    lang  prompt  3263 tok  TTFT   0.36 s  prefill  9032.9 t/s  gen   28.9 t/s
+q38-iq4xs-2karten-tp-128k prefill   4873 tok  TTFT   10.44 s    466.9 t/s
+q38-iq4xs-2karten-tp-128k prefill  19537 tok  TTFT   43.34 s    450.8 t/s
+q38-iq4xs-2karten-tp-128k prefill   4860 tok  TTFT   10.81 s    449.6 t/s
+q38-iq4xs-2karten-tp-128k prefill  19558 tok  TTFT   43.50 s    449.6 t/s
+20:40:54 q38-iq4xs-2karten-tp-128k fertig
+20:40:54 q38-q5km-2karten-tp-128k start (Qwen3.8-27B-UD-Q5_K_M.gguf, GPU 0,1): -sm tensor --ctx-size 131072 --spec-type draft-mtp --spec-draft-n-max 3 -b 4096 -ub 1024 -ctk f16 -ctv f16
+20:42:41 q38-q5km-2karten-tp-128k bereit; VRAM: 14729 MiB 14729 MiB 
+q38-q5km-2karten-tp-128k     kurz  prompt    78 tok  TTFT   0.48 s  prefill   163.5 t/s  gen   22.2 t/s
+q38-q5km-2karten-tp-128k     lang  prompt  3263 tok  TTFT   0.36 s  prefill  9057.4 t/s  gen   26.2 t/s
+q38-q5km-2karten-tp-128k prefill   4815 tok  TTFT   10.82 s    445.2 t/s
+q38-q5km-2karten-tp-128k prefill  19582 tok  TTFT   45.14 s    433.8 t/s
+q38-q5km-2karten-tp-128k prefill   4872 tok  TTFT   11.28 s    431.9 t/s
+q38-q5km-2karten-tp-128k prefill  19683 tok  TTFT   45.76 s    430.1 t/s
+20:49:26 q38-q5km-2karten-tp-128k fertig
+20:49:26 q38-q6k-2karten-tp-128k start (Qwen3.8-27B-UD-Q6_K.gguf, GPU 0,1): -sm tensor --ctx-size 131072 --spec-type draft-mtp --spec-draft-n-max 3 -b 4096 -ub 1024 -ctk f16 -ctv f16
+20:51:13 q38-q6k-2karten-tp-128k bereit; VRAM: 15579 MiB 15579 MiB 
+q38-q6k-2karten-tp-128k      kurz  prompt    78 tok  TTFT   0.65 s  prefill   120.8 t/s  gen   20.8 t/s
+q38-q6k-2karten-tp-128k      lang  prompt  3263 tok  TTFT   0.45 s  prefill  7233.5 t/s  gen   23.6 t/s
+q38-q6k-2karten-tp-128k  prefill   4865 tok  TTFT   11.48 s    423.8 t/s
+q38-q6k-2karten-tp-128k  prefill  19614 tok  TTFT   46.23 s    424.3 t/s
+q38-q6k-2karten-tp-128k  prefill   4901 tok  TTFT   12.29 s    398.8 t/s
+q38-q6k-2karten-tp-128k  prefill  19569 tok  TTFT   46.23 s    423.3 t/s
+20:57:11 q38-q6k-2karten-tp-128k fertig
+20:57:11 q38-q5km-2karten-tp-128k-ohnemtp start (Qwen3.8-27B-UD-Q5_K_M.gguf, GPU 0,1): -sm tensor --ctx-size 131072 -b 4096 -ub 1024 -ctk f16 -ctv f16
+20:58:33 q38-q5km-2karten-tp-128k-ohnemtp bereit; VRAM: 13891 MiB 13891 MiB 
+q38-q5km-2karten-tp-128k-ohnemtp kurz  prompt    78 tok  TTFT   0.45 s  prefill   175.1 t/s  gen   17.9 t/s
+q38-q5km-2karten-tp-128k-ohnemtp lang  prompt  3263 tok  TTFT   0.24 s  prefill 13773.9 t/s  gen   16.7 t/s
+q38-q5km-2karten-tp-128k-ohnemtp prefill   4870 tok  TTFT   10.51 s    463.2 t/s
+q38-q5km-2karten-tp-128k-ohnemtp prefill  19562 tok  TTFT   43.13 s    453.5 t/s
+q38-q5km-2karten-tp-128k-ohnemtp prefill   4810 tok  TTFT   11.11 s    432.8 t/s
+q38-q5km-2karten-tp-128k-ohnemtp prefill  19601 tok  TTFT   43.31 s    452.5 t/s
+21:05:53 q38-q5km-2karten-tp-128k-ohnemtp fertig
+KETTE-ENDE

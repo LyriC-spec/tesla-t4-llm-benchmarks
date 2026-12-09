@@ -1,0 +1,4 @@
+19:23:59 strata-orca-iq3xxs-gpu0-256k start
+19:24:50 strata-orca-iq3xxs-gpu0-256k bereit; VRAM: 14893 MiB 0 MiB 
+{"name": "strata-orca-iq3xxs-gpu0-256k", "prompt_tok": 259181, "gen_tok": 89, "ttft_s": 393.5, "gesamt_s": 398.5, "prefill_tps": 658.7, "gen_tps": 17.6, "nadel": 631248, "nadel_gefunden": true, "antwort": "631248"}
+19:31:34 strata-orca-iq3xxs-gpu0-256k fertig

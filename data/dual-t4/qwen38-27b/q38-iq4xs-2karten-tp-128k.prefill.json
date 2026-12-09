@@ -1,0 +1,25 @@
+{
+ "name": "q38-iq4xs-2karten-tp-128k",
+ "prefill": [
+  {
+   "prompt_tok": 4873,
+   "ttft_s": 10.44,
+   "prefill_tps": 466.9
+  },
+  {
+   "prompt_tok": 19537,
+   "ttft_s": 43.34,
+   "prefill_tps": 450.8
+  },
+  {
+   "prompt_tok": 4860,
+   "ttft_s": 10.81,
+   "prefill_tps": 449.6
+  },
+  {
+   "prompt_tok": 19558,
+   "ttft_s": 43.5,
+   "prefill_tps": 449.6
+  }
+ ]
+}

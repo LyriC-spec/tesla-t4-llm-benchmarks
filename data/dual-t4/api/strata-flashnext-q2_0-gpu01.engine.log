@@ -1,0 +1,40 @@
+strata serve: decode expert cache hit rate: 95.2% (457 hits / 480 lookups)
+strata serve: conversation cache: parked 53 tokens in 165.9 ms; parked=1 bytes=237664888 evictions=0 snapshot_bytes=237664888 reused_kv_bytes=0
+strata serve: prompt 53 tokens = 0 reused + 53 read in 1222 ms (43.4 tok/s), 16 generated in 454 ms (35.2 tok/s), drafts accepted 0 of 0, 1 checkpoints
+strata serve: decode expert cache hit rate: 96.5% (7415 hits / 7680 lookups)
+strata serve: conversation cache: parked 68 tokens in 150.4 ms; parked=2 bytes=475506536 evictions=0 snapshot_bytes=237841648 reused_kv_bytes=0
+strata prefill: QSA layers: norm + rope in one pass on, attention gate in the attention epilogue off
+strata serve: PCIe share: the CPU pool takes 104 us per missed expert (13.3 GB/s of expert bytes), the link 6.0 GB/s -> pcie_frac 0.35 (was 0.10; --pcie-frac N fixes it, STRATA_PCIE_FRAC_DEFAULT=old keeps the start-up rule)
+strata serve: PCIe share: stage 2 (link 6.0 GB/s) -> pcie_frac 0.35
+strata verify: capturing the 3-token window (864 MiB of VRAM free)
+strata verify: captured the 3-token window (upload no error, sync no error) in 10.1 ms
+strata verify: capturing the 3-token window (958 MiB of VRAM free)
+strata verify: captured the 3-token window (upload no error, sync no error) in 8.7 ms
+strata verify: capturing the 2-token window (856 MiB of VRAM free)
+strata verify: captured the 2-token window (upload no error, sync no error) in 9.6 ms
+strata verify: capturing the 2-token window (950 MiB of VRAM free)
+strata verify: captured the 2-token window (upload no error, sync no error) in 8.5 ms
+strata serve: prompt 78 tokens = 0 reused + 78 read in 822 ms (94.9 tok/s), 400 generated in 9915 ms (40.3 tok/s), drafts accepted 19 of 36, 1 checkpoints
+strata serve: decode expert cache hit rate: 98.6% (197273 hits / 200106 lookups); 54 more read by the GPU over PCIe or from another GPU (0.0% of all 200160 routed)
+strata serve: suffix drafts: 13 windows, 19 of 36 drafts accepted
+strata serve: conversation cache: the reply this request replaces is not parked (404 tokens past the turn checkpoint at 73)
+strata serve: prompt 78 tokens = 73 reused + 5 read in 60 ms (83.2 tok/s), 400 generated in 9556 ms (41.9 tok/s), drafts accepted 33 of 51, 1 checkpoints
+strata serve: decode expert cache hit rate: 99.1% (198872 hits / 200602 lookups); 38 more read by the GPU over PCIe or from another GPU (0.0% of all 200640 routed)
+strata serve: suffix drafts: 17 windows, 33 of 51 drafts accepted
+strata serve: conversation cache: the reply this request replaces is not parked (404 tokens past the turn checkpoint at 73)
+strata serve: prompt 78 tokens = 73 reused + 5 read in 60 ms (83.2 tok/s), 400 generated in 9541 ms (41.9 tok/s), drafts accepted 43 of 93, 1 checkpoints
+strata serve: decode expert cache hit rate: 99.2% (214290 hits / 215925 lookups); 75 more read by the GPU over PCIe or from another GPU (0.0% of all 216000 routed)
+strata serve: suffix drafts: 31 windows, 43 of 93 drafts accepted
+strata serve: conversation cache: parked 477 tokens in 141.1 ms; parked=3 bytes=719199208 evictions=0 snapshot_bytes=243692672 reused_kv_bytes=0
+strata: prompt experts on the fused int8 kernels (STRATA_PF_FUSED=1, #136)
+strata serve: prompt 3263 tokens = 0 reused + 3263 read in 6000 ms (543.9 tok/s), 400 generated in 8860 ms (45.1 tok/s), drafts accepted 93 of 156, 1 checkpoints
+strata serve: decode expert cache hit rate: 98.9% (219523 hits / 222075 lookups); 165 more read by the GPU over PCIe or from another GPU (0.1% of all 222240 routed)
+strata serve: suffix drafts: 52 windows, 93 of 156 drafts accepted
+strata serve: conversation cache: the reply this request replaces is not parked (404 tokens past the turn checkpoint at 3258)
+strata serve: prompt 3263 tokens = 3258 reused + 5 read in 62 ms (80.6 tok/s), 400 generated in 9121 ms (43.9 tok/s), drafts accepted 77 of 138, 1 checkpoints
+strata serve: decode expert cache hit rate: 99.3% (219667 hits / 221228 lookups); 52 more read by the GPU over PCIe or from another GPU (0.0% of all 221280 routed)
+strata serve: suffix drafts: 46 windows, 77 of 138 drafts accepted
+strata serve: conversation cache: the reply this request replaces is not parked (404 tokens past the turn checkpoint at 3258)
+strata serve: prompt 3263 tokens = 3258 reused + 5 read in 62 ms (80.6 tok/s), 400 generated in 9256 ms (43.2 tok/s), drafts accepted 84 of 192, 1 checkpoints
+strata serve: decode expert cache hit rate: 99.3% (242039 hits / 243747 lookups); 93 more read by the GPU over PCIe or from another GPU (0.0% of all 243840 routed)
+strata serve: suffix drafts: 64 windows, 84 of 192 drafts accepted

@@ -1,0 +1,25 @@
+{
+ "name": "q38-q5km-2karten-tp-128k",
+ "prefill": [
+  {
+   "prompt_tok": 4815,
+   "ttft_s": 10.82,
+   "prefill_tps": 445.2
+  },
+  {
+   "prompt_tok": 19582,
+   "ttft_s": 45.14,
+   "prefill_tps": 433.8
+  },
+  {
+   "prompt_tok": 4872,
+   "ttft_s": 11.28,
+   "prefill_tps": 431.9
+  },
+  {
+   "prompt_tok": 19683,
+   "ttft_s": 45.76,
+   "prefill_tps": 430.1
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "name": "llama-qwen4-q6-layer",
+ "prefill": [
+  {
+   "prompt_tok": 4859,
+   "ttft_s": 5.61,
+   "prefill_tps": 865.4
+  },
+  {
+   "prompt_tok": 19550,
+   "ttft_s": 17.09,
+   "prefill_tps": 1144.2
+  },
+  {
+   "prompt_tok": 4810,
+   "ttft_s": 4.28,
+   "prefill_tps": 1123.5
+  },
+  {
+   "prompt_tok": 19446,
+   "ttft_s": 15.98,
+   "prefill_tps": 1217.0
+  }
+ ]
+}

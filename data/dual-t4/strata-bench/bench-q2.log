@@ -1,0 +1,83 @@
+22:09:04 strata-quali-q2 start
+22:09:55 strata-quali-q2 bereit; VRAM: 14715 MiB 14623 MiB 
+lauf 1 code  d1     68.3 s  3237 tok
+lauf 1 code  d2      9.4 s   555 tok
+lauf 1 code  d3     72.7 s  3298 tok
+lauf 1 code  d4     18.6 s   952 tok
+lauf 1 code  d5     65.2 s  3376 tok
+lauf 1 code  d6     14.9 s   874 tok
+lauf 1 code  d7      4.7 s   250 tok
+lauf 1 code  d8     14.1 s   779 tok
+lauf 1 code  d9     66.7 s  3264 tok
+lauf 1 code  d10    23.8 s  1271 tok
+lauf 1 code  d11    11.8 s   542 tok
+lauf 1 code  d12    33.2 s  1697 tok
+lauf 1 agent A1   True   5 Runden  7 Aufrufe   13.1 s 
+lauf 1 agent A2   True   3 Runden  2 Aufrufe    8.1 s 
+lauf 1 agent A3   True   2 Runden  4 Aufrufe    5.9 s 
+lauf 1 agent A4   True   3 Runden  3 Aufrufe   16.6 s 
+lauf 1 agent A5   True   5 Runden  5 Aufrufe   18.6 s 
+lauf 1 agent A6   True   3 Runden  2 Aufrufe    7.4 s 
+lauf 1 agent A7   True   6 Runden  5 Aufrufe   23.2 s 
+lauf 1 agent A8   True   4 Runden  4 Aufrufe   11.4 s 
+lauf 2 code  d1     66.8 s  3281 tok
+lauf 2 code  d2      9.4 s   520 tok
+lauf 2 code  d3     71.6 s  3323 tok
+lauf 2 code  d4     12.2 s   631 tok
+lauf 2 code  d5     64.7 s  3317 tok
+lauf 2 code  d6     20.3 s  1155 tok
+lauf 2 code  d7      6.5 s   351 tok
+lauf 2 code  d8     10.5 s   573 tok
+lauf 2 code  d9     65.5 s  3428 tok
+lauf 2 code  d10    37.6 s  1901 tok
+lauf 2 code  d11    43.0 s  2167 tok
+lauf 2 code  d12    37.7 s  1852 tok
+lauf 2 agent A1   True   5 Runden  7 Aufrufe   10.7 s 
+lauf 2 agent A2   True   3 Runden  2 Aufrufe   10.4 s 
+lauf 2 agent A3   True   2 Runden  4 Aufrufe    5.6 s 
+lauf 2 agent A4   True   3 Runden  3 Aufrufe   18.0 s 
+lauf 2 agent A5   True   5 Runden  5 Aufrufe   17.1 s 
+lauf 2 agent A6   True   3 Runden  2 Aufrufe    6.6 s 
+lauf 2 agent A7   True   6 Runden  5 Aufrufe   20.4 s 
+lauf 2 agent A8   True   4 Runden  4 Aufrufe   13.8 s 
+lauf 3 code  d1     64.7 s  3284 tok
+lauf 3 code  d2      9.8 s   590 tok
+lauf 3 code  d3     63.8 s  3116 tok
+lauf 3 code  d4     21.7 s  1160 tok
+lauf 3 code  d5     70.0 s  3393 tok
+lauf 3 code  d6     11.4 s   653 tok
+lauf 3 code  d7      5.8 s   343 tok
+lauf 3 code  d8     12.0 s   675 tok
+lauf 3 code  d9     68.4 s  3224 tok
+lauf 3 code  d10    40.5 s  2057 tok
+lauf 3 code  d11    53.1 s  2509 tok
+lauf 3 code  d12    28.5 s  1502 tok
+lauf 3 agent A1   True   5 Runden  7 Aufrufe   10.3 s 
+lauf 3 agent A2   True   3 Runden  2 Aufrufe    8.4 s 
+lauf 3 agent A3   True   2 Runden  4 Aufrufe    5.8 s 
+lauf 3 agent A4   True   3 Runden  3 Aufrufe   18.7 s 
+lauf 3 agent A5   True   5 Runden  5 Aufrufe   15.5 s 
+lauf 3 agent A6   True   3 Runden  2 Aufrufe    7.8 s 
+lauf 3 agent A7   True   4 Runden  3 Aufrufe   16.6 s 
+lauf 3 agent A8   True   4 Runden  4 Aufrufe   10.1 s 
+lauf 4 code  d1     67.6 s  3271 tok
+lauf 4 code  d2      6.3 s   334 tok
+lauf 4 code  d3     68.5 s  3370 tok
+lauf 4 code  d4     20.1 s  1069 tok
+lauf 4 code  d5     67.3 s  3373 tok
+lauf 4 code  d6     30.5 s  1746 tok
+lauf 4 code  d7      4.5 s   210 tok
+lauf 4 code  d8     13.7 s   779 tok
+lauf 4 code  d9     37.5 s  1908 tok
+lauf 4 code  d10    62.2 s  3142 tok
+lauf 4 code  d11    26.4 s  1343 tok
+lauf 4 code  d12    39.1 s  1885 tok
+lauf 4 agent A1   True   5 Runden  7 Aufrufe   10.1 s 
+lauf 4 agent A2   True   3 Runden  2 Aufrufe    7.7 s 
+lauf 4 agent A3   True   2 Runden  4 Aufrufe    5.3 s 
+lauf 4 agent A4   True   3 Runden  3 Aufrufe   21.3 s 
+lauf 4 agent A5   True   5 Runden  5 Aufrufe   18.1 s 
+lauf 4 agent A6   True   3 Runden  2 Aufrufe    8.3 s 
+lauf 4 agent A7   True   6 Runden  7 Aufrufe   26.8 s 
+lauf 4 agent A8   True   3 Runden  3 Aufrufe    9.1 s 
+22:45:48 strata-quali-q2 fertig

@@ -1,0 +1,179 @@
+{
+ "name": "strata-qwen4-ultra-gpu01",
+ "lauf": 1,
+ "model": "qwen4-35b-a3b-ultra",
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "min_p": 0.0
+ },
+ "code": [
+  {
+   "id": "d1",
+   "inhalt": "```python\nimport re\n\n# Einheiten h, m, s - in dieser Reihenfolge, jeweils maximal einmal,\n# Leerzeichen (auch vor/nach den Zahlen) sind optional.\n_DAUER_REGEX = re.compile(\n    r\"\"\"^\n        (?:\\s*(\\d+)\\s*h)?   # Stunden\n        (?:\\s*(\\d+)\\s*m)?   # Minuten\n        (?:\\s*(\\d+)\\s*s)?   # Sekunden\n    $\"\"\",\n    re.VERBOSE,\n)\n\n\ndef parse_dauer(s):\n    \"\"\"Wandelt eine Dauer in Sekunden um.\n\n    Erlaubt sind die Einheiten 'h', 'm' und 's' (Reihenfolge: h, m, s),\n    jede Hoechstens einmal; Leerzeichen dazwischen sind optional\n    (z. B. '1h 30m 15s', '1h30m15s', '45s', '2h').\n\n    Rueckgabe: int (Sekunden)\n    Fehler:    ValueError bei ungueltiger Eingabe (auch leer).\n    \"\"\"\n    if not isinstance(s, str):\n        raise ValueError(\"Ungueltige Eingabe: erwartet, ein String zu sein.\")\n\n    text = s.strip()\n    if not text:\n        raise ValueError(\"Ungueltige Eingabe: keine Dauer uebergeben.\")\n\n    match = _DAUER_REGEX.fullmatch(text)\n    if match is None:\n        raise ValueError(f\"Ungueltige Dauer: {s!r}\")\n\n    stunden, minuten, sekunden = match.groups()\n    if stunden is None and minuten is None and sekunden is None:\n        raise ValueError(f\"Ungueltige Dauer: {s!r}\")\n\n    total = 0\n    if stunden is not None:\n        total += int(stunden) * 3600\n    if minuten is not None:\n        total += int(minuten) * 60\n    if sekunden is not None:\n        total += int(sekunden)\n\n    return int(total)\n```",
+   "ende": "stop",
+   "gen_tok": 1795,
+   "sek": 113.6
+  },
+  {
+   "id": "d2",
+   "inhalt": "```python\nfrom collections import OrderedDict\n\n\nclass LRUCache:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.cache = OrderedDict()\n\n    def get(self, key):\n        if key not in self.cache:\n            return -1\n        self.cache.move_to_end(key)\n        return self.cache[key]\n\n    def put(self, key, value):\n        if key in self.cache:\n            self.cache.move_to_end(key)\n        self.cache[key] = value\n        if len(self.cache) > self.capacity:\n            self.cache.popitem(last=False)\n```",
+   "ende": "stop",
+   "gen_tok": 157,
+   "sek": 12.3
+  },
+  {
+   "id": "d3",
+   "inhalt": "```python\nfrom collections import deque\n\n\ndef topo_sort(abh):\n    \"\"\"Liefert eine Topologie-Sortierung: Jeder Knoten steht nach all seinen\n    Abhängigkeiten. Bei einem Zyklus wird ValueError ausgelöst.\"\"\"\n\n    # Alle Knoten: Schlüssel + alle vorkommenden Abhängigkeiten\n    knoten = set(abh)\n    for folgen in abh.values():\n        knoten.update(folgen)\n\n    # Kanten Abhaengigkeit -> haengender Knoten, sowie Eintraege zaehlen\n    nachfolger = {k: [] for k in knoten}\n    grad = {k: 0 for k in knoten}\n    for ziel, folgen in abh.items():\n        for abhaengigkeit in dict.fromkeys(folgen):  # Duplikate ignorieren\n            if abhaengigkeit not in knoten:          # Sicherheitsnetz\n                continue\n            nachfolger[abhaengigkeit].append(ziel)\n            grad[ziel] += 1\n\n    # Startknoten ohne Abhaengigkeiten\n    warteschlange = deque(sorted(k for k in knoten if grad[k] == 0))\n    ergebnis = []\n\n    while warteschlange:\n        current = warteschlange.popleft()\n        ergebnis.append(current)\n        for n in nachfolger[current]:\n            grad[n] -= 1\n            if grad[n] == 0:\n                warteschlange.append(n)\n\n    if len(ergebnis) != len(knoten):\n        raise ValueError(\"Abhängigkeitsgraph enthält einen Zyklus\")\n\n    return ergebnis\n```",
+   "ende": "stop",
+   "gen_tok": 922,
+   "sek": 60.7
+  },
+  {
+   "id": "d4",
+   "inhalt": "```python\nimport heapq\nimport itertools\n\n\ndef kürzester_weg(graph, start, ziel):\n    \"\"\"Kürzester Weg im gerichteten, gewichteten Graphen (Dijkstra).\n\n    graph:  dict {knoten: {nachbar: gewicht}}, Gewichte >= 0\n    Rueckgabe: (distanz, pfad) mit pfad als Liste von start bis ziel,\n               sonst (None, []).\n    \"\"\"\n    if start == ziel:\n        return (0, [start])\n    if start not in graph:\n        return (None, [])\n\n    distanz = {start: 0}\n    vorgaenger = {}\n    besucht = set()\n    konter = itertools.count()\n    offene_knoten = [(0, next(konter), start)]\n\n    while offene_knoten:\n        dist, _, knoten = heapq.heappop(offene_knoten)\n        if knoten in besucht:\n            continue\n        besucht.add(knoten)\n\n        if knoten == ziel:\n            pfad = [ziel]\n            while pfad[0] != start:\n                pfad.insert(0, vorgaenger[pfad[0]])\n            return (dist, pfad)\n\n        for nachbar, gewicht in graph.get(knoten, {}).items():\n            if nachbar in besucht:\n                continue\n            neue_distanz = dist + gewicht\n            if neue_distanz < distanz.get(nachbar, float(\"inf\")):\n                distanz[nachbar] = neue_distanz\n                vorgaenger[nachbar] = knoten\n                heapq.heappush(offene_knoten, (neue_distanz, next(konter), nachbar))\n\n    return (None, [])\n```",
+   "ende": "stop",
+   "gen_tok": 943,
+   "sek": 61.7
+  },
+  {
+   "id": "d5",
+   "inhalt": "```python\ndef csv_zeile(zeile):\n    \"\"\"Zerlegt eine CSV-Zeile (Trennzeichen Komma) in eine Liste von Feldern.\"\"\"\n    felder = []\n    feld = []          # Zeichen des gerade gebauten Feldes\n    in_feld = False    # True, solange wir innerhalb von doppelten Anfuehrungszeichen sind\n    i = 0\n    n = len(zeile)\n\n    while i < n:\n        zeichen = zeile[i]\n\n        if in_feld:\n            if zeichen == '\"':\n                # verdoppeltes Anfuehrungszeichen steht fuer ein einzelnes\n                if i + 1 < n and zeile[i + 1] == '\"':\n                    feld.append('\"')\n                    i += 2\n                else:\n                    # Ende desquoted Feldes\n                    in_feld = False\n                    i += 1\n            else:\n                feld.append(zeichen)\n                i += 1\n        else:\n            if zeichen == ',':\n                felder.append(''.join(feld))\n                feld = []\n                i += 1\n            elif zeichen == '\"':\n                in_feld = True\n                i += 1\n            else:\n                feld.append(zeichen)\n                i += 1\n\n    felder.append(''.join(feld))\n    return felder\n```",
+   "ende": "stop",
+   "gen_tok": 978,
+   "sek": 62.6
+  },
+  {
+   "id": "d6",
+   "inhalt": "```python\ndef spirale(matrix):\n    \"\"\"Liest eine rechteckige Matrix spiralförmig (im Uhrzeigersinn,\n    von außen nach innen, beginnend oben links) und gibt eine Liste zurück.\"\"\"\n    if not matrix or not any(matrix):\n        return []\n\n    oben = 0\n    unten = len(matrix) - 1\n    links = 0\n    rechts = len(matrix[0]) - 1\n    ergebnis = []\n\n    while oben <= unten and links <= rechts:\n        for spalte in range(links, rechts + 1):\n            ergebnis.append(matrix[oben][spalte])\n        oben += 1\n\n        for zeile in range(oben, unten + 1):\n            ergebnis.append(matrix[zeile][rechts])\n        rechts -= 1\n\n        if oben <= unten:\n            for spalte in range(rechts, links - 1, -1):\n                ergebnis.append(matrix[unten][spalte])\n            unten -= 1\n\n        if links <= rechts:\n            for zeile in range(unten, oben - 1, -1):\n                ergebnis.append(matrix[zeile][links])\n            links += 1\n\n    return ergebnis\n```",
+   "ende": "stop",
+   "gen_tok": 328,
+   "sek": 22.1
+  },
+  {
+   "id": "d7",
+   "inhalt": "```python\ndef klammern_ok(s):\n    \"\"\"Prueft, ob die Klammern (), [] und {} in s korrekt geschachtelt sind.\n\n    Alle anderen Zeichen werden ignoriert. True wird zurueckgegeben, wenn\n    jede oeffnende Klammer korrekt geschlossen und richtig verschachtelt ist.\n    \"\"\"\n    paare = {')': '(', ']': '[', '}': '{'}\n    oeffnend = set(paare.values())\n    stapel = []\n\n    for zeichen in s:\n        if zeichen in oeffnend:\n            stapel.append(zeichen)\n        elif zeichen in paare:\n            if not stapel or stapel.pop() != paare[zeichen]:\n                return False\n\n    return not stapel\n```",
+   "ende": "stop",
+   "gen_tok": 241,
+   "sek": 16.5
+  },
+  {
+   "id": "d8",
+   "inhalt": "```python\ndef rle_kodieren(s):\n    \"\"\"Kodiert einen String mit Lauflängenkodierung: 'aaabcc' -> '3a1b2c'.\"\"\"\n    ergebnis = []\n    laenge = len(s)\n    pos = 0\n    while pos < laenge:\n        zeichen = s[pos]\n        lauf_laenge = 1\n        pos += 1\n        while pos < laenge and s[pos] == zeichen:\n            lauf_laenge += 1\n            pos += 1\n        ergebnis.append(str(lauf_laenge))\n        ergebnis.append(zeichen)\n    return ''.join(ergebnis)\n\n\ndef rle_dekodieren(s):\n    \"\"\"Dekodiert einen Lauflängen-String: '3a1b2c' -> 'aaabcc'.\"\"\"\n    ergebnis = []\n    ziffern = []\n    for zeichen in s:\n        if '0' <= zeichen <= '9':\n            ziffern.append(zeichen)\n        else:\n            if ziffern:\n                ergebnis.append(zeichen * int(''.join(ziffern)))\n                ziffern = []\n    return ''.join(ergebnis)\n```",
+   "ende": "stop",
+   "gen_tok": 721,
+   "sek": 45.6
+  },
+  {
+   "id": "d9",
+   "inhalt": "```python\n\"\"\"Zugriff auf verschachtelte Dicts/Listen ueber einen String-Pfad.\"\"\"\n\nimport re\n\n\ndef pfad_holen(obj, pfad):\n    \"\"\"Holt aus verschachtelten Dicts und Listen einen Wert.\n\n    Der Pfad besteht aus Schluesselnamen, die mit '.' getrennt sind,\n    sowie Indexen in eckigen Klammern, z. B. 'a.b[2].c' oder 'liste[0][1]'.\n    Auch 'liste[\"schluessel\"]' wird recognition Understuetzt.\n\n    Liefert None zurueck, wenn ein Teil des Pfeds nicht existiert\n    oder der Pfad syntaktisch ungueltig ist.\n    \"\"\"\n    teile = _pfad_zerlegen(pfad)\n    if teile is None:\n        return None\n\n    aktuell = obj\n    for art, schluessel in teile:\n        if art == \"schluessel\":\n            aktuell, gefunden = _hole_per_schluessel(aktuell, schluessel)\n        else:\n            aktuell, gefunden = _hole_per_index(aktuell, schluessel)\n        if not gefunden:\n            return None\n    return aktuell\n\n\ndef _pfad_zerlegen(pfad):\n    \"\"\"Zerlegt den Pfad in eine Liste von ('schluessel'|'index', Wert)-Paaren.\n\n    Gibt None zurueck, wenn der Pfad nicht interpretationsfaehig ist.\n    \"\"\"\n    if not isinstance(pfad, str):\n        return None\n\n    pfad = pfad.strip()\n    if not pfad:\n        return []\n\n    teile = []\n    pos = 0\n    laenge = len(pfad)\n\n    while pos < laenge:\n        # Schluesselname bis zum naechsten '.', '[' oder ']'\n        start = pos\n        while pos < laenge and pfad[pos] not in \".[]\":\n            pos += 1\n        name = pfad[start:pos].strip()\n        if name:\n            teile.append((\"schluessel\", name))\n\n        # Anschliessende Index-/Schluessel-Angaben in eckigen Klammern\n        hat_klammer = False\n        while pos < laenge and pfad[pos] == \"[\":\n            ende = pfad.find(\"]\", pos)\n            if ende == -1:\n                return None\n            inhalt = pfad[pos + 1:ende].strip()\n            if inhalt[:1] in ('\"', \"'\") and inhalt[-1:] == inhalt[:1] and len(inhalt) >= 2:\n                teile.append((\"schluessel\", inhalt[1:-1]))\n            else:\n                try:\n                    teile.append((\"index\", int(inhalt)))\n                except ValueError:\n                    return None\n            hat_klammer = True\n            pos = ende + 1\n\n        if not name and not hat_klammer:\n            return None\n\n        if pos < laenge:\n            if pfad[pos] != \".\":\n                return None\n            pos += 1\n\n    return teile\n\n\ndef _hole_per_schluessel(container, schluessel):\n    if isinstance(container, dict) and schluessel in container:\n        return container[schluessel], True\n    return None, False\n\n\ndef _hole_per_index(container, index):\n    if isinstance(container, (list, tuple)):\n        if -len(container) <= index < len(container):\n            return container[index], True\n    return None, False\n```",
+   "ende": "stop",
+   "gen_tok": 2973,
+   "sek": 191.5
+  },
+  {
+   "id": "d10",
+   "inhalt": "```python\ndef semver_vergleich(a, b):\n    \"\"\"Vergleicht zwei Versionsstrings im Format MAJOR.MINOR.PATCH[-vorabteil].\n\n    Ein fuehrendes 'v' ist erlaubt. Wird eine Version mit Vorabteil mit einer\n    Version ohne Vorabteil (bei gleicher MAJOR.MINOR.PATCH-Basis) verglichen,\n    ist die Version mit Vorabteil die kleinere. Zwei Vorabteile werden\n    direkt als Zeichenketten verglichen.\n\n    Rueckgabe: -1 wenn a < b, 0 wenn a == b, 1 wenn a > b.\n    \"\"\"\n\n    def zerlege(version):\n        text = str(version).strip()\n        if text[:1] in ('v', 'V'):\n            text = text[1:]\n\n        vorabteil = ''\n        if '-' in text:\n            text, rest = text.split('-', 1)\n            vorabteil = '-' + rest\n\n        kern = []\n        for teil in text.split('.'):\n            ziffern = ''\n            for zeichen in teil:\n                if zeichen.isdigit():\n                    ziffern += zeichen\n                else:\n                    break\n            kern.append(int(ziffern) if ziffern else 0)\n\n        while len(kern) < 3:\n            kern.append(0)\n\n        return kern[:3], vorabteil\n\n    kern_a, vor_a = zerlege(a)\n    kern_b, vor_b = zerlege(b)\n\n    for za, zb in zip(kern_a, kern_b):\n        if za < zb:\n            return -1\n        if za > zb:\n            return 1\n\n    if not vor_a and vor_b:\n        return 1\n    if vor_a and not vor_b:\n        return -1\n    if vor_a < vor_b:\n        return -1\n    if vor_a > vor_b:\n        return 1\n    return 0\n```",
+   "ende": "stop",
+   "gen_tok": 859,
+   "sek": 57.6
+  },
+  {
+   "id": "d11",
+   "inhalt": "```python\ndef umbrechen(text, breite):\n    \"\"\"Bricht text gierig an Wortgrenzen in Zeilen von hoechstens breite Zeichen um.\n\n    Woerter werden durch beliebig viele Leerzeichen getrennt und in der Ausgabe\n    durch genau ein Leerzeichen verbunden. Ein Wort, das laenger als breite ist,\n    steht allein in einer Zeile und wird nicht zerschnitten.\n\n    Gibt die Zeilen als Liste von Strings zurueck.\n    \"\"\"\n    worte = text.split()\n    zeilen = []\n    aktuelle = []\n    laenge = 0\n\n    for wort in worte:\n        wortlaenge = len(wort)\n        if not aktuelle:\n            aktuelle.append(wort)\n            laenge = wortlaenge\n        elif laenge + 1 + wortlaenge <= breite:\n            aktuelle.append(wort)\n            laenge += 1 + wortlaenge\n        else:\n            zeilen.append(\" \".join(aktuelle))\n            aktuelle = [wort]\n            laenge = wortlaenge\n\n    if aktuelle:\n        zeilen.append(\" \".join(aktuelle))\n\n    return zeilen\n```",
+   "ende": "stop",
+   "gen_tok": 636,
+   "sek": 41.0
+  },
+  {
+   "id": "d12",
+   "inhalt": "```python\nfrom datetime import timedelta\n\n\ndef arbeitstage(start, ende):\n    \"\"\"\n    Zaehlt die Anzahl der Arbeitstage (Montag bis Freitag) zwischen zwei\n    datetime.date-Werten, wobei start und ende beide eingeschlossen sind.\n\n    Feiertage werden nicht beruecksichtigt.\n    Liegt ende vor start, wird 0 zurueckgegeben.\n    \"\"\"\n    if ende < start:\n        return 0\n\n    def werkstage_bis(d):\n        # Anzahl der Werktage von einem festen Referenz-Montag (Anfang von\n        # Woche 0) bis und mit Tag d. Da Wochen immer am Montag beginnen,\n        # laesst sich dieser Wert durch reine Arithmetik bestimmen.\n        woche = (d.toordinal() - d.weekday()) // 7  # Wochenindex, Woche startet Montag\n        return woche * 5 + min(d.weekday() + 1, 5)\n\n    return werkstage_bis(ende) - werkstage_bis(start - timedelta(days=1))\n```",
+   "ende": "stop",
+   "gen_tok": 2678,
+   "sek": 156.7
+  }
+ ],
+ "agent": [
+  {
+   "id": "A1",
+   "ok": false,
+   "runden": 4,
+   "aufrufe": 6,
+   "gen_tok": 394,
+   "sek": 37.0,
+   "antwort": "Dienst `api` in `dienste/api.yaml` lauschte auf Port 8080 (die anderen Dienste nutzen 6379 und 8443; die 8080 im README ist nur ein Beispieltext).\n- **Geändert:** `port: 8080` → `port: 9090`, alle anderen Einstellungen (`name`, `worker`, `log`) blieben unverändert.\n\n**Dateiname:** `dienste/api.yaml`",
+   "fehler": null
+  },
+  {
+   "id": "A2",
+   "ok": true,
+   "runden": 3,
+   "aufrufe": 2,
+   "gen_tok": 270,
+   "sek": 21.3,
+   "antwort": "unden-ID 4711) hat folgende bezahlte Bestellungen:\n\n- Bestellung 1: 129,90 €\n- Bestellung 3: 310,50 €\n- Bestellung 5: 72,35 €\n\n(Nicht berücksichtigt: eine stornierte Bestellung über 45,00 € und eine offene Bestellung über 19,99 €.)\n\nSumme: 129,90 + 310,50 + 72,35 = **512,75 €**\n\nANTWORT: 512.75 Euro",
+   "fehler": null
+  },
+  {
+   "id": "A3",
+   "ok": true,
+   "runden": 2,
+   "aufrufe": 4,
+   "gen_tok": 203,
+   "sek": 15.0,
+   "antwort": "Von den vier Städten ist **München** gerade am wärmsten, mit **9,0 °C**.\n\nHier der Überblick:\n- 🏆 München: 9,0 °C\n- Bremen: 8,1 °C\n- Leipzig: 7,2 °C\n- Hamburg: 6,5 °C",
+   "fehler": null
+  },
+  {
+   "id": "A4",
+   "ok": true,
+   "runden": 3,
+   "aufrufe": 3,
+   "gen_tok": 1500,
+   "sek": 89.6,
+   "antwort": " Termin erfolgreich gebucht:\n\n- **Datum:** 2026-12-08\n- **Zeit:** 15:00–16:00 Uhr\n- **Teilnehmer:** Anna und Bernd\n\nDies ist der früheste mögliche 60-Minuten-Slot: Vor 15:00 gibt es zwar gemeinsame Fenster (z. B. 11:15–12:00), diese sind jedoch zu kurz. Ab 15:00 sind beide bis mindestens 17:00 frei.",
+   "fehler": null
+  },
+  {
+   "id": "A5",
+   "ok": true,
+   "runden": 6,
+   "aufrufe": 6,
+   "gen_tok": 678,
+   "sek": 60.0,
+   "antwort": "10`) direkt als Faktor verwendet, was zu einem negativen Faktor (`1 - 10 = -9`) führte. Jetzt wird korrekt in einen Bruchteil umgerechnet (`10 % → 0.1`).\n\nDie Rundung auf Cent (`round(..., 2)`) war bereits korrekt implementiert und musste nicht geändert werden. Die Tests wurden unverändert gelassen.",
+   "fehler": null
+  },
+  {
+   "id": "A6",
+   "ok": true,
+   "runden": 3,
+   "aufrufe": 2,
+   "gen_tok": 238,
+   "sek": 18.8,
+   "antwort": "Der aktuellen Wechselkurs beträgt 1 USD = 0,9235 EUR.\n\nRechnung: 250 USD × 0,9235 EUR/USD = 230,875 EUR → aufgerundet auf 230,88 EUR.\n\nANTWORT: 230,88 €",
+   "fehler": null
+  },
+  {
+   "id": "A7",
+   "ok": true,
+   "runden": 3,
+   "aufrufe": 2,
+   "gen_tok": 469,
+   "sek": 38.6,
+   "antwort": " Gesamtpreis: **25,47 €**.\n\nZur Auswahl: Das günstigste 2-m-Kabel (K2, 7,49 €) war nicht lieferbar und das Winkel-Kabel (6,99 €) nur 2-mal auf Lager. Das 3-m-Kabel war das günstigste mit ausreichender Stückzahl. Das USB-A-Kabel 2 m (3,99 €) habe ich ignoriert, da du ausdrücklich USB-C benötigt hast.",
+   "fehler": null
+  },
+  {
+   "id": "A8",
+   "ok": true,
+   "runden": 3,
+   "aufrufe": 3,
+   "gen_tok": 334,
+   "sek": 28.6,
+   "antwort": " 101**: „Drucker im 2. OG druckt nicht“ → geschlossen mit Kommentar „erledigt“\n- **Ticket 103**: „Neuer Drucker für den Empfang“ → geschlossen mit Kommentar „erledigt“\n\nDie übrigen offenen Tickets (102 „VPN bricht ab“, 104 „Treiber für Laptop 7 fehlt“, 105 „Monitor flackert“) wurden nicht verändert.",
+   "fehler": null
+  }
+ ]
+}

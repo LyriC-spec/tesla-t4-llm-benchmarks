@@ -1,0 +1,25 @@
+{
+ "name": "strata-orca-iq3xxs-gpu0",
+ "prefill": [
+  {
+   "prompt_tok": 4845,
+   "ttft_s": 10.2,
+   "prefill_tps": 475.2
+  },
+  {
+   "prompt_tok": 19604,
+   "ttft_s": 27.81,
+   "prefill_tps": 705.0
+  },
+  {
+   "prompt_tok": 4907,
+   "ttft_s": 9.3,
+   "prefill_tps": 527.7
+  },
+  {
+   "prompt_tok": 19594,
+   "ttft_s": 27.58,
+   "prefill_tps": 710.3
+  }
+ ]
+}

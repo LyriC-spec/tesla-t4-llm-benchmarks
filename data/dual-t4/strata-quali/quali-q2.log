@@ -1,0 +1,37 @@
+20:07:57 strata-quali-q2 start
+20:08:48 strata-quali-q2 bereit; VRAM: 14715 MiB 14623 MiB 
+m1      4.7 s    209 tok  ANTWORT: 222
+m2     10.8 s    619 tok  ANTWORT: 381
+m3      7.6 s    414 tok  ANTWORT: 15:40
+m4      3.7 s    192 tok  ANTWORT: 31
+m5      5.1 s    298 tok  ANTWORT: 120
+m6      3.1 s    157 tok  ANTWORT: 394
+m7      3.9 s    183 tok  ANTWORT: 1/9
+m8      3.5 s    163 tok  ANTWORT: 5624.32
+m9      4.8 s    259 tok  ANTWORT: 325
+m10     2.9 s    149 tok  ANTWORT: 360
+l1      3.9 s    169 tok  ANTWORT: Anna
+l2      2.4 s     71 tok  ANTWORT: Ja
+l3     15.2 s    801 tok  ANTWORT: 8
+l4      5.3 s    275 tok  ANTWORT: Samstag
+w1      2.5 s    101 tok  ANTWORT: Eisen
+w2      2.7 s    116 tok  ANTWORT: 1989
+w3      2.5 s     94 tok  ANTWORT: Canberra
+w4      2.6 s    108 tok  ANTWORT: 128
+w5      2.8 s    120 tok  ANTWORT: 443
+w6      3.0 s    126 tok  ANTWORT: Goethe
+c1      4.5 s    182 tok  ```
+c2      5.6 s    262 tok  ```
+c3      7.3 s    349 tok  ```
+c4      5.7 s    308 tok  ```
+c5     10.7 s    525 tok  ```
+c6      4.8 s    255 tok  ```
+c7      5.6 s    288 tok  ```
+c8     10.3 s    484 tok  ```
+k1     15.2 s    108 tok  ANTWORT: 10.222.132.206
+k2     40.2 s   2100 tok  ANTWORT: srv-189
+k3     41.9 s   1961 tok  ANTWORT: 46
+k4     40.9 s   2094 tok  ANTWORT: 48120
+f1      3.9 s    170 tok  {"stadt":"München","einwohner":1500000,"bundesland":"Bayern"}
+f2      4.6 s    179 tok  Himmel ist blau
+20:13:45 strata-quali-q2 fertig

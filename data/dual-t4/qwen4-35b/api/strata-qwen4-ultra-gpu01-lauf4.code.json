@@ -1,0 +1,62 @@
+[
+ {
+  "id": "d1",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "id": "d2",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "id": "d3",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "id": "d4",
+  "ok": false,
+  "info": "UnboundLocalError: cannot access local variable '_zaehler' where it is not associated with a value"
+ },
+ {
+  "id": "d5",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "id": "d6",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "id": "d7",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "id": "d8",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "id": "d9",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "id": "d10",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "id": "d11",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "id": "d12",
+  "ok": true,
+  "info": ""
+ }
+]

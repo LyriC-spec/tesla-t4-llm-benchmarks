@@ -1,0 +1,307 @@
+{
+ "name": "strata-quali-orca",
+ "gesamt": 33,
+ "von": 34,
+ "je_art": {
+  "rechnen": [
+   10,
+   10
+  ],
+  "logik": [
+   4,
+   4
+  ],
+  "wissen": [
+   6,
+   6
+  ],
+  "code": [
+   8,
+   8
+  ],
+  "kontext": [
+   3,
+   4
+  ],
+  "format": [
+   2,
+   2
+  ]
+ },
+ "gen_tok": 19454,
+ "sek": 508.9,
+ "zeilen": [
+  {
+   "id": "m1",
+   "ok": true,
+   "info": "222",
+   "gen_tok": 380,
+   "sek": 10.2,
+   "ende": "stop"
+  },
+  {
+   "id": "m2",
+   "ok": true,
+   "info": "381",
+   "gen_tok": 1347,
+   "sek": 30.3,
+   "ende": "stop"
+  },
+  {
+   "id": "m3",
+   "ok": true,
+   "info": "15:40",
+   "gen_tok": 828,
+   "sek": 20.5,
+   "ende": "stop"
+  },
+  {
+   "id": "m4",
+   "ok": true,
+   "info": "31",
+   "gen_tok": 271,
+   "sek": 6.8,
+   "ende": "stop"
+  },
+  {
+   "id": "m5",
+   "ok": true,
+   "info": "120",
+   "gen_tok": 471,
+   "sek": 11.3,
+   "ende": "stop"
+  },
+  {
+   "id": "m6",
+   "ok": true,
+   "info": "394",
+   "gen_tok": 260,
+   "sek": 6.5,
+   "ende": "stop"
+  },
+  {
+   "id": "m7",
+   "ok": true,
+   "info": "1/9",
+   "gen_tok": 258,
+   "sek": 7.2,
+   "ende": "stop"
+  },
+  {
+   "id": "m8",
+   "ok": true,
+   "info": "5624,32",
+   "gen_tok": 240,
+   "sek": 6.2,
+   "ende": "stop"
+  },
+  {
+   "id": "m9",
+   "ok": true,
+   "info": "325",
+   "gen_tok": 341,
+   "sek": 8.4,
+   "ende": "stop"
+  },
+  {
+   "id": "m10",
+   "ok": true,
+   "info": "360",
+   "gen_tok": 250,
+   "sek": 6.5,
+   "ende": "stop"
+  },
+  {
+   "id": "l1",
+   "ok": true,
+   "info": "Anna",
+   "gen_tok": 244,
+   "sek": 6.6,
+   "ende": "stop"
+  },
+  {
+   "id": "l2",
+   "ok": true,
+   "info": "Ja",
+   "gen_tok": 166,
+   "sek": 4.9,
+   "ende": "stop"
+  },
+  {
+   "id": "l3",
+   "ok": true,
+   "info": "8",
+   "gen_tok": 368,
+   "sek": 9.8,
+   "ende": "stop"
+  },
+  {
+   "id": "l4",
+   "ok": true,
+   "info": "Samstag",
+   "gen_tok": 475,
+   "sek": 11.3,
+   "ende": "stop"
+  },
+  {
+   "id": "w1",
+   "ok": true,
+   "info": "Eisen",
+   "gen_tok": 97,
+   "sek": 3.2,
+   "ende": "stop"
+  },
+  {
+   "id": "w2",
+   "ok": true,
+   "info": "1989",
+   "gen_tok": 100,
+   "sek": 3.1,
+   "ende": "stop"
+  },
+  {
+   "id": "w3",
+   "ok": true,
+   "info": "Canberra",
+   "gen_tok": 143,
+   "sek": 4.3,
+   "ende": "stop"
+  },
+  {
+   "id": "w4",
+   "ok": true,
+   "info": "128 Bit",
+   "gen_tok": 145,
+   "sek": 4.0,
+   "ende": "stop"
+  },
+  {
+   "id": "w5",
+   "ok": true,
+   "info": "443",
+   "gen_tok": 160,
+   "sek": 4.3,
+   "ende": "stop"
+  },
+  {
+   "id": "w6",
+   "ok": true,
+   "info": "Goethe",
+   "gen_tok": 118,
+   "sek": 3.7,
+   "ende": "stop"
+  },
+  {
+   "id": "c1",
+   "ok": true,
+   "info": "",
+   "gen_tok": 209,
+   "sek": 6.2,
+   "ende": "stop"
+  },
+  {
+   "id": "c2",
+   "ok": true,
+   "info": "",
+   "gen_tok": 680,
+   "sek": 17.1,
+   "ende": "stop"
+  },
+  {
+   "id": "c3",
+   "ok": true,
+   "info": "",
+   "gen_tok": 456,
+   "sek": 11.5,
+   "ende": "stop"
+  },
+  {
+   "id": "c4",
+   "ok": true,
+   "info": "",
+   "gen_tok": 475,
+   "sek": 11.9,
+   "ende": "stop"
+  },
+  {
+   "id": "c5",
+   "ok": true,
+   "info": "",
+   "gen_tok": 857,
+   "sek": 22.7,
+   "ende": "stop"
+  },
+  {
+   "id": "c6",
+   "ok": true,
+   "info": "",
+   "gen_tok": 455,
+   "sek": 12.0,
+   "ende": "stop"
+  },
+  {
+   "id": "c7",
+   "ok": true,
+   "info": "",
+   "gen_tok": 413,
+   "sek": 11.1,
+   "ende": "stop"
+  },
+  {
+   "id": "c8",
+   "ok": true,
+   "info": "",
+   "gen_tok": 2210,
+   "sek": 54.4,
+   "ende": "stop"
+  },
+  {
+   "id": "k1",
+   "ok": true,
+   "info": "10.222.132.206",
+   "gen_tok": 294,
+   "sek": 21.8,
+   "ende": "stop"
+  },
+  {
+   "id": "k2",
+   "ok": true,
+   "info": "srv-189",
+   "gen_tok": 2076,
+   "sek": 50.2,
+   "ende": "stop"
+  },
+  {
+   "id": "k3",
+   "ok": true,
+   "info": "46",
+   "gen_tok": 2085,
+   "sek": 53.3,
+   "ende": "stop"
+  },
+  {
+   "id": "k4",
+   "ok": false,
+   "info": "31128",
+   "gen_tok": 2094,
+   "sek": 53.1,
+   "ende": "stop"
+  },
+  {
+   "id": "f1",
+   "ok": true,
+   "info": "{\n  \"stadt\": \"München\",\n  \"einwohner\": 1500000,\n  \"bundesland\": \"Bayern\"\n}",
+   "gen_tok": 253,
+   "sek": 7.6,
+   "ende": "stop"
+  },
+  {
+   "id": "f2",
+   "ok": true,
+   "info": "Er ist blau",
+   "gen_tok": 235,
+   "sek": 6.9,
+   "ende": "stop"
+  }
+ ]
+}
