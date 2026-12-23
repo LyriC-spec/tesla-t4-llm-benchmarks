@@ -54,6 +54,13 @@ NVLink) we measured eleven models on one card against two:
 Mixed sources (`llama-bench` and server runs); each page says which number is
 which. Raw data and scripts: [data/dual-t4/](data/dual-t4/).
 
+## Host RAM for Strata on one T4
+
+With a [64 GiB container limit](docs/strata-host-ram.md), time to first token
+after 16K input tokens stayed near 26 seconds for Orca IQ3_XXS. For Unsloth
+Q4 it rose from 36 to 109 seconds and for Orca Q5 from 33 to 172 seconds.
+We measured both settings on the same 128 GB host in October 2026.
+
 ## What changed in the December 2026 update
 
 The first version (August 2026, llama.cpp `b10200`) is still below, unchanged.

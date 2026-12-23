@@ -14,6 +14,8 @@ run it on T4 at all, at 35–44 tok/s. For Qwen4-35B-A3B it is the wrong tool
 (see [dual-t4-qwen4.md](dual-t4-qwen4.md)). Hy4-Flash with 12B active
 parameters is too much for this CPU.
 
+The [October host RAM comparison](strata-host-ram.md) covers IQ3, Q4 and Q5 on one T4 with and without a 64 GiB container limit.
+
 ## Overview
 
 | Model | Package | 1 card (tok/s) | 2 cards (tok/s) | Quality (of 34) |

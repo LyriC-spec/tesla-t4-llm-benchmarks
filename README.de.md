@@ -55,6 +55,14 @@ langen Prompt testen und `--fit off` setzen, sobald ein Eintrag eingemessen ist.
   aber mehrere Karten nur im Layer-Split. Hy4-Flash ist auf dieser CPU mit 7 Token/s
   zu langsam. [docs/strata-on-t4.md](docs/strata-on-t4.md)
 
+## Wie viel Arbeitsspeicher braucht Strata mit einer T4?
+
+Im [RAM-Vergleich vom Oktober](docs/strata-host-ram.md) haben wir den
+Container auf 64 GiB begrenzt. Im Rechner blieben 128 GB eingebaut. Bei
+16.058 Eingabetoken kam das erste Token mit Orca IQ3 in beiden Fällen nach
+rund 26 Sekunden. Mit Unsloth Q4 stieg die Wartezeit von 36 auf 109 Sekunden,
+mit Orca Q5 von 33 auf 172 Sekunden.
+
 ## Weiterhin gültig vom August 2026
 
 * MoE-Modelle schlagen dichte deutlich, weil nur wenige Parameter pro Token

@@ -12,7 +12,10 @@ same model to 20 tok/s on one card and is the wrong tool here.
 
 * **llama.cpp**: `ghcr.io/ggml-org/llama.cpp:full-cuda` (build of 2026-12-05),
   `llama-server -ngl 99 -fa on -c 32768`, either `-sm layer` or `-sm tensor`.
-  Both cards hold ~14 GB each. Nothing in system RAM.
+  We observed about 14 GB of VRAM in use per card. The command did not
+  explicitly move experts to the CPU. The model also includes a per-layer
+  embedding (PLE) table that [llama.cpp can read on demand](https://github.com/ggml-org/llama.cpp/blob/a105b192467c08611c1a00aec4f322bb947275ee/src/models/qwen4exp.cpp#L217-L218).
+  We did not record how much of that table was resident in host RAM.
 * **Strata Ultra**: `strata-engine/Qwen4-35B-A3B-Strata` (28.1 GB, 97.6 % top-1
   agreement with the original according to its model card), Strata 0.2.28, engine
   `strata-q4-lite` 0.1.75.1, 32K context. Needs `STRATA_Q4_NO_CHUNK=1`, otherwise
