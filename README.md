@@ -15,6 +15,10 @@ roughly to any 16 GB card.
 
 ## Two T4 in one machine (December 2026)
 
+[Layer vs tensor parallelism with FP16 KV at 128K, 256K and 512K](benchmarks/muse-glimmer-1m/fp16.md).
+Tensor split generated tokens 18–30% faster. Layer split read new documents faster
+and finished the first reply 42 seconds to 4 minutes 21 seconds sooner.
+
 [3 vs 15 draft tokens at 256K and 512K](benchmarks/muse-glimmer-1m/dflash15.md). With 15 proposals,
 the T4 pair decoded 49% and 20% faster, while the B70 decoded 23% and 43% slower.
 

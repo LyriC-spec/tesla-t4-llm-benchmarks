@@ -6,6 +6,11 @@ allen Tabellen ist englisch: [README.md](README.md).
 
 ## Das Wichtigste vom Dezember 2026
 
+[Layer und Tensor mit FP16 im KV-Cache bei 128K, 256K und 512K](benchmarks/muse-glimmer-1m/fp16.md).
+Mit Tensor erzeugten die T4 pro Sekunde 18 bis 30 % mehr Token. Layer las
+neue Dokumente schneller ein. Bei 512K war die erste Antwort mit Layer
+4 Minuten und 21 Sekunden früher fertig.
+
 [DFlash-2 mit 3 oder 15 Vorschlagstoken bei 256K und 512K](benchmarks/muse-glimmer-1m/dflash15.md).
 Mit 15 Vorschlägen schrieben die beiden T4 rund 49 % und 20 % schneller,
 die B70 dagegen 23 % und 43 % langsamer.

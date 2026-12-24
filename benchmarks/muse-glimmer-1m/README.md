@@ -53,7 +53,9 @@ On these short inputs a limit of 15 proposals gave the highest median decode rat
 
 ### Layer versus tensor split on the T4s
 
-With an F16 KV cache and no drafter the median rates were 17.14 tok/s for layer split and 20.13 tok/s for tensor split. Layer split with DFlash-2 at three proposals reached 23.96 tok/s. All nine short controls scored 14/14. Tensor split with DFlash-2 and F16 hit an assertion in `ggml-backend-meta.cpp` during the startup probe. We have no throughput result for that combination. The long tests used layer split on the T4s.
+[Long-context comparison with FP16 KV at 128K, 256K and 512K](fp16.md) · [24 additional requests (CSV)](fp16.csv). With speculative decoding off, tensor split decoded faster at all three lengths and layer split finished the first response sooner.
+
+In the short controls with an F16 KV cache and no drafter, the median rates were 17.14 tok/s for layer split and 20.13 tok/s for tensor split. Layer split with DFlash-2 at three proposals reached 23.96 tok/s. All nine short controls scored 14/14. Tensor split with DFlash-2 and F16 hit an assertion in `ggml-backend-meta.cpp` during the startup probe. We have no throughput result for that combination. The long Q8 tests in this report used layer split on the T4s.
 
 ## Systems and limits
 
