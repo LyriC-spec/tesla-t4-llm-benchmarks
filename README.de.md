@@ -6,6 +6,10 @@ allen Tabellen ist englisch: [README.md](README.md).
 
 ## Das Wichtigste vom Dezember 2026
 
+[DFlash-2 mit 3 oder 15 Vorschlagstoken bei 256K und 512K](benchmarks/muse-glimmer-1m/dflash15.md).
+Mit 15 Vorschlägen schrieben die beiden T4 rund 49 % und 20 % schneller,
+die B70 dagegen 23 % und 43 % langsamer.
+
 **[Muse Glimmer 1.5 mit DFlash-2 und einer Million Eingabetoken](benchmarks/muse-glimmer-1m/README.md)** (24.12.2026).
 Die beiden T4 erreichten mit Q8-KV-Cache beim Schreiben im Mittel 9,64 Token/s,
 eine Arc Pro B70 kam auf 22,86 Token/s. Beide Systeme beantworteten in zwei

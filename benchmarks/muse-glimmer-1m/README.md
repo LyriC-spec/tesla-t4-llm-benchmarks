@@ -2,7 +2,9 @@
 
 **Two 16 GB T4s processed more than a million input tokens in a single request.** Both documents fit a 1,048,576-token window with a Q8 KV cache. The pair took just under two hours per document, retrieved all 14 answers twice and answered both follow-ups correctly. Follow-ups took 30 and 44 seconds with the document cached. One external Arc Pro B70 completed the same initial requests in about 47½ minutes each. Mean decode throughput at this length was **9.64 tok/s for the T4 pair and 22.86 tok/s for the B70**.
 
-[All 65 measured requests (CSV)](results.csv) · [Reproduce the test](replay.py) · [Earlier B70 test on a different document](https://github.com/LyriC-spec/intel-arc-pro-b70-llm/tree/main/benchmarks/muse-glimmer-1m)
+[All 81 measured requests (CSV)](results.csv) · [Reproduce the test](replay.py) · [Earlier B70 test on a different document](https://github.com/LyriC-spec/intel-arc-pro-b70-llm/tree/main/benchmarks/muse-glimmer-1m)
+
+[**3 vs 15 proposals at 256K and 512K**](dflash15.md) covers 16 additional requests and matches them to the three-proposal runs below.
 
 ## Reading a long document
 
@@ -47,7 +49,7 @@ Three short inputs per setting (4,220–4,241 prompt tokens, 131,072 context). V
 | 6 | 21.26 | 112.52 | 33.18 | 8.03 | 68.3% | 68.8% |
 | 15 | 50.59 | 141.02 | 17.90 | 7.18 | 41.7% | 39.8% |
 
-On these short inputs a limit of 15 proposals gave the highest median decode rate on both systems. We did not tune it on long inputs. Six proposals slowed the T4s relative to three even though they sped up the B70. The acceptance rate alone does not predict the fastest setting.
+On these short inputs a limit of 15 proposals gave the highest median decode rate on both systems. In the [256K and 512K follow-up with 15 proposals](dflash15.md), the T4 pair gained decode speed and the B70 lost speed compared with three proposals. Six proposals slowed the T4s relative to three even though they sped up the B70. The acceptance rate alone does not predict the fastest setting.
 
 ### Layer versus tensor split on the T4s
 

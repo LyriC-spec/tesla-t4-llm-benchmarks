@@ -15,6 +15,9 @@ roughly to any 16 GB card.
 
 ## Two T4 in one machine (December 2026)
 
+[3 vs 15 draft tokens at 256K and 512K](benchmarks/muse-glimmer-1m/dflash15.md). With 15 proposals,
+the T4 pair decoded 49% and 20% faster, while the B70 decoded 23% and 43% slower.
+
 **[Muse Glimmer 1.5 with DFlash-2 at one million input tokens](benchmarks/muse-glimmer-1m/README.md)** (24 December 2026).
 Two 16 GB T4s decoded at 9.64 tok/s and one Arc Pro B70 at 22.86 tok/s
 with a Q8 KV cache. Both scored 14/14 twice on the synthetic lookup task.
