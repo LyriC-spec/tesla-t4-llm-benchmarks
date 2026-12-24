@@ -6,6 +6,12 @@ allen Tabellen ist englisch: [README.md](README.md).
 
 ## Das Wichtigste vom Dezember 2026
 
+**[Muse Glimmer 1.5 mit DFlash-2 und einer Million Eingabetoken](benchmarks/muse-glimmer-1m/README.md)** (24.12.2026).
+Die beiden T4 erreichten mit Q8-KV-Cache beim Schreiben im Mittel 9,64 Token/s,
+eine Arc Pro B70 kam auf 22,86 Token/s. Beide Systeme beantworteten in zwei
+Durchläufen jeweils alle 14 Fragen zum künstlichen Betriebsjournal richtig.
+Die erste Antwort dauerte auf den T4 rund 119 Minuten, auf der B70 rund 48 Minuten.
+
 **ECC aus bringt ein Gigabyte.** Mit ECC meldet die T4 15.360 MiB, ohne ECC
 16.384 MiB, davon kann llama.cpp 15.929 MiB nutzen. Dazu kommen 4–6 % mehr Tempo.
 Abschalten mit `sudo nvidia-smi -e 0` und Neustart, danach mit `nvidia-smi -q -d ECC`

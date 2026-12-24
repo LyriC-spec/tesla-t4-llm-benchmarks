@@ -15,6 +15,11 @@ roughly to any 16 GB card.
 
 ## Two T4 in one machine (December 2026)
 
+**[Muse Glimmer 1.5 with DFlash-2 at one million input tokens](benchmarks/muse-glimmer-1m/README.md)** (24 December 2026).
+Two 16 GB T4s decoded at 9.64 tok/s and one Arc Pro B70 at 22.86 tok/s
+with a Q8 KV cache. Both scored 14/14 twice on the synthetic lookup task.
+The first request took about 119 minutes on the pair and 48 minutes on the B70.
+
 On a second machine with **two T4** (Xeon D-1541, 128 GB RAM, PCIe 3.0 x8 each, no
 NVLink) we measured eleven models on one card against two:
 
