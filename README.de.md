@@ -6,6 +6,9 @@ allen Tabellen ist englisch: [README.md](README.md).
 
 ## Das Wichtigste vom Dezember 2026
 
+[NCCL im Vergleich zum internen AllReduce](benchmarks/muse-glimmer-1m/nccl.md) brachte beim Schreiben je nach Kontext +2,7 %, −0,7 % und −5,8 %.
+Mit einem [experimentellen Patch für DFlash-2](benchmarks/muse-glimmer-1m/dflash-mirror.md) erreichten die beiden T4 im Tensor-Modus mit 15 Vorschlagstoken **51,95 Token/s bei 128K, 37,04 bei 256K und 27,98 bei 512K**. Bei einem der beiden 512K-Texte übersah Muse einen Code.
+
 [Layer und Tensor mit FP16 im KV-Cache bei 128K, 256K und 512K](benchmarks/muse-glimmer-1m/fp16.md).
 Mit Tensor erzeugten die T4 pro Sekunde 18 bis 30 % mehr Token. Layer las
 neue Dokumente schneller ein. Bei 512K war die erste Antwort mit Layer

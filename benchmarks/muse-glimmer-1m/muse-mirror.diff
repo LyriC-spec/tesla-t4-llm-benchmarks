@@ -1,0 +1,11 @@
+--- a/src/llama-model.cpp
++++ b/src/llama-model.cpp
+@@ -734,7 +734,7 @@
+ 
+         // output
+         if (std::regex_match(tensor_name, pattern_output_weight)) {
+-            if (is_dsv4) {
++            if (is_dsv4 || ud->model->arch == LLM_ARCH_MUSE_GLIMMER) {
+                 return get_tensor_config_impl(GGML_BACKEND_SPLIT_AXIS_MIRRORED);
+             }
+             return get_tensor_config_impl(GGML_BACKEND_SPLIT_AXIS_1);

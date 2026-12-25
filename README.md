@@ -15,6 +15,9 @@ roughly to any 16 GB card.
 
 ## Two T4 in one machine (December 2026)
 
+[NCCL vs internal AllReduce](benchmarks/muse-glimmer-1m/nccl.md) changed decode throughput by +2.7%, −0.7% and −5.8% at 128K, 256K and 512K.
+An [experimental DFlash-2 patch](benchmarks/muse-glimmer-1m/dflash-mirror.md) enabled tensor split with 15 proposals at **51.95, 37.04 and 27.98 tok/s**. One 512K answer missed a code.
+
 [Layer vs tensor parallelism with FP16 KV at 128K, 256K and 512K](benchmarks/muse-glimmer-1m/fp16.md).
 Tensor split generated tokens 18–30% faster. Layer split read new documents faster
 and finished the first reply 42 seconds to 4 minutes 21 seconds sooner.
