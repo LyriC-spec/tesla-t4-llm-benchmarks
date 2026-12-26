@@ -20,6 +20,8 @@ An [experimental DFlash-2 patch](benchmarks/muse-glimmer-1m/dflash-mirror.md) en
 
 [Follow-up with 176 requests](benchmarks/muse-glimmer-1m/tensor-dflash.md) — At 512K, splitting DFlash-2 across both T4s reached **28.04 tok/s** versus **13.15 tok/s** with the draft on CUDA0 alone. Muse used tensor split in both cases. The new comparison includes a narrower patch and matched controls.
 
+[Qwen3.8-27B with MTP versus DFlash-2 on two T4s](benchmarks/qwen38-mtp-dflash/README.md) reached **28.41 tok/s with MTP** and **25.05 with DFlash Q8** at three proposals on 120K-token lookups. A single MTP proposal led the prose test. Short replies to new long documents arrived sooner with speculation off.
+
 [Qwen4 UD-Q4_K_XL with IncoAI DFlash-2](benchmarks/muse-glimmer-1m/qwen4-tp.md) reached **63.60 tok/s** with three proposals versus **46.51 tok/s** with the normal tensor split and speculation off. For 120K inputs and 150-token answers, the complete response arrived four seconds earlier with speculation off.
 
 [Layer vs tensor parallelism with FP16 KV at 128K, 256K and 512K](benchmarks/muse-glimmer-1m/fp16.md).

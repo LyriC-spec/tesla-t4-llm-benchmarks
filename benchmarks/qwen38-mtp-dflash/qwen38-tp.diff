@@ -1,0 +1,13 @@
+--- a/src/llama-model.cpp
++++ b/src/llama-model.cpp
+@@ -734,7 +734,9 @@
+ 
+         // output
+         if (std::regex_match(tensor_name, pattern_output_weight)) {
+-            if (is_dsv4) {
++            const char * control = std::getenv("QWEN38_TP_MIRROR");
++            if (is_dsv4 || (ud->model->arch == LLM_ARCH_QWEN35 &&
++                    control && std::string(control) == "1")) {
+                 return get_tensor_config_impl(GGML_BACKEND_SPLIT_AXIS_MIRRORED);
+             }
+             return get_tensor_config_impl(GGML_BACKEND_SPLIT_AXIS_1);
