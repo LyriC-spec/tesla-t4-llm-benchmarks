@@ -11,6 +11,8 @@ Mit einem [experimentellen Patch für DFlash-2](benchmarks/muse-glimmer-1m/dflas
 
 Im [direkten Vergleich mit 176 Anfragen](benchmarks/muse-glimmer-1m/tensor-dflash.md) erreichte Muse bei 512K mit DFlash auf beiden T4 **28,04 Token/s**. Mit DFlash nur auf der ersten Karte waren es **13,15 Token/s**. Muse selbst lief in beiden Fällen auf beiden Karten.
 
+[Qwen4-35B-A3B mit MTP und IncoAI DFlash-2](benchmarks/qwen4-mtp-dflash/README.md) (26.12.2026). Bei der Ausgabe einer Liste mit sieben MTP-Vorschlägen erreichte die B70 über USB4 v2 bei 4k **171,08 Token/s**, die beiden T4 zusammen **95,09**. Bei 120k lagen die T4 mit **82,56 Token/s** vor der B70 mit **65,70**. Die B70 las das Dokument schneller ein und lieferte die Antwort 37 Sekunden früher.
+
 [Qwen3.8-27B mit MTP und DFlash-2 auf zwei T4](benchmarks/qwen38-mtp-dflash/README.md) erreichte bei rund 120.000 Eingabetoken mit drei Vorschlägen **28,41 Token/s mit MTP** und **25,05 mit DFlash Q8**. Bei freiem Text war ein MTP-Vorschlag am schnellsten. Für kurze Antworten nach langen Eingaben lohnte sich hier keine der beiden Methoden.
 
 [Eine B70 über USB4 v2 im direkten Vergleich mit den beiden T4](https://github.com/LyriC-spec/intel-arc-pro-b70-llm/tree/c0cb0790968cb37722c2fe1ed32559cacc74c6a1/benchmarks/qwen38-mtp-dflash/). Mit sieben MTP-Vorschlägen erreichte die B70 bei der Suche im 120k-Dokument 45,67 Token/s, die T4 zusammen 32,78. Ohne Vorschläge dauerte die ganze Anfrage auf der B70 210 Sekunden und auf den T4 457 Sekunden.

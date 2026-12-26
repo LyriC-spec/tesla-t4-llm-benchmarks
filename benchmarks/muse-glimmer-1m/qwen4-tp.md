@@ -1,5 +1,7 @@
 # Qwen4 with IncoAI DFlash-2 on two Tesla T4s
 
+[Follow-up with MTP, two draft quantizations and a single B70](../qwen4-mtp-dflash/README.md). The follow-up uses smaller batches. The results below cover DFlash versus the baseline at batch 4,096 and microbatch 512.
+
 **For this 128K setup, three draft tokens gave the fastest generation.** With [IncoAI's long-context draft](https://huggingface.co/incoai/Qwen4-35B-A3B-DFlash2) and the experimental mirrored output projection, Qwen4-35B-A3B generated **63.60 tokens/s** versus **46.51** with the normal tensor split and speculation off. For a short answer after reading a long document, we would leave DFlash off. The complete response arrived about four seconds earlier that way.
 
 [Individual requests](qwen4-tp.csv) · [Replay](qwen4-replay.py) · [Qwen4 patch](qwen4-tp.diff) · [Related Muse comparison](tensor-dflash.md)
