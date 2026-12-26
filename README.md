@@ -22,6 +22,8 @@ An [experimental DFlash-2 patch](benchmarks/muse-glimmer-1m/dflash-mirror.md) en
 
 [Qwen3.8-27B with MTP versus DFlash-2 on two T4s](benchmarks/qwen38-mtp-dflash/README.md) reached **28.41 tok/s with MTP** and **25.05 with DFlash Q8** at three proposals on 120K-token lookups. A single MTP proposal led the prose test. Short replies to new long documents arrived sooner with speculation off.
 
+[One B70 over USB4 v2 versus the same T4 pair](https://github.com/LyriC-spec/intel-arc-pro-b70-llm/tree/c0cb0790968cb37722c2fe1ed32559cacc74c6a1/benchmarks/qwen38-mtp-dflash/). With seven MTP proposals the B70 reached 45.67 tok/s on the 120K lookup and the two T4s reached 32.78. Without speculation the full request took 210 s on the B70 and 457 s on the pair.
+
 [Qwen4 UD-Q4_K_XL with IncoAI DFlash-2](benchmarks/muse-glimmer-1m/qwen4-tp.md) reached **63.60 tok/s** with three proposals versus **46.51 tok/s** with the normal tensor split and speculation off. For 120K inputs and 150-token answers, the complete response arrived four seconds earlier with speculation off.
 
 [Layer vs tensor parallelism with FP16 KV at 128K, 256K and 512K](benchmarks/muse-glimmer-1m/fp16.md).

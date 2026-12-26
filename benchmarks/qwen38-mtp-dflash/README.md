@@ -4,6 +4,10 @@
 
 [100 timed requests](requests.csv) · [11 startup checks](checks.csv) · [Reproduction script](reproduce.py) · [Experimental output patch](qwen38-tp.diff) · [Model checksums](models.sha256)
 
+## One Arc Pro B70 versus this T4 pair
+
+[We repeated the eight shared modes on one B70 over USB4 v2](https://github.com/LyriC-spec/intel-arc-pro-b70-llm/tree/c0cb0790968cb37722c2fe1ed32559cacc74c6a1/benchmarks/qwen38-mtp-dflash/). With seven MTP proposals, the pair generated 32.78 tokens/s after 120K input tokens and the B70 reached 45.67. With one proposal, the pair was slightly ahead at 21.07 versus 20.53. Reading the same document and completing the reply took 456.76 s on the pair and 209.71 s on the B70 with speculation off. The B70 used a different host and a patched SYCL build. The comparison includes those differences.
+
 ## Pick a setting for the workload
 
 - **Structured output:** MTP with seven proposals led the two lookup tests at 39.24 and 32.78 tokens/s. The answers use a very regular list format. Seven proposals performed poorly on prose.
