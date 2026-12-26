@@ -1,5 +1,7 @@
 # Qwen4-35B-A3B on two Tesla T4s with MTP and IncoAI DFlash-2
 
+[Follow-up at 256K with Q8_0 KV cache](../qwen4-mtp-dflash-256k/README.md) includes tests at 240K and a near-full baseline check.
+
 **With a 120K document already processed, MTP with seven proposals generated the 150-token list at 82.56 tokens/s.** The same setting reached 65.70 on [one Arc Pro B70 over USB4 v2](https://github.com/LyriC-spec/intel-arc-pro-b70-llm/tree/main/benchmarks/qwen4-mtp-dflash). For a fresh document, the B70 finished sooner. The T4 pair spent 160 seconds on the input alone with this setting.
 
 [100 timed requests](requests.csv) · [Seven separate checks](checks.csv) · [Replay and scoring](reproduce.py) · [Model checksums](models.sha256) · [B70 comparison and paired results](https://github.com/LyriC-spec/intel-arc-pro-b70-llm/tree/main/benchmarks/qwen4-mtp-dflash)

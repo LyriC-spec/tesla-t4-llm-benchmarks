@@ -20,6 +20,8 @@ An [experimental DFlash-2 patch](benchmarks/muse-glimmer-1m/dflash-mirror.md) en
 
 [Follow-up with 176 requests](benchmarks/muse-glimmer-1m/tensor-dflash.md) — At 512K, splitting DFlash-2 across both T4s reached **28.04 tok/s** versus **13.15 tok/s** with the draft on CUDA0 alone. Muse used tensor split in both cases. The new comparison includes a narrower patch and matched controls.
 
+[Qwen4-35B-A3B with a 256K context](benchmarks/qwen4-mtp-dflash-256k/README.md) (26 December 2026). After 240K input tokens, the B70 generated the list at **84.89 tok/s** with DFlash-2 Q8 and three proposals. Two T4s reached **71.11 tok/s** with seven MTP proposals. Input processing dominated the time to a complete answer on a fresh document.
+
 [Qwen4-35B-A3B on two T4s with MTP and IncoAI DFlash-2](benchmarks/qwen4-mtp-dflash/README.md) (26 December 2026). With seven MTP proposals, one B70 over USB4 v2 generated the list at 171.08 tok/s after 4K input tokens versus 95.09 on two T4s. At 120K the T4s led decode at 82.56 versus 65.70 tok/s. The B70 processed the input faster and finished the entire request 37 seconds sooner.
 
 [Qwen3.8-27B with MTP versus DFlash-2 on two T4s](benchmarks/qwen38-mtp-dflash/README.md) reached **28.41 tok/s with MTP** and **25.05 with DFlash Q8** at three proposals on 120K-token lookups. A single MTP proposal led the prose test. Short replies to new long documents arrived sooner with speculation off.
