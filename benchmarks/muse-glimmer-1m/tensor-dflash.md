@@ -4,6 +4,8 @@
 
 [All 176 requests](tp-runs.csv) · [13 placement checks](tp-checks.csv) · [Patch](muse-tp-dflash.diff) · [Offline verification and short tasks](tp-replay.py) · [Earlier crash investigation](nccl.md)
 
+[Qwen4 UD-Q4_K_XL with IncoAI DFlash-2](qwen4-tp.md) reached **63.60 tok/s** with three proposals versus **46.51 tok/s** with the normal tensor split and speculation off. For 120K inputs and 150-token answers, the complete response arrived four seconds earlier with speculation off.
+
 ## What changes in practice?
 
 Muse always used tensor parallelism across both T4s. In the first comparison NCCL and the mirrored output matrix were fixed. Only the draft changed. **n0** disables DFlash, **s15** pins it to CUDA0 and **n15** uses both cards with the same limit of 15 proposals. Each row averages two different journals followed by one cached question each. Energy covers the initial request. Memory is the highest sampled usage for the configuration.

@@ -11,6 +11,8 @@ Mit einem [experimentellen Patch für DFlash-2](benchmarks/muse-glimmer-1m/dflas
 
 Im [direkten Vergleich mit 176 Anfragen](benchmarks/muse-glimmer-1m/tensor-dflash.md) erreichte Muse bei 512K mit DFlash auf beiden T4 **28,04 Token/s**. Mit DFlash nur auf der ersten Karte waren es **13,15 Token/s**. Muse selbst lief in beiden Fällen auf beiden Karten.
 
+[Qwen4 mit IncoAI DFlash-2](benchmarks/muse-glimmer-1m/qwen4-tp.md) erreichte mit drei Vorschlägen **63,60 Token/s** bei rund 120.000 Eingabetoken. Ohne DFlash waren es 46,51. Die vollständige Antwort mit 150 Token kam ohne DFlash vier Sekunden früher.
+
 [Layer und Tensor mit FP16 im KV-Cache bei 128K, 256K und 512K](benchmarks/muse-glimmer-1m/fp16.md).
 Mit Tensor erzeugten die T4 pro Sekunde 18 bis 30 % mehr Token. Layer las
 neue Dokumente schneller ein. Bei 512K war die erste Antwort mit Layer

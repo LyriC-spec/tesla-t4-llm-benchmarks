@@ -57,6 +57,8 @@ On these short inputs a limit of 15 proposals gave the highest median decode rat
 
 [Follow-up with 176 requests](tensor-dflash.md) — At 512K, splitting DFlash-2 across both T4s reached **28.04 tok/s** versus **13.15 tok/s** with the draft on CUDA0 alone. Muse used tensor split in both cases. The new comparison includes a narrower patch and matched controls.
 
+[Qwen4 UD-Q4_K_XL with IncoAI DFlash-2](qwen4-tp.md) reached **63.60 tok/s** with three proposals versus **46.51 tok/s** with the normal tensor split and speculation off. For 120K inputs and 150-token answers, the complete response arrived four seconds earlier with speculation off.
+
 [Long-context comparison with FP16 KV at 128K, 256K and 512K](fp16.md) · [24 additional requests (CSV)](fp16.csv). With speculative decoding off, tensor split decoded faster at all three lengths and layer split finished the first response sooner.
 
 In the short controls with an F16 KV cache and no drafter, the median rates were 17.14 tok/s for layer split and 20.13 tok/s for tensor split. Layer split with DFlash-2 at three proposals reached 23.96 tok/s. All nine short controls scored 14/14. Tensor split with DFlash-2 and F16 hit an assertion in `ggml-backend-meta.cpp` during the startup probe. We have no throughput result for that combination. The long Q8 tests in this report used layer split on the T4s.

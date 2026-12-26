@@ -2,6 +2,8 @@
 
 Measured 2026-12-07 on the dual-T4 machine described in [dual-t4.md](dual-t4.md).
 
+[Qwen4 UD-Q4_K_XL with IncoAI DFlash-2](../benchmarks/muse-glimmer-1m/qwen4-tp.md) reached **63.60 tok/s** with three proposals versus **46.51 tok/s** with the normal tensor split and speculation off. For 120K inputs and 150-token answers, the complete response arrived four seconds earlier with speculation off.
+
 **Short version:** with llama.cpp and tensor split, Qwen4-35B-A3B in Unsloth
 `UD-Q6_K` (51 GB on disk, split over two files) runs at **51–52 tok/s** on two T4
 and reads a 19.5K-token prompt in 17 s. It is the only model we tested that
