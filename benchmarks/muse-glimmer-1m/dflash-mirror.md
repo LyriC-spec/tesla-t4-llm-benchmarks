@@ -2,6 +2,8 @@
 
 **Keeping a complete copy of Muse's output weight on each GPU let DFlash-2 run with tensor split.** With 15 draft tokens, FP16 KV and NCCL we measured **51.95, 37.04 and 27.98 tok/s** at 128K, 256K and 512K. This is a local experiment on Muse Glimmer 1.5 30B with llama.cpp b13537. It changes how Muse's output projection is stored. We did not disable any assertion.
 
+[Follow-up with 176 requests](tensor-dflash.md) — At 512K, splitting DFlash-2 across both T4s reached **28.04 tok/s** versus **13.15 tok/s** with the draft on CUDA0 alone. Muse used tensor split in both cases. The new comparison includes a narrower patch and matched controls.
+
 [One-line patch](muse-mirror.diff) · [12 long requests (CSV)](dflash-mirror.csv) · [9 short checks (CSV)](dflash-mirror-short.csv) · [Unmodified NCCL comparison and crash analysis](nccl.md)
 
 ## Why it works on this model

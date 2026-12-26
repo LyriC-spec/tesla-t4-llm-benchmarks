@@ -1,0 +1,67 @@
+--- a/include/llama.h
++++ b/include/llama.h
+@@ -366,6 +366,7 @@
+         bool no_host;         // bypass host buffer allowing extra buffers to be used
+         bool no_alloc;        // only load metadata and simulate memory allocations
+         bool load_mtp;        // whether to load MTP layers
++        bool mirror_muse_output; // replicate the Muse Glimmer projection for DFlash tensor split
+     };
+ 
+     struct llama_sampler_seq_config {
+--- a/common/common.cpp
++++ b/common/common.cpp
+@@ -20,6 +20,7 @@
+ #include <cmath>
+ #include <chrono>
+ #include <cstdarg>
++#include <cstdlib>
+ #include <cstring>
+ #include <ctime>
+ #include <filesystem>
+@@ -2162,6 +2163,17 @@
+     mparams.n_gpu_layers    = params.n_gpu_layers;
+     mparams.main_gpu        = params.main_gpu;
+     mparams.split_mode      = params.split_mode;
++    if (params.split_mode == LLAMA_SPLIT_MODE_TENSOR) {
++        const auto & types = params.speculative.types;
++        const bool dflash = std::any_of(types.begin(), types.end(), [](auto type) {
++            return type == COMMON_SPECULATIVE_TYPE_DRAFT_DFLASH ||
++                   type == COMMON_SPECULATIVE_TYPE_DRAFT_DFLASH2;
++        });
++        // Allow a matched no-draft control in this experimental build.
++        const char * control = std::getenv("MUSE_TP_MIRROR_CONTROL");
++        mparams.mirror_muse_output = (params.speculative.has_dft() && dflash) ||
++                                     (control && std::string(control) == "1");
++    }
+     mparams.load_mode       = params.load_mode;
+     mparams.lazy_mode = params.lazy_mode;
+     mparams.tensor_split    = params.tensor_split;
+--- a/src/llama-model.cpp
++++ b/src/llama-model.cpp
+@@ -734,7 +734,7 @@
+ 
+         // output
+         if (std::regex_match(tensor_name, pattern_output_weight)) {
+-            if (is_dsv4) {
++            if (is_dsv4 || ud->model->mirror_muse_output()) {
+                 return get_tensor_config_impl(GGML_BACKEND_SPLIT_AXIS_MIRRORED);
+             }
+             return get_tensor_config_impl(GGML_BACKEND_SPLIT_AXIS_1);
+@@ -3299,6 +3299,7 @@
+         /*.no_host                     =*/ false,
+         /*.no_alloc                    =*/ false,
+         /*.load_mtp                    =*/ false,
++        /*.mirror_muse_output          =*/ false,
+     };
+ 
+     return result;
+--- a/src/llama-model.h
++++ b/src/llama-model.h
+@@ -1026,6 +1026,7 @@
+     int64_t t_start_us = 0;
+ 
+     explicit llama_model(const llama_model_params & params);
++    bool mirror_muse_output() const { return arch == LLM_ARCH_MUSE_GLIMMER && params.mirror_muse_output; }
+     virtual ~llama_model();
+ 
+     std::string arch_name() const;
